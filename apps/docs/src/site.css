@@ -306,3 +306,42 @@ body {
 .frame > dialog[open] { box-sizing: border-box; max-inline-size: 100%; animation: none; translate: none; }
 .sheet-parameters { display: grid; gap: 16px; inline-size: 100%; }
 .sheet-parameters > [data-scope='select'] { inline-size: 100%; }
+
+.example-frame {
+  min-height: 360px;
+  border-radius: var(--gg-radius);
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  align-content: center;
+  padding: 32px 20px 56px;
+  background:
+    radial-gradient(circle, color-mix(in oklab, var(--gg-text) 14%, transparent) 1px, transparent 1.4px)
+    center top / 22px 22px,
+    var(--gg-page);
+}
+.example-frame:has(.example-auth) { min-height: 440px; }
+.example-auth { width: min(100%, 380px); display: grid; justify-items: center; gap: 18px; }
+.example-auth-mark { width: 42px; }
+.example-login { width: 100%; background: var(--gg-surface); border: 1px solid var(--gg-border); border-radius: var(--gg-radius); display: grid; gap: 14px; padding: 24px; box-shadow: 0 8px 24px -8px rgb(0 0 0 / 25%); }
+.example-login h3, .example-error h3 { margin: 0; font-size: 20px; }
+.example-login header p { margin: 3px 0 0; }
+.example-login header p, .example-error p { color: var(--gg-text-muted); }
+.example-error p { margin: 0; }
+.example-error { max-width: 410px; text-align: center; display: grid; justify-items: center; gap: 10px; }
+.example-error-code {
+  font: 650 64px/1 var(--gg-font-mono);
+  letter-spacing: -.055em;
+  color: var(--ggarry-text-accent);
+}
+.example-error-warn { color: var(--ggarry-text-warning); }
+.example-error code {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 8px 12px;
+  background: var(--gg-surface-sunken);
+  border-radius: var(--ggarry-radius-md);
+  border: 1px solid var(--gg-border);
+}
+.example-error-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+.example-back { color: var(--ggarry-text-accent); text-underline-offset: 3px; }

@@ -179,6 +179,14 @@ export const MANIFEST: DocGroup[] = [
       { id: 'failure', title: 'Failure' },
     ],
   },
+  {
+    title: 'Page examples',
+    pages: [
+      { id: 'login', title: 'Sign in' },
+      { id: '404', title: '404' },
+      { id: '503', title: '503' },
+    ],
+  },
 ]
 
 export const PAGES: DocPage[] = MANIFEST.flatMap((group) => group.pages)
