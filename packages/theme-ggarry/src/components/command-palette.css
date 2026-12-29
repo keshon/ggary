@@ -4,8 +4,7 @@
    A dialog's card set high in the viewport, where the eye already is, under
    the dialog's scrim. The field is the header: a large line with the search
    glyph, parted from the list by a hairline, the level opened standing before
-   it as a quiet chip. The list is the combobox's — the highlighted command in
-   the accent's fill — with headings in small capitals, and keys drawn as
+   it as a quiet chip. The list uses shared row highlights with headings in small capitals, and keys drawn as
    keycaps: at a command's end for its shortcut, and in the footer's hints.
    ========================================================================== */
 
@@ -15,7 +14,7 @@
   max-block-size: min(480px, 76dvh);
   border: 1px solid var(--ggarry-border-default);
   border-radius: var(--ggarry-radius-lg);
-  background: var(--ggarry-bg-surface);
+  background: var(--ggarry-bg-overlay);
   color: var(--ggarry-text-default);
   box-shadow: var(--ggarry-shadow-modal);
   font-family: var(--ggarry-font-family-sans);
@@ -79,10 +78,6 @@
   line-height: var(--ggarry-line-height-row);
   border-radius: var(--ggarry-radius-md);
 }
-[data-scope='command-palette'][data-part='item'][data-highlighted] {
-  background: var(--ggarry-bg-accent);
-  color: var(--ggarry-text-on-accent);
-}
 [data-scope='command-palette'][data-part='item'][data-disabled] {
   color: var(--ggarry-text-subtle);
 }
@@ -90,16 +85,10 @@
   color: var(--ggarry-text-muted);
   font-size: var(--ggarry-font-size-sm);
 }
-[data-scope='command-palette'][data-part='item'][data-highlighted] [data-part='item-description'] {
-  color: inherit;
-}
 [data-scope='command-palette'][data-part='item-branch'] {
   inline-size: 14px;
   block-size: 14px;
   color: var(--ggarry-text-muted);
-}
-[data-scope='command-palette'][data-part='item'][data-highlighted] [data-part='item-branch'] {
-  color: inherit;
 }
 
 /* A key, drawn as a keycap: a command's shortcut, and the footer's hints. */
@@ -120,11 +109,6 @@
   font-weight: var(--ggarry-font-weight-medium);
   line-height: 1;
   white-space: nowrap;
-}
-[data-scope='command-palette'][data-part='item'][data-highlighted] [data-part='item-shortcut'] {
-  border-color: color-mix(in oklab, currentColor 40%, transparent);
-  background: transparent;
-  color: inherit;
 }
 
 [data-scope='command-palette'][data-part='empty'] {

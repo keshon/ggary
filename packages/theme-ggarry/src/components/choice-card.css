@@ -5,10 +5,7 @@
    itself is the plain control's (checkbox.css, radio-group.css): a card is a
    bigger target for the same thing, not a second way of drawing it.
 
-   The chosen card carries three marks and none of them is colour alone: the
-   accent border, a bar at the leading edge, and the control's own check. The
-   ground stays subtle rather than an accent tint — muted text on the accent
-   tint measures 4.36:1, and the description has to stay readable.
+   The native check identifies selection even without the tint.
    ========================================================================== */
 
 [data-scope='choice-card-group'][data-part='root'] {
@@ -58,11 +55,8 @@
 }
 
 [data-scope='choice-card'][data-part='root']:has(:checked) {
-  border-color: var(--ggarry-border-accent);
-  background: var(--ggarry-bg-subtle);
-  /* The kit's accent edge: border-accent, which holds 3:1 on the subtle ground
-     in dark mode where the accent fill measures 2.80:1. */
-  box-shadow: inset var(--ggarry-size-edge) 0 0 0 var(--ggarry-border-accent), var(--ggarry-shadow-sm);
+  background: var(--ggarry-interaction-selected);
+  border-color: var(--ggarry-border-strong);
 }
 
 /* The ring goes round the whole card: on the control it would ring a dot. */
@@ -83,6 +77,10 @@
   margin-block-start: 2px;
   font-size: var(--ggarry-font-size-sm);
   color: var(--ggarry-text-muted);
+}
+
+[data-scope='choice-card'][data-part='root']:has(:checked):hover:not([data-disabled]) {
+  background: var(--ggarry-interaction-selected-hover);
 }
 
 @media (forced-colors: active) {

@@ -7,6 +7,9 @@
     "apps/*"
   ],
   "scripts": {
+    "pilot:install": "npm run build:react-packages && node scripts/install-pilot.mjs",
+    "pilot": "npm --prefix examples/pilot run dev",
+    "pilot:check": "npm --prefix examples/pilot run build && node scripts/check-pilot.mjs",
     "assets": "node packages/icons/build.mjs && node packages/theme-ggarry/build.mjs",
     "dev": "npm run assets && npm run dev -w @ggary/docs",
     "test": "npm run assets && vitest run",

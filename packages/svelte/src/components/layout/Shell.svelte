@@ -99,7 +99,7 @@
     {/if}
     {@render header?.()}
   </header>
-  <main {...api.mainProps}>{@render children()}</main>
+  <main {...api.mainProps} inert={modal && api.open}>{@render children()}</main>
   {#if footer}<footer {...api.footerProps}>{@render footer()}</footer>{/if}
 </div>
 

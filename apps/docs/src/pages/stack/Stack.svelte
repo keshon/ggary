@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, Card, Field, Input, Stack } from '@ggary/svelte'
+  import { Button, Card, Cluster, Field, Input, Panel, Stack } from '@ggary/svelte'
   import DemoPage from '../../svelte/DemoPage.svelte'
   import Specimen from '../../svelte/Specimen.svelte'
   import { gaps, tiles } from '../../data/layout'
@@ -17,12 +17,21 @@
     {/each}
   {/snippet}
   {#snippet composition()}
-    <Specimen label="Field · Field · Button" wide>
-      <Stack>
-        <Field label="Name"><Input defaultValue="Daria M." /></Field>
-        <Field label="Signature"><Input defaultValue="Daria M., sales" /></Field>
-        <Button emphasis="high">Save</Button>
-      </Stack>
+    <Specimen label="Profile · automatic spacing" wide>
+      <Panel>
+        <Stack>
+          <h3>Sender profile</h3>
+          <p>These details appear on outgoing messages.</p>
+        </Stack>
+        <Stack>
+          <Field label="Name"><Input defaultValue="Daria M." /></Field>
+          <Field label="Signature"><Input defaultValue="Daria M., sales" /></Field>
+        </Stack>
+        <Cluster>
+          <Button emphasis="high">Save</Button>
+          <Button>Cancel</Button>
+        </Cluster>
+      </Panel>
     </Specimen>
   {/snippet}
 </DemoPage>

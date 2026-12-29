@@ -55,8 +55,8 @@
 [data-scope='diff'][data-part='row'] {
   column-gap: var(--ggarry-space-2);
 }
-[data-scope='diff'][data-part='row'][data-kind='add'] { background: var(--ggarry-bg-success-subtle); }
-[data-scope='diff'][data-part='row'][data-kind='del'] { background: var(--ggarry-bg-danger-subtle); }
+[data-scope='diff'][data-part='row'][data-kind='add'] { background: var(--ggarry-bg-added); }
+[data-scope='diff'][data-part='row'][data-kind='del'] { background: var(--ggarry-bg-removed); }
 [data-scope='diff'][data-part='row'][data-kind='add']::before { color: var(--ggarry-text-success); }
 [data-scope='diff'][data-part='row'][data-kind='del']::before { color: var(--ggarry-text-danger); }
 

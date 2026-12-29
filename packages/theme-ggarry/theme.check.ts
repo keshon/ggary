@@ -42,11 +42,10 @@ const pairs: Pair[] = [
   { label: 'accent: text on its tint (low button)', fg: '--ggarry-text-accent', bg: ['--ggarry-bg-surface', '--ggarry-bg-accent-subtle'], min: TEXT },
   { label: 'accent: text on surface', fg: '--ggarry-text-accent', bg: ['--ggarry-bg-surface'], min: TEXT },
 
-  // Labels on the accent fill: high-emphasis button, selected chip, highlighted
-  // option. Hover must not drop below the threshold either.
+  // High-emphasis actions.
   { label: 'on accent: label on fill', fg: '--ggarry-text-on-accent', bg: ['--ggarry-bg-accent'], min: TEXT },
   { label: 'on accent: label on hover fill', fg: '--ggarry-text-on-accent', bg: ['--ggarry-bg-accent-hover'], min: TEXT },
-  // A destructive action at high emphasis, and a destructive menu row highlighted.
+  // A destructive action at high emphasis, including its hover state.
   { label: 'on danger: label on fill', fg: '--ggarry-text-on-danger', bg: ['--ggarry-bg-danger'], min: TEXT },
   { label: 'on danger: label on hover fill', fg: '--ggarry-text-on-danger', bg: ['--ggarry-bg-danger-hover'], min: TEXT },
 
@@ -58,7 +57,17 @@ const pairs: Pair[] = [
   // is written in button.css rather than as a token, so the pair spells it out.
   { label: 'danger: text on surface', fg: '--ggarry-text-danger', bg: ['--ggarry-bg-surface'], min: TEXT },
   { label: 'danger: text on canvas', fg: '--ggarry-text-danger', bg: ['--ggarry-bg-canvas'], min: TEXT },
-  // Menu rows. The highlighted row reuses the accent and danger fills above.
+  // Check each text role on the surface that actually carries it.
+  ...['bg-raised', 'bg-overlay', 'bg-inset', 'interaction-hover', 'interaction-selected', 'interaction-selected-hover', 'interaction-pressed'].flatMap(surface =>
+    ['default', 'muted', 'danger'].map(ink => ({
+      label: 'interaction: ' + ink + ' on ' + surface,
+      fg: '--ggarry-text-' + ink, bg: ['--ggarry-' + surface], min: TEXT,
+    }))
+  ),
+  { label: 'chip: selected', fg: '--ggarry-text-accent', bg: ['--ggarry-interaction-selected'], min: TEXT },
+  { label: 'chip: selected hover', fg: '--ggarry-text-accent', bg: ['--ggarry-interaction-selected-hover'], min: TEXT },
+  { label: 'keyboard: active option marker', fg: '--ggarry-border-accent', bg: ['--ggarry-interaction-selected'], min: LARGE },
+  { label: 'menu: hover off raised', fg: '--ggarry-interaction-hover', bg: ['--ggarry-bg-raised'], min: STEP },
   { label: 'menu: shortcut on surface', fg: '--ggarry-text-muted', bg: ['--ggarry-bg-surface'], min: TEXT },
   { label: 'badge: neutral word on its plate', fg: '--ggarry-text-muted', bg: ['--ggarry-bg-subtle'], min: TEXT },
   // A metric's tile is the subtle ground, on the page or on a card's surface.
@@ -173,8 +182,7 @@ const pairs: Pair[] = [
   { label: 'divider: the line off the surface', fg: '--ggarry-border-default', bg: ['--ggarry-bg-surface'], min: STEP },
   { label: 'divider: the medium line off the surface', fg: '--ggarry-border-strong', bg: ['--ggarry-bg-surface'], min: STEP },
   { label: 'choice card: description on its ground', fg: '--ggarry-text-muted', bg: ['--ggarry-bg-surface'], min: TEXT },
-  { label: 'choice card: description on the chosen ground', fg: '--ggarry-text-muted', bg: ['--ggarry-bg-subtle'], min: TEXT },
-  { label: 'choice card: the bar of the chosen one', fg: '--ggarry-text-accent', bg: ['--ggarry-bg-subtle'], min: LARGE },
+  { label: 'choice card: description on the chosen ground', fg: '--ggarry-text-muted', bg: ['--ggarry-interaction-selected'], min: TEXT },
   { label: 'search: the magnifier on the field', fg: '--ggarry-text-muted', bg: ['--ggarry-bg-surface'], min: LARGE },
   { label: 'input group: affix on its plate', fg: '--ggarry-text-muted', bg: ['--ggarry-bg-subtle'], min: TEXT },
   { label: 'file drop: hint on the zone', fg: '--ggarry-text-muted', bg: ['--ggarry-bg-surface'], min: TEXT },
@@ -218,7 +226,7 @@ const pairs: Pair[] = [
   { label: 'menu: submenu chevron on the open row plate', fg: '--ggarry-text-muted', bg: ['--ggarry-bg-muted'], min: LARGE },
   // Disabled text is exempt from 1.4.3; it is held to the decor tier, as the
   // disabled option above. subtle on this plate failed even that (2.89:1).
-  { label: 'menu: disabled row on its highlight plate', fg: '--ggarry-text-muted', bg: ['--ggarry-bg-muted'], min: LARGE },
+  { label: 'menu: disabled row', fg: '--ggarry-text-subtle', bg: ['--ggarry-bg-raised'], min: LARGE },
   {
     label: 'danger: text on its tint (low button)',
     fg: '--ggarry-text-danger',
@@ -308,17 +316,16 @@ const pairs: Pair[] = [
   // The agent layer. A turn takes the recessed ground already measured above;
   // what is new is the error block and the two machine-string plates, each of
   // which stands on a ground of its own.
-  { label: 'failure: the head on the error ground', fg: '--ggarry-text-danger', bg: ['--ggarry-bg-surface', '--ggarry-bg-danger-subtle'], min: TEXT },
-  { label: 'failure: the reason on its plate', fg: '--ggarry-text-default', bg: ['--ggarry-bg-surface', '--ggarry-bg-danger-subtle', 'color-mix(in oklab, var(--ggarry-text-danger) 10%, transparent)'], min: TEXT },
-  { label: 'failure: what was tried, on the error ground', fg: '--ggarry-text-default', bg: ['--ggarry-bg-surface', '--ggarry-bg-danger-subtle'], min: TEXT },
-  { label: 'failure: its edge off the error ground', fg: 'color-mix(in oklab, var(--ggarry-text-danger) 35%, transparent)', bg: ['--ggarry-bg-surface', '--ggarry-bg-danger-subtle'], min: STEP },
+  { label: 'failure: the head on the surface', fg: '--ggarry-text-danger', bg: ['--ggarry-bg-surface'], min: TEXT },
+  { label: 'failure: the reason on its plate', fg: '--ggarry-text-default', bg: ['--ggarry-bg-subtle'], min: TEXT },
+  { label: 'failure: what was tried', fg: '--ggarry-text-muted', bg: ['--ggarry-bg-surface'], min: TEXT },
+  { label: 'failure: its leading edge', fg: '--ggarry-text-danger', bg: ['--ggarry-bg-surface'], min: LARGE },
   { label: 'approval: the head glyph on the surface', fg: '--ggarry-text-accent', bg: ['--ggarry-bg-surface'], min: LARGE },
   { label: 'approval: the action on its plate', fg: '--ggarry-text-default', bg: ['--ggarry-bg-surface', '--ggarry-bg-subtle'], min: TEXT },
   // The one accent GGarry puts on a block's edge: it has to read as a mark.
   { label: 'approval: the waiting edge on the surface', fg: '--ggarry-border-accent', bg: ['--ggarry-bg-surface'], min: LARGE },
   // Every accent edge is border-accent, at size-edge or size-indicator, and owes 3:1 on each ground it marks.
   { label: 'edge: a current nav item on its tint', fg: '--ggarry-border-accent', bg: ['--ggarry-bg-accent-subtle'], min: LARGE },
-  { label: 'edge: a checked choice card on the subtle ground', fg: '--ggarry-border-accent', bg: ['--ggarry-bg-subtle'], min: LARGE },
   { label: 'edge: a bordered list’s current row on its tint', fg: '--ggarry-border-accent', bg: ['--ggarry-bg-accent-subtle'], min: LARGE },
   { label: 'edge: the grid’s open row on the surface', fg: '--ggarry-border-accent', bg: ['--ggarry-bg-surface'], min: LARGE },
   { label: 'composer: the glyph on the send disc', fg: '--ggarry-text-on-accent', bg: ['--ggarry-bg-accent'], min: TEXT },
@@ -369,14 +376,14 @@ const pairs: Pair[] = [
   { label: 'diff: the path on its header band', fg: '--ggarry-text-default', bg: ['--ggarry-bg-subtle'], min: TEXT },
   { label: 'diff: the count of added lines', fg: '--ggarry-text-success', bg: ['--ggarry-bg-subtle'], min: TEXT },
   { label: 'diff: the count of deleted lines', fg: '--ggarry-text-danger', bg: ['--ggarry-bg-subtle'], min: TEXT },
-  { label: 'diff: code on an added line', fg: '--ggarry-text-default', bg: ['--ggarry-bg-surface', '--ggarry-bg-success-subtle'], min: TEXT },
-  { label: 'diff: code on a deleted line', fg: '--ggarry-text-default', bg: ['--ggarry-bg-surface', '--ggarry-bg-danger-subtle'], min: TEXT },
+  { label: 'diff: code on an added line', fg: '--ggarry-text-default', bg: ['--ggarry-bg-surface', '--ggarry-bg-added'], min: TEXT },
+  { label: 'diff: code on a deleted line', fg: '--ggarry-text-default', bg: ['--ggarry-bg-surface', '--ggarry-bg-removed'], min: TEXT },
   // The signs are the carriers colour is not allowed to replace, so they are
   // held to the threshold of text rather than of a mark.
-  { label: 'diff: the plus of an addition', fg: '--ggarry-text-success', bg: ['--ggarry-bg-surface', '--ggarry-bg-success-subtle'], min: TEXT },
-  { label: 'diff: the minus of a deletion', fg: '--ggarry-text-danger', bg: ['--ggarry-bg-surface', '--ggarry-bg-danger-subtle'], min: TEXT },
-  { label: 'diff: a number beside an added line', fg: '--ggarry-text-default', bg: ['--ggarry-bg-surface', '--ggarry-bg-success-subtle'], min: TEXT },
-  { label: 'diff: a number beside a deleted line', fg: '--ggarry-text-default', bg: ['--ggarry-bg-surface', '--ggarry-bg-danger-subtle'], min: TEXT },
+  { label: 'diff: the plus of an addition', fg: '--ggarry-text-success', bg: ['--ggarry-bg-surface', '--ggarry-bg-added'], min: TEXT },
+  { label: 'diff: the minus of a deletion', fg: '--ggarry-text-danger', bg: ['--ggarry-bg-surface', '--ggarry-bg-removed'], min: TEXT },
+  { label: 'diff: a number beside an added line', fg: '--ggarry-text-default', bg: ['--ggarry-bg-surface', '--ggarry-bg-added'], min: TEXT },
+  { label: 'diff: a number beside a deleted line', fg: '--ggarry-text-default', bg: ['--ggarry-bg-surface', '--ggarry-bg-removed'], min: TEXT },
   { label: 'diff: a number beside an unchanged line', fg: '--ggarry-text-muted', bg: ['--ggarry-bg-surface'], min: TEXT },
   { label: 'diff: a skipped stretch', fg: '--ggarry-text-muted', bg: ['--ggarry-bg-subtle'], min: TEXT },
 

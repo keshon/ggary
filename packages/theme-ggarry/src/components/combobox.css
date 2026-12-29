@@ -125,7 +125,7 @@
   padding: var(--ggarry-space-1);
   border: 1px solid var(--ggarry-border-default);
   border-radius: var(--listbox-radius);
-  background: var(--ggarry-bg-surface);
+  background: var(--ggarry-bg-raised);
   box-shadow: var(--ggarry-shadow-popover);
   font-family: var(--ggarry-font-family-sans);
   transition: opacity var(--ggarry-duration-fast) var(--ggarry-easing-standard);
@@ -146,10 +146,6 @@
   cursor: pointer;
   user-select: none;
 }
-:is([data-scope='combobox'], [data-scope='time-picker'])[data-part='item'][data-highlighted] {
-  background: var(--ggarry-bg-accent);
-  color: var(--ggarry-text-on-accent);
-}
 /* "Create …": an action at the list's end, in the accent's ink until it is highlighted. */
 :is([data-scope='combobox'], [data-scope='time-picker'])[data-part='item'][data-create]:not([data-highlighted]) {
   color: var(--ggarry-text-accent);
@@ -168,9 +164,6 @@
   color: var(--ggarry-text-muted);
   font-size: var(--ggarry-font-size-sm);
   font-weight: var(--ggarry-font-weight-normal);
-}
-:is([data-scope='combobox'], [data-scope='time-picker'])[data-part='item'][data-highlighted] > [data-part='item-description'] {
-  color: inherit;
 }
 [data-scope='combobox'][data-part='item-indicator'] {
   inline-size: 14px;

@@ -10,7 +10,7 @@
   min-inline-size: 220px;
   max-inline-size: min(360px, var(--gg-available-width, 100vw));
   padding: var(--ggarry-space-4);
-  background: var(--ggarry-bg-surface);
+  background: var(--ggarry-bg-raised);
   color: var(--ggarry-text-default);
   border: 1px solid var(--ggarry-border-default);
   border-radius: var(--ggarry-radius-lg);

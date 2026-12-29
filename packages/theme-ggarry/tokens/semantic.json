@@ -1,13 +1,13 @@
 {
   "bg": {
-    "canvas": "{color.white}",
+    "canvas": "{color.workspace.light.bg-canvas}",
     "surface": "{color.white}",
-    "subtle": "{color.slate.50}",
-    "muted": "{color.slate.150}",
+    "subtle": "{color.workspace.light.bg-subtle}",
+    "muted": "{color.workspace.light.bg-muted}",
     "inverted": "{color.slate.900}",
-    "accent": "{color.brand.600}",
+    "accent": "{color.workspace.light.bg-accent}",
     "accent-hover": "{color.brand.700}",
-    "accent-subtle": "{color.brand.50}",
+    "accent-subtle": "{color.workspace.light.bg-accent-subtle}",
     "danger": "{color.danger.600}",
     "danger-hover": "{color.danger.700}",
     "danger-subtle": "{color.danger.50}",
@@ -15,31 +15,36 @@
     "warning-subtle": "{color.warning.50}",
     "highlight": "{color.warning.100}",
     "thumb": "{color.white}",
-    "scrim": "rgba(15, 23, 42, 0.45)"
+    "scrim": "rgba(15, 23, 42, 0.45)",
+    "inset": "{color.workspace.light.inset}",
+    "raised": "{color.white}",
+    "overlay": "{color.white}",
+    "added": "{color.success.50}",
+    "removed": "{color.danger.50}"
   },
   "text": {
-    "default": "{color.slate.900}",
-    "muted": "{color.slate.500}",
-    "subtle": "{color.slate.450}",
+    "default": "{color.workspace.light.text-default}",
+    "muted": "{color.workspace.light.text-muted}",
+    "subtle": "{color.workspace.light.control}",
     "on-accent": "{color.white}",
     "on-danger": "{color.white}",
     "on-inverted": "{color.slate.50}",
-    "accent": "{color.brand.700}",
+    "accent": "{color.workspace.light.text-accent}",
     "danger": "{color.danger.700}",
-    "success": "{color.success.700}",
-    "warning": "{color.warning.700}"
+    "success": "{color.workspace.light.success}",
+    "warning": "{color.workspace.light.warning}"
   },
   "mark": {
     "neutral": "{color.slate.500}",
     "running": "{color.brand.700}",
-    "ok": "{color.success.700}",
-    "warn": "{color.warning.700}",
+    "ok": "{color.workspace.light.success}",
+    "warn": "{color.workspace.light.warning}",
     "error": "{color.danger.700}"
   },
   "border": {
-    "default": "{color.slate.200}",
-    "strong": "{color.slate.300}",
-    "control": "{color.slate.450}",
+    "default": "{color.workspace.light.border-default}",
+    "strong": "{color.workspace.light.border-strong}",
+    "control": "{color.workspace.light.control}",
     "accent": "{color.brand.600}",
     "danger": "{color.danger.500}"
   },
@@ -49,15 +54,19 @@
     "ring-offset": "2px"
   },
   "rhythm": {
+    "caption": "{space.1}",
     "option": "{space.2}",
-    "group": "{space.5}"
+    "content": "{space.3}",
+    "block": "{space.4}",
+    "group": "{space.5}",
+    "section": "{space.8}"
   },
   "shadow": {
     "sm": "0 1px 2px rgba(15, 23, 42, 0.06)",
-    "field": "inset 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px rgba(15, 23, 42, 0.03)",
+    "field": "none",
     "recessed": "inset 0 1px 2px rgba(15, 23, 42, 0.08)",
     "thumb": "0 1px 2px rgba(15, 23, 42, 0.2)",
-    "popover": "inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 8px 24px -6px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.08)",
+    "popover": "0 1px 3px rgba(16,24,40,.06), 0 8px 24px rgba(16,24,40,.10)",
     "modal": "inset 0 1px 0 rgba(255, 255, 255, 0.82), 0 24px 56px -12px rgba(15, 23, 42, 0.30), 0 4px 12px rgba(15, 23, 42, 0.10)"
   },
   "chart": {
@@ -67,5 +76,11 @@
     "4": "{color.chart.light.4}",
     "5": "{color.chart.light.5}",
     "6": "{color.chart.light.6}"
+  },
+  "interaction": {
+    "hover": "{color.workspace.light.bg-subtle}",
+    "selected": "{color.workspace.light.bg-accent-subtle}",
+    "selected-hover": "{color.workspace.light.selection-hover}",
+    "pressed": "{color.workspace.light.bg-muted}"
   }
 }

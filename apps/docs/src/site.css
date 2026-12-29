@@ -8,7 +8,7 @@
 }
 body {
   margin: 0;
-  background: var(--gg-page);
+  background: var(--gg-surface);
   color: var(--gg-text);
   font-family: var(--gg-font-sans);
 }
@@ -34,7 +34,7 @@ body {
   gap: 16px;
   padding-inline: 20px;
   border-block-end: 1px solid var(--gg-border);
-  background: var(--gg-page);
+  background: var(--gg-surface);
 }
 .brand {
   display: flex;
@@ -77,9 +77,15 @@ body {
   padding: 16px 12px 40px;
   border: 0;
   border-inline-end: 1px solid var(--gg-border);
-  background: none;
+  background: var(--gg-page);
   color: inherit;
 }
+.side [data-current] {
+  border-radius: 20px;
+  box-shadow: none;
+  font-weight: 600;
+}
+.bar-search [data-part='control'] { border-color: var(--gg-border-strong); }
 .bar-search {
   position: relative;
   display: grid;
@@ -132,37 +138,35 @@ body {
   line-height: 1.2;
 }
 .section {
-  margin-block-start: 32px;
+  margin-block-start: 26px;
   scroll-margin-block-start: 72px;
 }
 .section-title {
   margin: 0 0 12px;
-  color: var(--gg-text-muted);
-  font-size: 12px;
+  color: var(--gg-text);
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
-/* Specimens: equal cards, each a stage and the prop that made it. */
+/* The label stays outside the stage in both presentations. */
 .specimens {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 8px;
+  gap: var(--gg-space-block) var(--gg-space-content);
 }
 .specimen {
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: auto 1fr;
   min-inline-size: 0;
   margin: 0;
-  border: 1px solid var(--gg-border);
-  border-radius: var(--gg-radius);
-  background: var(--gg-surface);
 }
 .specimen[data-wide] {
   grid-column: 1 / -1;
 }
 .specimen-stage {
+  grid-row: 2;
+  background: var(--gg-surface-inset);
+  border-radius: var(--gg-radius);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -187,9 +191,44 @@ body {
   max-inline-size: 40rem;
   margin-inline: auto;
 }
+.page[data-stage='surface'] .specimen-stage {
+  background: var(--gg-surface);
+  border: 1px solid var(--gg-border);
+}
+.page[data-page='stack'] .section:first-of-type .specimen-stage {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.page[data-page='stack'] .specimen-stage > [data-scope='stack'],
+.page[data-page='stack'] .specimen-stage > [data-scope='stack'] > [data-scope='card'] {
+  inline-size: 100%;
+}
+.page[data-page='calendar'] .specimens {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 316px), 1fr));
+}
+.page[data-page='calendar'] .specimens:has([data-wide]) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(316px, 40%)), 1fr));
+}
+.page[data-page='calendar'] .specimen-stage {
+  display: flex;
+  padding: var(--gg-space-option);
+}
+.page[data-page='calendar'] [data-scope='calendar'][data-part='months'] {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.page[data-page='calendar'] [data-scope='calendar'][data-part='root'] {
+  max-inline-size: 100%;
+}
+.page[data-page='segmented-control'] .specimens {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+}
+.page[data-page='segmented-control'] .specimen-stage {
+  align-content: center;
+}
 .specimen-label {
-  padding: 8px 12px;
-  border-block-start: 1px solid var(--gg-border);
+  grid-row: 1;
+  padding: 0 0 var(--gg-space-option);
   color: var(--gg-text-muted);
   font-family: var(--gg-font-mono);
   font-size: 12px;

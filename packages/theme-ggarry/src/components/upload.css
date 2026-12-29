@@ -4,7 +4,7 @@
    Rows: each file a boxed row that fills with the accent's tint as it goes,
    from the start edge, with the percent in figures at its end — progress seen
    from across the room. A file there is a plain row with a tick; one that
-   failed is the danger's tint and says why under its name, with Retry beside
+   failed has a red icon and says why under its name, with Retry beside
    it when trying again could help.
 
    Tiles: a square picture over its name. While it goes, the picture dims
@@ -43,8 +43,8 @@
   transition: background-size var(--ggarry-duration-normal) var(--ggarry-easing-standard);
 }
 [data-scope='upload'][data-part='item'][data-view='rows'][data-status='error'] {
-  border-color: var(--ggarry-border-danger);
-  background: var(--ggarry-bg-danger-subtle);
+  border-inline-start-color: var(--ggarry-text-danger);
+  background: var(--ggarry-bg-surface);
 }
 
 [data-scope='upload'][data-part='icon'] {

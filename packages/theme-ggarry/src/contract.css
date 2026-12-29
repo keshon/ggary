@@ -16,6 +16,14 @@
   --gg-page: var(--ggarry-bg-canvas);
   --gg-surface: var(--ggarry-bg-surface);
   --gg-surface-sunken: var(--ggarry-bg-subtle);
+  --gg-surface-inset: var(--ggarry-bg-inset);
+  --gg-surface-raised: var(--ggarry-bg-raised);
+  --gg-surface-overlay: var(--ggarry-bg-overlay);
+  --gg-scrim: var(--ggarry-bg-scrim);
+  --gg-hover: var(--ggarry-interaction-hover);
+  --gg-selected: var(--ggarry-interaction-selected);
+  --gg-selected-hover: var(--ggarry-interaction-selected-hover);
+  --gg-pressed: var(--ggarry-interaction-pressed);
   --gg-text: var(--ggarry-text-default);
   --gg-text-muted: var(--ggarry-text-muted);
   --gg-text-faint: var(--ggarry-text-subtle);
@@ -28,6 +36,10 @@
   --gg-font-sans: var(--ggarry-font-family-sans);
   --gg-font-mono: var(--ggarry-font-family-mono);
   --gg-radius: var(--ggarry-radius-lg);
+  --gg-space-caption: var(--ggarry-rhythm-caption);
+  --gg-space-content: var(--ggarry-rhythm-content);
+  --gg-space-block: var(--ggarry-rhythm-block);
+  --gg-space-section: var(--ggarry-rhythm-section);
   --gg-space-option: var(--ggarry-rhythm-option);
   --gg-space-group: var(--ggarry-rhythm-group);
   --gg-control-width-compact: var(--ggarry-size-field-compact);

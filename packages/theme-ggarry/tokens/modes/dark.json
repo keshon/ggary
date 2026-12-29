@@ -1,29 +1,34 @@
 {
   "bg": {
-    "canvas": "{color.slate.950}",
-    "surface": "{color.slate.900}",
-    "subtle": "{color.slate.800}",
+    "canvas": "{color.workspace.dark.bg-canvas}",
+    "surface": "{color.workspace.dark.bg-surface}",
+    "subtle": "{color.workspace.dark.bg-subtle}",
     "muted": "{color.slate.750}",
     "inverted": "{color.slate.100}",
-    "accent": "{color.brand.600}",
-    "accent-hover": "{color.brand.700}",
-    "accent-subtle": "{color.brand.950}",
+    "accent": "{color.workspace.dark.bg-accent}",
+    "accent-hover": "{color.workspace.dark.bg-accent-hover}",
+    "accent-subtle": "{color.workspace.dark.bg-accent-subtle}",
     "danger": "{color.danger.600}",
     "danger-hover": "{color.danger.700}",
-    "danger-subtle": "{color.danger.950}",
-    "success-subtle": "{color.success.950}",
-    "warning-subtle": "{color.warning.950}",
+    "danger-subtle": "{color.workspace.dark.danger}",
+    "success-subtle": "{color.workspace.dark.success}",
+    "warning-subtle": "{color.workspace.dark.warning}",
     "highlight": "{color.warning.950}",
-    "scrim": "rgba(2, 6, 23, 0.72)"
+    "scrim": "rgba(2, 6, 23, 0.72)",
+    "inset": "{color.workspace.dark.bg-canvas}",
+    "raised": "{color.workspace.dark.raised}",
+    "overlay": "{color.workspace.dark.raised}",
+    "added": "{color.workspace.dark.added}",
+    "removed": "{color.workspace.dark.removed}"
   },
   "text": {
-    "default": "{color.slate.100}",
-    "muted": "{color.slate.400}",
+    "default": "{color.workspace.dark.text-default}",
+    "muted": "{color.workspace.dark.text-muted}",
     "subtle": "{color.slate.500}",
-    "on-accent": "{color.white}",
+    "on-accent": "{color.workspace.dark.text-on-accent}",
     "on-inverted": "{color.slate.900}",
-    "accent": "{color.brand.300}",
-    "danger": "{color.danger.400}",
+    "accent": "{color.workspace.dark.text-accent}",
+    "danger": "{color.workspace.dark.text-danger}",
     "success": "{color.success.400}",
     "warning": "{color.warning.400}"
   },
@@ -35,8 +40,8 @@
     "error": "{color.danger.400}"
   },
   "border": {
-    "default": "{color.slate.700}",
-    "strong": "{color.slate.600}",
+    "default": "{color.workspace.dark.border-default}",
+    "strong": "{color.workspace.dark.border-strong}",
     "control": "{color.slate.500}",
     "accent": "{color.brand.500}",
     "danger": "{color.danger.500}"
@@ -48,10 +53,10 @@
   },
   "shadow": {
     "sm": "0 1px 2px rgba(0, 0, 0, 0.4)",
-    "field": "inset 0 1px 2px rgba(0, 0, 0, 0.28), 0 1px 1px rgba(0, 0, 0, 0.22)",
+    "field": "none",
     "recessed": "inset 0 1px 2px rgba(0, 0, 0, 0.45)",
     "thumb": "0 1px 2px rgba(0, 0, 0, 0.5)",
-    "popover": "inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 8px 24px -6px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.4)",
+    "popover": "0 2px 6px rgba(0,0,0,.24), 0 12px 32px rgba(0,0,0,.32)",
     "modal": "inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 24px 56px -12px rgba(0, 0, 0, 0.75), 0 4px 12px rgba(0, 0, 0, 0.5)"
   },
   "chart": {
@@ -61,5 +66,11 @@
     "4": "{color.chart.dark.4}",
     "5": "{color.chart.dark.5}",
     "6": "{color.chart.dark.6}"
+  },
+  "interaction": {
+    "hover": "{color.workspace.dark.hover}",
+    "selected": "{color.workspace.dark.bg-accent-subtle}",
+    "selected-hover": "{color.workspace.dark.selection-hover}",
+    "pressed": "{color.slate.750}"
   }
 }

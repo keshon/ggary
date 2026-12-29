@@ -62,10 +62,11 @@ button[data-scope='chip'][data-part='root']:hover:not([data-disabled]) {
 
 /* Selected wins over every variant — it is state, not style. */
 [data-scope='chip'][data-part='root'][data-selected] {
-  --chip-bg: var(--ggarry-bg-accent);
-  --chip-bg-hover: var(--ggarry-bg-accent-hover);
-  --chip-fg: var(--ggarry-text-on-accent);
-  --chip-border: transparent;
+  --chip-bg: var(--ggarry-interaction-selected);
+  --chip-bg-hover: var(--ggarry-interaction-selected-hover);
+  --chip-fg: var(--ggarry-text-accent);
+  --chip-border: var(--ggarry-border-accent);
+  font-weight: var(--ggarry-font-weight-semibold);
 }
 
 [data-scope='chip'][data-part='root'][data-disabled] {

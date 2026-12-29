@@ -95,7 +95,10 @@ export async function mountGroups() {
     h(Field, { key: 'field', label: 'Email', hint: 'Work address', children: h(Input, { type: 'email' }) }),
     h(Menu, {
       key: 'menu',
-      items: ['Rename', 'Duplicate', 'Delete'].map((label) => ({ value: label.toLowerCase(), label, shortcut: label[0] })),
+      items: ['Rename', 'Share', 'Delete'].map((label) => ({
+        value: label.toLowerCase(), label, shortcut: label[0],
+        disabled: label === 'Share', destructive: label === 'Delete',
+      })),
       trigger: (props) => h('button', props, 'Actions'),
     }),
   ])
@@ -147,15 +150,31 @@ export async function expectConcentricListbox() {
 }
 
 export async function expectConcentricMenu() {
-  // A theme's layout must not outrank the platform's display: none for a
-  // closed popover.
-  expect(getComputedStyle(part('menu', 'content')).display).toBe('none')
+  // The portal can hide the positioner while the popup itself remains block.
+  expect(part('menu', 'content').getClientRects()).toHaveLength(0)
   await userEvent.click([...document.querySelectorAll('button')].find((button) => button.textContent === 'Actions')!)
   await frames()
   const row = part('menu', 'content').querySelector('[data-part="item"]')!
   const item = getComputedStyle(row)
   expectRowCorner(row)
   near(box(row.querySelector('[data-part="item-shortcut"]')!).right, box(row).right - px(item.paddingRight))
+  const [rename, share, remove] = part('menu', 'content').querySelectorAll<HTMLElement>('[data-part="item"]')
+  const probe = document.createElement('span')
+  document.body.append(probe)
+  const color = (token: string) => {
+    probe.style.color = 'var(--gg-' + token + ')'
+    return getComputedStyle(probe).color
+  }
+  for (const action of [rename, remove]) {
+    await userEvent.hover(action)
+    await frames()
+    expect(getComputedStyle(action).backgroundColor).toBe(color('hover'))
+    expect(getComputedStyle(action).color).toBe(color(action === remove ? 'danger-text' : 'text'))
+  }
+  await userEvent.hover(share)
+  await frames()
+  expect(getComputedStyle(share).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+  probe.remove()
   await userEvent.keyboard('{Escape}')
   await frames()
 }

@@ -7,6 +7,22 @@ import { MANIFEST, PAGES, type DocPage } from './manifest'
  * chrome with their own components from these.
  */
 
+// A tinted stage separates objects with their own surface. Transparent
+// controls and text need the same ground they have in a working panel.
+const insetDemos = new Set([
+  'button', 'button-group', 'menu', 'context-menu', 'command-palette',
+  'input', 'textarea', 'search', 'input-group', 'number-field', 'field',
+  'select', 'combobox', 'cascader', 'date-picker', 'time-picker', 'file-drop', 'upload',
+  'dialog', 'sheet', 'popover', 'tooltip', 'popconfirm', 'toast',
+  'shell', 'split', 'container', 'flex', 'stack', 'cluster', 'grid', 'columns',
+  'card', 'panel', 'config-provider', 'table', 'data-grid', 'gantt',
+  'composer', 'approval', 'failure', 'login', '404', '503',
+])
+
+export function demoSurface(id: string) {
+  return insetDemos.has(id) ? 'inset' : 'surface'
+}
+
 /** Two G's, one inside the other, sharing a crossbar. */
 export const LOGO = `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true">
   <path d="M19.11 4.41 A12 12 0 1 0 28 16 H16" />
@@ -83,6 +99,15 @@ export function settlePage(): void {
     requestAnimationFrame(() => {
       const active = document.activeElement
       if (active instanceof HTMLElement && active.closest('.page')) active.blur()
+        const side = document.querySelector<HTMLElement>('.side')
+        const item = side?.querySelector<HTMLElement>('[aria-current="page"]')
+        if (side && item && side.clientHeight) {
+          const bounds = side.getBoundingClientRect()
+          const selected = item.getBoundingClientRect()
+          if (selected.top < bounds.top || selected.bottom > bounds.bottom) {
+            side.scrollTop += selected.top - bounds.top - (side.clientHeight - selected.height) / 2
+          }
+        }
       window.scrollTo(0, 0)
     })
   )

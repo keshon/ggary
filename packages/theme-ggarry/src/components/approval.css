@@ -15,7 +15,7 @@
 [data-scope='approval'][data-part='root'] {
   gap: var(--ggarry-space-3);
   padding: var(--ggarry-space-4);
-  border: 1px solid var(--ggarry-border-accent);
+  border: 1px solid var(--ggarry-border-default);
   border-inline-start: var(--ggarry-size-edge) solid var(--ggarry-border-accent);
   border-radius: var(--ggarry-radius-lg);
   background: var(--ggarry-bg-surface);
@@ -102,7 +102,6 @@
 [data-scope='approval'][data-part='root']:not([data-state='pending']) {
   border-color: var(--ggarry-border-default);
   border-inline-start-color: var(--ggarry-border-default);
-  background: transparent;
   box-shadow: none;
 }
 [data-scope='approval'][data-part='root']:not([data-state='pending']) > [data-part='head'] > [data-part='icon'] {

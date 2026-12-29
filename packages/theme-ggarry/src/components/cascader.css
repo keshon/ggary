@@ -81,7 +81,7 @@
 [data-scope='cascader'][data-part='content'] {
   border: 1px solid var(--ggarry-border-default);
   border-radius: var(--ggarry-radius-lg);
-  background: var(--ggarry-bg-surface);
+  background: var(--ggarry-bg-raised);
   box-shadow: var(--ggarry-shadow-popover);
   font-family: var(--ggarry-font-family-sans);
 }
@@ -103,21 +103,12 @@
   font-size: var(--ggarry-font-size-md);
 }
 [data-scope='cascader'][data-part='item']:hover:not([data-disabled]):not([data-highlighted]) {
-  background: var(--ggarry-bg-subtle);
+  background: var(--ggarry-interaction-hover);
 }
 /* The path through the columns: a tint. */
 [data-scope='cascader'][data-part='item'][data-highlighted] {
-  background: var(--ggarry-bg-accent-subtle);
+  background: var(--ggarry-interaction-selected);
   color: var(--ggarry-text-accent);
-}
-/* Where the keyboard is: the accent's fill, and no ring over it — the card
-   clips a ring at its edge, and the fill says it already. */
-[data-scope='cascader'][data-part='item']:focus-visible {
-  outline: none;
-}
-[data-scope='cascader'][data-part='item'][data-highlighted]:focus-visible {
-  background: var(--ggarry-bg-accent);
-  color: var(--ggarry-text-on-accent);
 }
 [data-scope='cascader'][data-part='item'][data-chosen] {
   font-weight: var(--ggarry-font-weight-semibold);

@@ -1,0 +1,21 @@
+{
+  "name": "ggary-pilot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@ggary/core": "file:vendor/ggary-core-0.1.2.tgz",
+    "@ggary/icons": "file:vendor/ggary-icons-0.1.2.tgz",
+    "@ggary/react": "file:vendor/ggary-react-0.1.2.tgz",
+    "@ggary/structure": "file:vendor/ggary-structure-0.1.2.tgz",
+    "@ggary/theme-ggarry": "file:vendor/ggary-theme-ggarry-0.1.2.tgz",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

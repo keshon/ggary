@@ -97,7 +97,7 @@ export function Shell(props: ShellProps) {
         )}
         {header}
       </header>
-      <main {...api.mainProps}>{children}</main>
+      <main {...api.mainProps} inert={modal && api.open}>{children}</main>
       {footer != null && <footer {...api.footerProps}>{footer}</footer>}
     </div>
     </Primitive.Root>

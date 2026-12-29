@@ -76,7 +76,7 @@
 }
 
 [data-scope='nav'][data-part='item']:hover {
-  background: var(--ggarry-bg-subtle);
+  background: var(--ggarry-interaction-hover);
   color: var(--ggarry-text-default);
 }
 [data-scope='nav'][data-part='item']:focus-visible {
@@ -85,7 +85,7 @@
 }
 
 [data-scope='nav'][data-part='item'][data-current] {
-  background: var(--ggarry-bg-accent-subtle);
+  background: var(--ggarry-interaction-selected);
   color: var(--ggarry-text-accent);
   font-weight: var(--ggarry-font-weight-medium);
   box-shadow: inset var(--ggarry-size-edge) 0 0 0 var(--ggarry-border-accent);
@@ -122,7 +122,7 @@
   color: var(--ggarry-text-muted);
 }
 [data-scope='nav'][data-part='toggle']:hover {
-  background: var(--ggarry-bg-subtle);
+  background: var(--ggarry-interaction-hover);
   color: var(--ggarry-text-default);
 }
 [data-scope='nav'][data-part='toggle']:focus-visible {
@@ -182,4 +182,40 @@
   [data-scope='nav'][data-part='item'],
   [data-scope='nav'][data-part='toggle-icon'] { transition: none; }
   [data-scope='nav'][data-part='subitems']:not([hidden]) { animation: none; }
+}
+
+/* A compact page switcher composed of native links or buttons. */
+[data-gg-nav] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ggarry-rhythm-caption);
+}
+[data-gg-nav] > :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ggarry-rhythm-option);
+  padding: var(--ggarry-rhythm-option) var(--ggarry-rhythm-content);
+  border: 0;
+  border-radius: var(--ggarry-radius-full);
+  background: transparent;
+  color: var(--ggarry-text-muted);
+  font: inherit;
+  font-weight: var(--ggarry-font-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+}
+@media (hover: hover) {
+  [data-gg-nav] > :is(a, button):hover {
+    color: var(--ggarry-text-default);
+    background: var(--ggarry-interaction-hover);
+  }
+}
+[data-gg-nav] > :is(a, button)[aria-current='page'] {
+  color: var(--ggarry-text-accent);
+  background: var(--ggarry-interaction-selected);
+  font-weight: var(--ggarry-font-weight-semibold);
+}
+[data-gg-nav] > :is(a, button):focus-visible {
+  outline: var(--ggarry-focus-ring-width) solid var(--ggarry-focus-ring);
+  outline-offset: var(--ggarry-focus-ring-offset);
 }

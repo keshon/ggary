@@ -1,21 +1,29 @@
-/* ==========================================================================
-   GGarry — scrollbars
-
-   Thin, with a thumb in the strong border's grey and no track or arrows, so
-   a column that scrolls reads as part of the board rather than a window's
-   chrome. The standard properties, not ::-webkit-scrollbar: Chrome and
-   Firefox draw them, and a browser that does not keeps its own bar.
-
-   The colour is inherited, so it is set where a mode is — on the root and on
-   every [data-mode] island — to follow light and dark. The width is not
-   inherited: it is set on the kit's own elements, which are the scrollers
-   the kit makes, and on the page's root; a scroller of the page's own keeps
-   whatever width the page gives it.
-   ========================================================================== */
-
-:where(:root, [data-mode]) {
-  scrollbar-color: var(--ggarry-border-strong) transparent;
-}
-:where(:root, [data-scope]:not([data-scope='tabs'][data-part='list'])) {
+/* Native thumbs keep their hit area. Reset inherited colour at each part
+   so hovering a panel doesn't also light up its nested scrollers. */
+:where(:root, [data-scope]:not([data-scope='tabs'][data-part='list']), [data-gg-scroll]) {
   scrollbar-width: thin;
+}
+
+@media (forced-colors: none) {
+  :where(:root, [data-mode], [data-scope], [data-gg-scroll]) {
+    --ggarry-scroll-idle: color-mix(in srgb, var(--gg-text-muted) 18%, transparent);
+    --ggarry-scroll-hover: color-mix(in srgb, var(--gg-text-muted) 65%, transparent);
+    scrollbar-color: var(--ggarry-scroll-idle) transparent;
+  }
+
+  :where([data-scope], [data-gg-scroll]):is(:focus-visible, :has(:focus-visible)) {
+    scrollbar-color: var(--gg-text-muted) transparent;
+  }
+
+  @media (hover: hover) {
+    :where([data-scope]:hover, [data-gg-scroll]:hover) {
+      scrollbar-color: var(--ggarry-scroll-hover) transparent;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    :where(:root, [data-mode], [data-scope], [data-gg-scroll]) {
+      scrollbar-color: var(--gg-text-muted) transparent;
+    }
+  }
 }

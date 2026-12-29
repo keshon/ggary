@@ -17,6 +17,7 @@
 }
 [data-scope='segmented-control'][data-part='root'][data-full-width] {
   display: flex;
+  inline-size: 100%;
 }
 [data-scope='segmented-control'][data-part='root'][data-full-width] > [data-part='item'] {
   flex: 1 1 0;

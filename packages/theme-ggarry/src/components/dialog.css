@@ -14,7 +14,7 @@
   margin: auto;
   inline-size: min(var(--dialog-width), 100vw - 32px);
   max-block-size: min(85dvh, 100dvh - 32px);
-  background: var(--ggarry-bg-surface);
+  background: var(--ggarry-bg-overlay);
   color: var(--ggarry-text-default);
   border: 1px solid var(--ggarry-border-default);
   border-radius: var(--ggarry-radius-lg);

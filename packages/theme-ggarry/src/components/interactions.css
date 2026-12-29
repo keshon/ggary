@@ -1,0 +1,29 @@
+/* A highlighted item is the target of the next action. A checked item
+   remains selected as the pointer and keyboard travel through the list. */
+@media (forced-colors: none) {
+  :is([data-scope='menu'], [data-scope='select'], [data-scope='combobox'],
+      [data-scope='time-picker'], [data-scope='command-palette'])[data-part='item'][data-highlighted]:not([data-disabled]) {
+    background: var(--ggarry-interaction-hover);
+  }
+
+  /* Menus and select lists move DOM focus. Keep the existing focus ring
+     inside the row so scrolling containers cannot clip it. */
+  :is([data-scope='menu'], [data-scope='select'], [data-scope='cascader'])[data-part='item']:focus-visible {
+    outline-offset: calc(-1 * var(--ggarry-focus-ring-width));
+  }
+  :is([data-scope='menu'], [data-scope='select'], [data-scope='cascader'])[data-part='item'][data-highlighted]:focus-visible:not([data-disabled]) {
+    background: var(--ggarry-interaction-selected);
+  }
+
+  /* Editable lists keep focus in the field. If the highlighted row isn't
+     under the pointer, mark it without moving focus out of the input. */
+  :is([data-scope='combobox'], [data-scope='time-picker'], [data-scope='command-palette'])[data-part='item'][data-highlighted]:not(:hover, [data-disabled]) {
+    background: var(--ggarry-interaction-selected);
+    box-shadow: inset var(--ggarry-size-edge) 0 var(--ggarry-border-accent);
+  }
+
+  :is([data-scope='menu'], [data-scope='select'], [data-scope='combobox'],
+      [data-scope='time-picker'], [data-scope='command-palette'], [data-scope='cascader'])[data-part='item'][data-highlighted]:active:not([data-disabled]) {
+    background: var(--ggarry-interaction-pressed);
+  }
+}

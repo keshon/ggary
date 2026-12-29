@@ -15,7 +15,7 @@
 [data-scope='toast'][data-part='toast'] {
   gap: var(--ggarry-space-3);
   padding: var(--ggarry-space-3) var(--ggarry-space-3) var(--ggarry-space-3) var(--ggarry-space-4);
-  background: var(--ggarry-bg-surface);
+  background: var(--ggarry-bg-raised);
   color: var(--ggarry-text-default);
   border: 1px solid var(--ggarry-border-default);
   border-radius: var(--ggarry-radius-lg);

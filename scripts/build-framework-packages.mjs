@@ -1,5 +1,7 @@
 // Build isolated distributable packages without changing workspace source exports.
 const adapter = process.argv.includes('svelte') ? 'svelte' : 'react'
+const release = process.env.GGARY_VERSION || '0.1.2'
+if (!/^\d+\.\d+\.\d+(-[a-z0-9.-]+)?$/.test(release)) throw new Error('Invalid GGARY_VERSION')
 import ts from 'typescript'
 import { spawnSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
@@ -47,10 +49,10 @@ for (const name of ['core', adapter, 'icons', 'structure', 'theme-ggarry']) {
   // Candidate manifests are intentionally non-publishable; sibling versions
   // must match the artifacts packed together, rather than resolve arbitrary releases.
   manifest.private = true
+  manifest.version = release
   for (const [dependency, version] of Object.entries(manifest.dependencies ?? {})) {
     if (dependency.startsWith('@ggary/')) {
-      const sibling = JSON.parse(readFileSync(join(root, 'packages', dependency.slice(7), 'package.json'), 'utf8'))
-      manifest.dependencies[dependency] = sibling.version
+      manifest.dependencies[dependency] = release
     }
   }
   manifest.files = ['dist', 'src', '*.mjs', 'contract.json']

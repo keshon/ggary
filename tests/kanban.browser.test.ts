@@ -213,10 +213,15 @@ describe('a practical board', () => {
 
   it('a column scrolls with the theme’s thin bar, which follows a dark island', async () => {
     const { host, list } = await mountTall()
+    await userEvent.hover(list('doing'))
     const style = getComputedStyle(list('todo'))
     expect(style.scrollbarWidth).toBe('thin')
     const light = style.scrollbarColor
-    expect(light).toMatch(/^rgb\(.+\) rgba\(0, 0, 0, 0\)$/)
+    expect(light).toMatch(/^color\(srgb .+ \/ 0\.18\) rgba\(0, 0, 0, 0\)$/)
+    await userEvent.hover(list('todo'))
+    expect(style.scrollbarColor).toContain('/ 0.65)')
+    await userEvent.hover(list('doing'))
+    expect(style.scrollbarColor).toBe(light)
     host.dataset.mode = 'dark'
     await frames(1)
     expect(getComputedStyle(list('todo')).scrollbarColor).not.toBe(light)

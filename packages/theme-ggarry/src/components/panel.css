@@ -17,10 +17,10 @@
 }
 
 [data-scope='panel'][data-part='header'] {
-  gap: var(--ggarry-space-3);
+  gap: var(--ggarry-rhythm-content);
   /* A small control's height below the inset, so headers with and without actions line up. */
   min-block-size: calc(var(--ggarry-size-control-sm) + var(--ggarry-space-3));
-  padding: var(--ggarry-space-3) var(--ggarry-space-4) 0;
+  padding: var(--ggarry-rhythm-content) var(--ggarry-rhythm-group) 0;
 }
 
 /* A step under the data it names; rank moves it (card.css). */
@@ -32,11 +32,19 @@
 }
 
 [data-scope='panel'][data-part='actions'] {
-  gap: var(--ggarry-space-1);
+  gap: var(--ggarry-rhythm-caption);
 }
 
 [data-scope='panel'][data-part='body'] {
-  padding: var(--ggarry-space-4);
+  padding: var(--ggarry-rhythm-group);
 }
 [data-scope='panel'][data-part='body'][data-body='flush'] { padding: 0; }
 [data-scope='panel'][data-part='body'][data-body='list'] { padding: var(--ggarry-space-2) 0; }
+
+/* Single-child panels keep their normal sizing and scroll behavior. */
+[data-scope='panel'][data-part='body'][data-body='padded']:has(> :nth-child(2)) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--ggarry-rhythm-content);
+}

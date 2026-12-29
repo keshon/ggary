@@ -14,6 +14,7 @@ import {
   Input,
   Nav,
   PageHeader,
+  Panel,
   Section,
   Shell,
   Split,
@@ -62,6 +63,27 @@ function render(node: ReactNode) {
   flushSync(() => root.render(node))
   return host.firstElementChild as HTMLElement
 }
+
+describe('composition spacing', () => {
+  const distance = (parent: Element) =>
+    parent.children[1].getBoundingClientRect().top - parent.children[0].getBoundingClientRect().bottom
+
+  it('uses the parent gap once, including explicit zero and nested sections', () => {
+    for (const [gap, expected] of [['none', 0], ['tight', 8], ['default', 16], ['loose', 32]] as const) {
+      const stack = render(h(Stack, { gap }, h(Section, { title: 'One' }), h(Section, { title: 'Two' })))
+      expect(distance(stack)).toBeCloseTo(expected)
+    }
+  })
+
+  it('keeps captions close and removes native paragraph margins in a panel', () => {
+    const heading = render(h(Stack, null, h('h2', null, 'Nodes'), h('small', null, 'Production')))
+    expect(distance(heading)).toBeCloseTo(4)
+    const panel = render(h(Panel, null, h('p', null, 'First'), h('p', null, 'Second')))
+    const body = panel.querySelector('[data-part="body"]')!
+    expect(distance(body)).toBeCloseTo(12)
+    expect(getComputedStyle(body).paddingTop).toBe('20px')
+  })
+})
 
 function shell(collapse: 'drawer' | 'bar' = 'drawer') {
   document.body.style.margin = '0'
@@ -128,6 +150,7 @@ describe('the shell', () => {
     }
     await userEvent.keyboard('{Escape}')
     await until(() => host.dataset.state === 'closed')
+    await until(() => document.activeElement === toggle())
     expect(document.activeElement).toBe(toggle())
     expect(main().inert).toBe(false)
   })

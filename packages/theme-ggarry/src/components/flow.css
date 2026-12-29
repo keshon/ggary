@@ -10,17 +10,17 @@
 /* A flexbox's gap follows its direction: a column is the rhythm of a screen's
    blocks, a row the shorter one of controls beside each other. Stack and
    Cluster are the two directions, so they keep the steps they always had. */
-:is([data-scope='flex'], [data-scope='stack'], [data-scope='cluster'])[data-part='root'][data-direction='column'] { gap: var(--ggarry-space-4); }
-:is([data-scope='flex'], [data-scope='stack'], [data-scope='cluster'])[data-part='root'][data-direction='column'][data-gap='tight'] { gap: var(--ggarry-space-2); }
-:is([data-scope='flex'], [data-scope='stack'], [data-scope='cluster'])[data-part='root'][data-direction='column'][data-gap='loose'] { gap: var(--ggarry-space-8); }
-:is([data-scope='flex'], [data-scope='stack'], [data-scope='cluster'])[data-part='root'][data-direction='row'] { gap: var(--ggarry-space-3); }
-:is([data-scope='flex'], [data-scope='stack'], [data-scope='cluster'])[data-part='root'][data-direction='row'][data-gap='tight'] { gap: var(--ggarry-space-2); }
-:is([data-scope='flex'], [data-scope='stack'], [data-scope='cluster'])[data-part='root'][data-direction='row'][data-gap='loose'] { gap: var(--ggarry-space-5); }
+:is([data-scope='flex'], [data-scope='stack'], [data-scope='cluster'])[data-part='root'][data-direction='column'] { gap: var(--ggarry-rhythm-block); }
+:is([data-scope='flex'], [data-scope='stack'], [data-scope='cluster'])[data-part='root'][data-direction='column'][data-gap='tight'] { gap: var(--ggarry-rhythm-option); }
+:is([data-scope='flex'], [data-scope='stack'], [data-scope='cluster'])[data-part='root'][data-direction='column'][data-gap='loose'] { gap: var(--ggarry-rhythm-section); }
+:is([data-scope='flex'], [data-scope='stack'], [data-scope='cluster'])[data-part='root'][data-direction='row'] { gap: var(--ggarry-rhythm-content); }
+:is([data-scope='flex'], [data-scope='stack'], [data-scope='cluster'])[data-part='root'][data-direction='row'][data-gap='tight'] { gap: var(--ggarry-rhythm-option); }
+:is([data-scope='flex'], [data-scope='stack'], [data-scope='cluster'])[data-part='root'][data-direction='row'][data-gap='loose'] { gap: var(--ggarry-rhythm-group); }
 :is([data-scope='flex'], [data-scope='stack'], [data-scope='cluster'])[data-part='root'][data-gap='none'] { gap: 0; }
 
 /* The columns' gutter, down and across alike: a grid of panels. */
-[data-scope='columns'][data-part='root'] { gap: var(--ggarry-space-4); }
-[data-scope='columns'][data-part='root'][data-gap='tight'] { gap: var(--ggarry-space-2); }
+[data-scope='columns'][data-part='root'] { gap: var(--ggarry-rhythm-block); }
+[data-scope='columns'][data-part='root'][data-gap='tight'] { gap: var(--ggarry-rhythm-option); }
 [data-scope='columns'][data-part='root'][data-gap='loose'] { gap: var(--ggarry-space-6); }
 [data-scope='columns'][data-part='root'][data-gap='none'] { gap: 0; }
 
@@ -28,12 +28,12 @@
    frame: min() keeps a single column inside a narrow screen. */
 [data-scope='grid'][data-part='root'] {
   --grid-min: 260px;
-  gap: var(--ggarry-space-4);
+  gap: var(--ggarry-rhythm-block);
   grid-template-columns: repeat(auto-fit, minmax(min(var(--grid-min), 100%), 1fr));
 }
 [data-scope='grid'][data-part='root'][data-columns='tight'] { --grid-min: 180px; }
 [data-scope='grid'][data-part='root'][data-columns='wide'] { --grid-min: 380px; }
-[data-scope='grid'][data-part='root'][data-gap='tight'] { gap: var(--ggarry-space-2); }
+[data-scope='grid'][data-part='root'][data-gap='tight'] { gap: var(--ggarry-rhythm-option); }
 [data-scope='grid'][data-part='root'][data-gap='loose'] { gap: var(--ggarry-space-6); }
 [data-scope='grid'][data-part='root'][data-gap='none'] { gap: 0; }
 
@@ -50,4 +50,21 @@
 
 @media (width < 40rem) {
   [data-scope='container'][data-part='root'] { padding-inline: var(--ggarry-space-4); }
+}
+
+/* The parent owns block spacing. Text inside rich content keeps its margins. */
+:where(
+  [data-scope='stack'][data-part='root'],
+  [data-scope='flex'][data-part='root'],
+  [data-scope='cluster'][data-part='root'],
+  [data-scope='grid'][data-part='root'],
+  [data-scope='section'][data-part='body'],
+  [data-scope='panel'][data-body='padded']
+) > :is(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, figure, pre, blockquote, hr) {
+  margin-block: 0;
+}
+
+/* Group a title and its supporting line without a one-off wrapper style. */
+[data-scope='stack'][data-part='root'][data-gap='default']:has(> :is(h1,h2,h3,h4,h5,h6):first-child + :is(p,small):last-child) {
+  gap: var(--ggarry-rhythm-caption);
 }

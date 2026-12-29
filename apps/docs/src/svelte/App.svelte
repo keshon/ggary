@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Component } from 'svelte'
   import { Button, Nav, Search, SegmentedControl } from '@ggary/svelte'
-  import { FRAMEWORKS, LOGO, currentPage, goToFramework, navGroups, onRouteChange } from '../site'
+  import { FRAMEWORKS, LOGO, currentPage, demoSurface, goToFramework, navGroups, onRouteChange } from '../site'
   import { MODES, getMode, onModeChange, setMode, type Mode } from '../theme'
 
   /** Each page's Svelte demo, loaded when it is first read. */
@@ -74,7 +74,7 @@
     </div>
   </header>
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
-  <aside class="side" id="side" popover="" bind:this={side} onclick={closeOnLink}>
+  <aside class="side" data-gg-scroll="" id="side" popover="" bind:this={side} onclick={closeOnLink}>
     {#if groups.length}
       <Nav label="Components" numbered={!navigationQuery.trim()} {groups} />
     {:else}
@@ -83,7 +83,7 @@
   </aside>
   <main class="main">
     {#key page.id}
-      <article class="page">
+      <article class="page" data-stage={demoSurface(page.id)} data-page={page.id}>
         <h1 class="page-title">{page.title}</h1>
         {#if ['dialog', 'sheet', 'select', 'combobox', 'popover', 'tooltip', 'menu', 'context-menu', 'menubar', 'popconfirm', 'command-palette', 'tabs', 'accordion', 'slider', 'range-slider', 'chip-group', 'toolbar', 'ribbon', 'calendar', 'date-picker', 'time-picker'].includes(page.id)}<span class="implementation-badge">Built with Bits UI</span>{/if}
         {#await demo then loaded}

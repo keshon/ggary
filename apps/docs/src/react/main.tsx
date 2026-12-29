@@ -5,7 +5,7 @@ import { implementationFor, implementationBadge } from './implementation'
 import { lazy, StrictMode, Suspense, useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Button, Nav, Search, SegmentedControl } from '@ggary/react'
-import { FRAMEWORKS, LOGO, currentPage, goToFramework, navGroups, onRouteChange } from '../site'
+import { FRAMEWORKS, LOGO, currentPage, demoSurface, goToFramework, navGroups, onRouteChange } from '../site'
 import { MODES, getMode, onModeChange, setMode, type Mode } from '../theme'
 
 /** Each page's React demo, loaded when it is first read. */
@@ -77,7 +77,7 @@ function App() {
         </div>
       </header>
       <aside
-        className="side"
+        className="side" data-gg-scroll=""
         id="side"
         popover=""
         onClick={(event) => {
@@ -92,7 +92,7 @@ function App() {
         )}
       </aside>
       <main className="main">
-        <article className="page" key={page.id}>
+        <article className="page" data-stage={demoSurface(page.id)} data-page={page.id} key={page.id}>
           <h1 className="page-title">{page.title}</h1>
           <aside className="component-guidance" aria-label="Component information">
             <span className="implementation-badge">{implementationBadge(implementation.label)}</span>
