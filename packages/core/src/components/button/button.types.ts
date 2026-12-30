@@ -35,5 +35,7 @@ export interface ButtonProps {
   fullWidth?: boolean
   /** Square icon button. Supply an accessible name with aria-label. */
   iconOnly?: boolean
+  /** Circular surface for an icon-only action. */
+  round?: boolean
   type?: 'button' | 'submit' | 'reset'
 }

@@ -26,3 +26,147 @@
   font-weight:var(--ggarry-font-weight-semibold);
   padding-inline:var(--ggarry-space-2);
 }
+
+[data-gg-thread] [data-gg-revealed] {
+  outline: var(--ggarry-focus-ring-width) solid color-mix(in oklab, var(--ggarry-focus-ring) 50%, transparent);
+  outline-offset: var(--ggarry-space-1);
+  border-radius: var(--ggarry-radius-md);
+}
+[data-gg-thread] { container-type: inline-size; }
+[data-gg-markers] > div {
+  scrollbar-width: none;
+}
+[data-gg-markers] button {
+  --mark-length: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: transparent;
+  border: none;
+  padding: 0 0 0 10px;
+  width: 40px;
+  height: 11px;
+  cursor: pointer;
+  color: color-mix(in oklab, var(--ggarry-text-default) 20%, transparent);
+}
+[data-gg-markers] button::before {
+  content: '';
+  width: var(--mark-length);
+  height: 2px;
+  background: currentColor;
+  transition: width var(--ggarry-duration-fast) var(--ggarry-easing-standard), background var(--ggarry-duration-fast) var(--ggarry-easing-standard);
+}
+[data-gg-markers] [data-kind='error'] { color: color-mix(in oklab, var(--ggarry-text-danger) 55%, transparent); }
+[data-gg-markers] [data-kind='review'] { color: color-mix(in oklab, var(--ggarry-text-warning) 60%, transparent); }
+[data-gg-markers] button:has(+ button + button + button:is(:hover,:focus-visible)),
+[data-gg-markers] button:is(:hover,:focus-visible) + button + button + button { --mark-length: 9px; }
+[data-gg-markers] button:has(+ button + button:is(:hover,:focus-visible)),
+[data-gg-markers] button:is(:hover,:focus-visible) + button + button { --mark-length: 14px; }
+[data-gg-markers] button:has(+ button:is(:hover,:focus-visible)),
+[data-gg-markers] button:is(:hover,:focus-visible) + button { --mark-length: 20px; }
+[data-gg-markers] button:is(:hover,:focus-visible) {
+  --mark-length: 26px;
+  color: var(--ggarry-text-default);
+  outline-offset: calc(-1 * var(--ggarry-focus-ring-offset));
+}
+[data-gg-markers] > [data-part="preview"] {
+  position: absolute;
+  top: calc(var(--gg-thread-reading-height, 100vh) / 2);
+  inset-inline-start: 44px;
+  transform: translateY(-50%);
+  min-height: calc(4lh + 2 * var(--ggarry-space-3) + var(--ggarry-space-1) + 2px);
+  box-sizing: border-box;
+  text-align: start;
+  width: 20rem;
+  padding: var(--ggarry-space-3);
+  border: 1px solid var(--ggarry-border-default);
+  border-radius: var(--ggarry-radius-lg);
+  box-shadow: var(--ggarry-shadow-popover);
+  color: var(--ggarry-text-default);
+  background: var(--ggarry-bg-surface);
+  font-size: var(--ggarry-font-size-sm);
+  line-height: var(--ggarry-line-height-normal);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--ggarry-duration-fast) var(--ggarry-easing-standard);
+}
+[data-gg-markers] :is(strong,small) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+[data-gg-markers] strong { font-weight: var(--ggarry-font-weight-semibold); }
+[data-gg-markers] small { margin-top: var(--ggarry-space-1); font-size: inherit; color: var(--ggarry-text-muted); }
+[data-gg-markers] > [data-part="preview"][data-visible="true"] { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: reduce) {
+  [data-gg-markers] button::before, [data-gg-markers] > [data-part="preview"] { transition: none; }
+}
+@container (max-width: 880px) {
+  [data-gg-markers] { display: none; }
+}
+[data-gg-message-actions], [data-gg-attachment] {
+  display: flex;
+  align-items: center;
+  gap: var(--ggarry-interaction-gap);
+  color: var(--ggarry-text-muted);
+  font-size: var(--ggarry-font-size-sm);
+}
+[data-gg-attachment] {
+  flex: none;
+  gap: var(--ggarry-space-2);
+  background: var(--ggarry-bg-subtle);
+  padding: var(--ggarry-space-1) var(--ggarry-space-2);
+  border-radius: var(--ggarry-radius-md);
+  max-width: min(100%, 18rem);
+  width: fit-content;
+}
+[data-gg-attachment] img { width: 48px; height: 48px; object-fit: cover; border-radius: var(--ggarry-radius-sm); }
+[data-gg-attachment] span[title] { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+[data-gg-attachments] { padding: var(--ggarry-space-2); gap: var(--ggarry-space-2); }
+
+/* Reading scale shared by both adapters. Keep control labels and times compact. */
+[data-gg-thread] [data-scope='turn'][data-from='user'] {
+  gap: calc(var(--ggarry-space-3) / 2);
+}
+[data-gg-thread] [data-scope='turn'][data-from='user'] > [data-part='body'],
+[data-gg-thread] [data-scope='prose'][data-part='root']:not([data-size='sm']) {
+  font-size: var(--ggarry-font-size-reading);
+  line-height: var(--ggarry-line-height-reading);
+  max-inline-size: 100%;
+  --prose-h2: var(--ggarry-font-size-reading-title);
+  --prose-h3: var(--ggarry-font-size-heading-4);
+}
+[data-gg-thread] [data-scope='composer'][data-part='root'] > [data-scope='textarea'][data-part='root'] {
+  font-size: var(--ggarry-font-size-reading);
+  line-height: var(--ggarry-line-height-draft);
+}
+[data-gg-thread] [data-scope='prose'][data-part='root'] > * + h2 { margin-block-start: 1.3em; }
+[data-gg-thread] [data-scope='prose'][data-part='root']:not([data-size='sm']) :is(pre, table) {
+  font-size: var(--ggarry-font-size-md);
+  line-height: var(--ggarry-line-height-normal);
+}
+[data-gg-thread] [data-scope='prose'][data-part='root'] table {
+  width: 100%;
+  display: table;
+  table-layout: fixed;
+}
+[data-gg-thread] [data-scope='prose'][data-part='root'] :is(th, td) {
+  padding: var(--ggarry-space-2) clamp(var(--ggarry-space-1), 1vw, var(--ggarry-space-3));
+  border-color: color-mix(in oklab, var(--ggarry-border-default) 65%, transparent);
+}
+[data-gg-thread] [data-scope='prose'][data-part='root'] [data-numeric] { text-align: end; }
+[data-gg-thread] [data-scope='prose'] :is(th, td):first-child { padding-inline-start: 0; }
+[data-gg-thread] [data-scope='prose'] :is(th, td):last-child { padding-inline-end: 0; }
+[data-gg-thread] [data-scope='turn'] [data-part='who'],
+[data-gg-thread] [data-scope='step'] :is([data-part='name'], [data-part='argument'], [data-part='output-body']),
+[data-gg-thread] [data-scope='step-group'] [data-part='title'],
+[data-gg-thread] [data-scope='thinking'] [data-part='label'],
+[data-gg-thread] [data-scope='diff'] :is([data-part='path'], [data-part='body']),
+[data-gg-thread] [data-scope='approval'] [data-part='what'],
+[data-gg-thread] [data-scope='failure'] [data-part='reason'] { font-size: var(--ggarry-font-size-sm); }
+[data-gg-thread] :is([data-scope='approval'], [data-scope='failure']) [data-part='title'] {
+  font-size: var(--ggarry-font-size-md);
+}

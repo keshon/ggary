@@ -13,6 +13,7 @@ export interface SuggestionsOptions {
   emptyLabel?: string
   onValueChange: (value: string) => void
   onSelectItem?: (item: ComposerSuggestion) => void
+  /** Ctrl/Command + Enter queues a draft. Plain Tab only completes a visible option. */
   onQueue?: (value: string) => void
 }
 export interface SuggestionList {
@@ -107,7 +108,16 @@ export function attachSuggestions(root: HTMLElement, id: string, options: () => 
     })
   }
   function key(event: KeyboardEvent) {
-    if (composing || event.isComposing || event.shiftKey || event.altKey || event.metaKey || event.ctrlKey) return
+    if (composing || event.isComposing || event.shiftKey || event.altKey) return
+    if (event.metaKey || event.ctrlKey) {
+      const queue = options().onQueue
+      if (event.key !== 'Enter' || !queue || !input.value.trim() || input.value.trimStart().startsWith('/')) return
+      event.preventDefault()
+      event.stopPropagation()
+      close()
+      queue(input.value)
+      return
+    }
     sync()
     const { key } = event
     const list = active
@@ -123,9 +133,6 @@ export function attachSuggestions(root: HTMLElement, id: string, options: () => 
         return
       }
       select(list.index)
-    } else if (key === 'Tab' && input.value.trim() && options().onQueue && !input.value.startsWith('/')) {
-      close()
-      options().onQueue?.(input.value)
     } else return
     event.preventDefault()
     event.stopPropagation()

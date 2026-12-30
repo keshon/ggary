@@ -1,9 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { mount as mountSvelte, unmount } from 'svelte'
+import ReadingThread from './fixtures/ReadingThread.svelte'
 import { page, userEvent } from '@vitest/browser/context'
 import '../packages/theme-ggarry/src/index.css'
 import { createElement as h } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import { Approval, Composer, ComposerSuggestions, Thread, Thinking, Turn } from '../packages/react/src/index'
+import { Attachment, MessageActions, Prose, revealThreadTarget, Approval, Composer, ComposerSuggestions, Thread, Thinking, Turn } from '../packages/react/src/index'
 
 /**
  * What only a browser can say about the conversation half of the agent layer:
@@ -237,4 +239,66 @@ it('fits suggestions inside the thread above the composer', async () => {
   const option = host.querySelector('[aria-selected=true]')!.getBoundingClientRect()
   expect(panel.top).toBeGreaterThanOrEqual(box(host, 'thread', 'root').getBoundingClientRect().top)
   expect(option.bottom).toBeLessThanOrEqual(panel.bottom)
+})
+
+it('keeps Tab for focus travel and queues only on an explicit chord', async () => {
+  const onQueue = vi.fn()
+  const host = await mount(h(ComposerSuggestions, {
+    items: [{value:'/help'}], onValueChange:vi.fn(), onQueue,
+    children:h(Composer, {label:'Draft', defaultValue:'Keep this draft'}),
+  }))
+  const field = host.querySelector('textarea')!
+  field.focus()
+  await userEvent.keyboard('{Tab}')
+  expect(onQueue).not.toHaveBeenCalled()
+  expect(document.activeElement).not.toBe(field)
+  field.focus()
+  await userEvent.keyboard('{Control>}{Enter}{/Control}')
+  expect(onQueue).toHaveBeenCalledWith('Keep this draft')
+})
+
+it('opens only the matched disclosure path and focuses its summary', async () => {
+  const host = await mount(h(Thread, { label:'Results', children:
+    h('details', {}, h('summary', {}, 'Group'),
+      h('details', {}, h('summary', {}, 'First')), h('details', {}, h('summary', {}, 'Match'))) }))
+  const [group, first, match] = host.querySelectorAll('details')
+  revealThreadTarget(match)
+  expect([group.open,first.open,match.open]).toEqual([true,false,true])
+  expect(document.activeElement).toBe(match.querySelector('summary'))
+})
+
+it.each(['React', 'Svelte'])('%s keeps attachments above the draft and reveals a marked answer', async (framework) => {
+  const remove = vi.fn()
+  await page.viewport(1000, 700)
+  let host: HTMLElement
+  let instance: ReturnType<typeof mountSvelte> | undefined
+  if (framework === 'Svelte') {
+    host = document.createElement('div')
+    document.body.append(host)
+    instance = mountSvelte(ReadingThread, { target: host, props: { remove } })
+    await wait(60)
+  } else host = await mount(h('div', { style: { height: 360 } }, h(Thread, {
+    label: 'History',
+    markers: [{ id: 'early', label: 'First question' }],
+    children: h('div', { style: { height: 900 } },
+      h('div', { id: 'early' }, h(Turn, { who: 'Assistant', children: h(Prose, null, h('p', null, 'Answer')) })),
+      h(MessageActions, { label: 'Answer actions', children: h('button', null, 'Quote') })),
+    composer: h(Composer, { label: 'Reply', placeholder: 'Reply',
+      attachments: h(Attachment, { name: 'file.txt', removeLabel: 'Remove', onRemove: remove }) }),
+  })), 950)
+  const root = box(host, 'thread', 'root')
+  expect(getComputedStyle(host.querySelector('[data-scope="prose"] p')!).fontSize).toBe('15px')
+  expect(getComputedStyle(host.querySelector('textarea')!).fontSize).toBe('15px')
+  expect(root.scrollTop).toBeGreaterThan(0)
+  const rail = host.querySelector('[data-gg-markers] > div')!.getBoundingClientRect()
+  const dock = root.querySelector('[data-part="dock"]')!
+  const center = root.getBoundingClientRect().top + (root.clientHeight - dock.clientHeight) / 2
+  expect(Math.abs(rail.top + rail.height / 2 - center)).toBeLessThan(2)
+  host.querySelector<HTMLButtonElement>('[data-gg-markers] button')!.click()
+  expect(root.scrollTop).toBe(0)
+  expect(host.querySelector('[data-gg-attachment]')!.getBoundingClientRect().bottom)
+    .toBeLessThanOrEqual(host.querySelector('textarea')!.getBoundingClientRect().top)
+  host.querySelector<HTMLButtonElement>('[data-gg-attachment] button')!.click()
+  expect(remove).toHaveBeenCalledOnce()
+  if (instance) await unmount(instance)
 })

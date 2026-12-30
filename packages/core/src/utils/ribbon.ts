@@ -1,3 +1,5 @@
+import { horizontalWheel } from './horizontal-scroll'
+
 /**
  * A long ribbon's scroll behaviour, attached once to its root.
  *
@@ -54,17 +56,7 @@ export function attachRibbonScrollers(root: HTMLElement): () => void {
     if (!(scroller instanceof HTMLElement)) return
     // A nested ribbon's scroller belongs to it, not to this root.
     if (target.closest(OWNER) !== root) return
-    // A diagonal gesture is already going sideways: leave it alone.
-    if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return
-    const step = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY
-    if (step === 0) return
-    const max = scroller.scrollWidth - scroller.clientWidth
-    // Nowhere to go at all: hand the gesture back to the page.
-    if (max <= NEST) return
-    // At the end of the room the gesture is swallowed, not mixed: scrolling
-    // on is scrolling back. The assignment clamps by itself.
-    event.preventDefault()
-    scroller.scrollLeft += step
+    horizontalWheel(scroller, event, true)
   }
 
   syncAll()

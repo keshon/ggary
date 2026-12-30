@@ -16,6 +16,7 @@
     /** The run in flight is to be stopped. */
     onStop?: () => void
     /** The message's other controls, before the send button in the bar. */
+    attachments?: Snippet
     children?: Snippet
     words?: ComposerWords
   }
@@ -34,6 +35,7 @@
     onValueChange,
     onSend,
     onStop,
+    attachments,
     children,
     words: ownWords,
   }: Props = $props()
@@ -51,6 +53,7 @@
 </script>
 
 <div {...api.rootProps}>
+  {#if attachments}<div data-part="attachments" data-gg-attachments="">{@render attachments()}</div>{/if}
   <Textarea {...api.fieldProps} bind:value {defaultValue} {onValueChange} />
   <div {...api.barProps}>
     {@render children?.()}

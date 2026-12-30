@@ -135,6 +135,7 @@
 @import './components/step.css' layer(gg.components);
 @import './components/log.css' layer(gg.components);
 @import './components/diff.css' layer(gg.components);
+@import './components/data-tree.css' layer(gg.components);
 @import './components/lanes.css' layer(gg.components);
 @import './components/interactions.css' layer(gg.components);
 
@@ -145,3 +146,5 @@
 /* Cross-component motion is centralized so equivalent React and Svelte
    surfaces enter and leave with the same spatial language. */
 @import './motion/surfaces.css' layer(gg.motion);
+
+@import './components/graph.css' layer(gg.components);

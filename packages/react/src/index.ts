@@ -214,4 +214,14 @@ export { NavSection } from './components/nav'
 export type { NavSectionProps } from './components/nav'
 export { NavRow } from './components/nav'
 export type { NavRowProps } from './components/nav'
-export { captureThreadPosition } from '@ggary/core/thread'
+export { captureThreadPosition, revealThreadTarget, revealText } from '@ggary/core/thread'
+
+export type { ThreadMarker } from '@ggary/core/thread'
+export { Attachment, MessageActions } from './components/thread/MessageExtras'
+export type { AttachmentProps } from '@ggary/core/thread'
+export { graphCubic, graphTransition, graphCurveClear, graphOrder, canLinkGraph, graphGrid, graphZoomAt } from '@ggary/core/graph'
+export type { GraphLink } from '@ggary/core/graph'
+
+export { DataTree, type DataTreeProps } from './components/data-tree'
+
+export { trackHorizontalScroll } from '@ggary/core'

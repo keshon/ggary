@@ -1,0 +1,4 @@
+[data-scope="graph"][data-part="root"] {
+  --graph-dot: var(--ggarry-border-strong);
+  --graph-group: var(--ggarry-border-control);
+}

@@ -1,28 +1,28 @@
 /* Native thumbs keep their hit area. Reset inherited colour at each part
    so hovering a panel doesn't also light up its nested scrollers. */
-:where(:root, [data-scope]:not([data-scope='tabs'][data-part='list']), [data-gg-scroll]) {
+:where(:root, [data-scope]:not([data-scope='tabs'][data-part='list']), :is([data-gg-scroll], [data-gg-attachments], [data-scope=prose] :is(pre, table))) {
   scrollbar-width: thin;
 }
 
 @media (forced-colors: none) {
-  :where(:root, [data-mode], [data-scope], [data-gg-scroll]) {
+  :where(:root, [data-mode], [data-scope], :is([data-gg-scroll], [data-gg-attachments], [data-scope=prose] :is(pre, table))) {
     --ggarry-scroll-idle: color-mix(in srgb, var(--gg-text-muted) 18%, transparent);
     --ggarry-scroll-hover: color-mix(in srgb, var(--gg-text-muted) 65%, transparent);
     scrollbar-color: var(--ggarry-scroll-idle) transparent;
   }
 
-  :where([data-scope], [data-gg-scroll]):is(:focus-visible, :has(:focus-visible)) {
+  :where([data-scope], :is([data-gg-scroll], [data-gg-attachments], [data-scope=prose] :is(pre, table))):is(:focus-visible, :has(:focus-visible)) {
     scrollbar-color: var(--gg-text-muted) transparent;
   }
 
   @media (hover: hover) {
-    :where([data-scope]:hover, [data-gg-scroll]:hover) {
+    :where([data-scope]:hover, :is([data-gg-scroll], [data-gg-attachments], [data-scope=prose] :is(pre, table)):hover) {
       scrollbar-color: var(--ggarry-scroll-hover) transparent;
     }
   }
 
   @media (prefers-contrast: more) {
-    :where(:root, [data-mode], [data-scope], [data-gg-scroll]) {
+    :where(:root, [data-mode], [data-scope], :is([data-gg-scroll], [data-gg-attachments], [data-scope=prose] :is(pre, table))) {
       scrollbar-color: var(--gg-text-muted) transparent;
     }
   }

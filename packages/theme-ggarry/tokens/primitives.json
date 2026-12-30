@@ -76,11 +76,11 @@
       "sans": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif",
       "mono": "ui-monospace, SFMono-Regular, 'JetBrains Mono', Consolas, monospace"
     },
-    "size": { "2xs": "11px", "xs": "12px", "sm": "13px", "md": "14px", "lg": "16px", "xl": "20px", "metric": "22px", "metric-headline": "28px",
+    "size": { "2xs": "11px", "xs": "12px", "sm": "13px", "md": "14px", "lg": "16px", "reading": "15px", "reading-title": "17px", "xl": "20px", "metric": "22px", "metric-headline": "28px",
       "heading-1": "28px", "heading-2": "22px", "heading-3": "18px", "heading-4": "16px" },
     "weight": { "normal": "400", "medium": "500", "semibold": "600" }
   },
-  "line-height": { "tight": "1.3", "snug": "1.4", "normal": "1.5", "relaxed": "1.6", "row": "20px", "caption": "16px" },
+  "line-height": { "tight": "1.3", "snug": "1.4", "normal": "1.5", "reading": "1.55", "draft": "1.45", "relaxed": "1.6", "row": "20px", "caption": "16px" },
   "size": {
     "control": { "sm": "28px", "md": "34px", "lg": "40px" },
     "field": { "compact": "180px", "default": "240px", "wide": "280px" },

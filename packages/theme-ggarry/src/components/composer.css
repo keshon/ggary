@@ -17,10 +17,10 @@
   --composer-pad: var(--ggarry-space-3);
   --composer-inset: calc(var(--composer-pad) - (var(--ggarry-size-control-sm) - var(--ggarry-line-height-row)) / 2);
 
-  border: 1px solid var(--ggarry-border-control);
+  border: 1px solid var(--ggarry-border-default);
   border-radius: var(--ggarry-radius-lg);
   background: var(--ggarry-bg-surface);
-  box-shadow: var(--ggarry-shadow-field);
+  box-shadow: var(--ggarry-shadow-sm);
   color: var(--ggarry-text-default);
   font-family: var(--ggarry-font-family-sans);
   /* The corners hold over the field and the bar alike. */
@@ -112,4 +112,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   [data-scope='composer']:is([data-part='root'], [data-part='send']) { transition: none; }
+}
+
+[data-scope='composer'][data-part='root']:has(textarea:placeholder-shown) [data-part='send']:not([data-busy]) {
+  background: var(--ggarry-bg-muted);
+  color: var(--ggarry-text-muted);
+  box-shadow: none;
 }

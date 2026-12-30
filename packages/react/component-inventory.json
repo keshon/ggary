@@ -273,6 +273,15 @@
     "verification": "Ownership inventory only; not an accessibility certification"
   },
   {
+    "directory": "data-tree",
+    "primitives": [],
+    "internalComponents": [
+      "icon"
+    ],
+    "decision": "Retain GGary presentation or small utility; no blanket primitive migration",
+    "verification": "Ownership inventory only; not an accessibility certification"
+  },
+  {
     "directory": "date-picker",
     "primitives": [
       "direction-provider",
@@ -912,7 +921,8 @@
     "primitives": [],
     "internalComponents": [
       "button",
-      "icon"
+      "icon",
+      "skeleton"
     ],
     "decision": "Retain GGary presentation or small utility; no blanket primitive migration",
     "verification": "Ownership inventory only; not an accessibility certification"

@@ -14,6 +14,7 @@ export interface ComposerProps extends CoreComposerProps {
   /** The run in flight is to be stopped. */
   onStop?: () => void
   /** The message's other controls, before the send button in the bar. */
+  attachments?: ReactNode
   children?: ReactNode
   words?: ComposerWords
 }
@@ -39,6 +40,7 @@ export function Composer(props: ComposerProps) {
 
   return (
     <div {...api.rootProps}>
+      {props.attachments && <div data-part="attachments" data-gg-attachments="">{props.attachments}</div>}
       <Textarea ref={field} {...api.fieldProps} {...valueProps} onValueChange={onValueChange} />
       <div {...api.barProps}>
         {children}

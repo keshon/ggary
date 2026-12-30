@@ -118,3 +118,17 @@
 [data-scope='prose'][data-part='root'] dd {
   margin-inline-start: var(--ggarry-space-4);
 }
+
+[data-scope='prose'][data-part='root'] {
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+[data-scope='prose'] :not(pre) > code {
+  padding: .08em .32em;
+  border-radius: var(--ggarry-radius-sm);
+  background: var(--ggarry-bg-subtle);
+  font: .88em var(--ggarry-font-family-mono);
+}
+[data-scope='prose'] :is(pre, table) { overflow-x: auto; max-width: 100%; }
+[data-scope='prose'] table { display: block; }
+[data-scope='prose'] strong { font-weight: var(--ggarry-font-weight-semibold); }

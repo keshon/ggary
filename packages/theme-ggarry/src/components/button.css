@@ -202,3 +202,7 @@
 [data-gg-compact] [data-scope='button'][data-emphasis='minimal']:not([data-destructive],[aria-pressed='true'],[aria-expanded='true'],[data-disabled]) {
   --button-fg:var(--ggarry-text-muted);
 }
+
+[data-scope='button'][data-part='root'][data-icon-only][data-round] {
+  --button-radius: var(--ggarry-radius-full);
+}

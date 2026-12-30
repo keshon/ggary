@@ -122,3 +122,16 @@
 [data-scope='step-group'][data-size='md'] > summary { min-block-size:var(--ggarry-size-control-md); }
 [data-scope='nav']:is([data-part='section'],[data-part='row'])[data-size='lg'] > button,
 [data-scope='step-group'][data-size='lg'] > summary { min-block-size:var(--ggarry-size-control-lg); }
+
+details[data-gg-review] > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ggarry-space-2);
+  cursor: pointer;
+  padding: var(--ggarry-space-2) var(--ggarry-space-3);
+  font-size: var(--ggarry-font-size-sm);
+  color: var(--ggarry-text-muted);
+  overflow-wrap: anywhere;
+}
+details[data-gg-review] > summary:hover { background: var(--ggarry-interaction-hover); }
+details[data-gg-review][open] > summary > svg:first-child { transform: rotate(90deg); }

@@ -148,3 +148,5 @@ export * as ribbon from './components/ribbon'
 export * as table from './components/table'
 
 export { observeSliderLabels } from './utils/slider-labels'
+
+export { trackHorizontalScroll } from './utils/horizontal-scroll'

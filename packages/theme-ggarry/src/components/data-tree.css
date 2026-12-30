@@ -1,0 +1,56 @@
+[data-scope="data-tree"] {
+  min-width: 0;
+  color: var(--ggarry-text-default);
+  font: 400 13px/1.55 var(--ggarry-font-family-mono);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+[data-scope="data-tree"] :is([data-part="pair"],summary) {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 4px 6px;
+  border-radius: var(--ggarry-radius-control-sm);
+}
+[data-scope="data-tree"] summary {
+  list-style: none;
+  cursor: pointer;
+  align-items: center;
+  gap: 5px;
+}
+[data-scope="data-tree"] summary:hover { background: var(--ggarry-interaction-hover); }
+[data-scope="data-tree"] summary > [data-icon] { width: 14px; height: 14px; color: var(--ggarry-text-muted); }
+[data-scope="data-tree"] details[open] > summary > [data-icon] { transform: rotate(90deg); }
+[data-scope="data-tree"] [data-part="children"] { margin-left: 12px; padding-left: 10px; border-left: 1px solid var(--ggarry-border-default); }
+[data-scope="data-tree"] [data-part="key"] { font-weight: var(--ggarry-font-weight-semibold); }
+[data-scope="data-tree"] [data-kind] { min-width: 0; white-space: pre-wrap; }
+[data-scope="data-tree"] [data-kind="string"] { color: var(--ggarry-text-success); }
+[data-scope="data-tree"] [data-kind="number"] { color: var(--ggarry-text-accent); }
+[data-scope="data-tree"] [data-kind="boolean"] { color: var(--ggarry-text-accent); background: var(--ggarry-interaction-selected); padding: 0 5px; border-radius: var(--ggarry-radius-control-sm); }
+[data-scope="data-tree"] :is([data-kind="array"],[data-kind="object"],[data-kind="null"],[data-kind="undefined"]) { color: var(--ggarry-text-muted); font: 400 12px/1.5 var(--ggarry-font-family-sans); }
+
+
+[data-scope="data-tree"] button[data-part="pair"] {
+  width: 100%;
+  text-align: start;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+[data-scope="data-tree"] button[data-part="pair"]:is(:hover,:focus-visible) {
+  background: var(--ggarry-interaction-selected);
+}
+
+[data-scope="data-tree"]:has(> table) { overflow: auto; scrollbar-width: thin; }
+[data-scope="data-tree"] table { border-collapse: collapse; width: 100%; }
+[data-scope="data-tree"] :is(td, th) {
+  padding: 6px;
+  border-bottom: 1px solid var(--ggarry-border-strong);
+  text-align: start;
+  vertical-align: top;
+}
+[data-scope="data-tree"] th { font-weight: var(--ggarry-font-weight-semibold); }
+[data-scope="data-tree"] tbody tr:hover { background: var(--ggarry-interaction-hover); }

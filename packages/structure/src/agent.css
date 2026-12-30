@@ -548,3 +548,32 @@
   text-align:start;
   overflow-wrap:anywhere;
 }
+
+[data-gg-attachments] {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  overflow-x: auto;
+  min-inline-size: 0;
+}
+[data-scope='composer'][data-part='root'][data-bar='edge']:has(> [data-gg-attachments]) > :is([data-scope='textarea'][data-part='root'], [data-part='bar']) {
+  grid-row: 2;
+}
+[data-gg-markers] {
+  position: sticky;
+  top: 0;
+  flex: none;
+  block-size: 0;
+  z-index: 1;
+}
+[data-gg-markers] > div {
+  position: absolute;
+  inset-inline-start: 0;
+  display: grid;
+  /* Auto margins center the rail without trapping fixed previews in a transform. */
+  inset-block: 0 calc(-1 * var(--gg-thread-reading-height, 100vh));
+  margin-block: auto;
+  block-size: max-content;
+  max-block-size: min(50vh, var(--gg-thread-reading-height, 100vh));
+  overflow: auto;
+}

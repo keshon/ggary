@@ -13,9 +13,8 @@
 
 [data-scope='skeleton'][data-part='bar'] {
   border-radius: var(--ggarry-radius-sm);
-  /* border-default, not bg-muted: muted is a step from white that reads as a
-     printing defect under a pulse, as Instrument warned about its own ramp. */
-  background: var(--ggarry-border-default);
+  --skeleton-fill: color-mix(in oklab, var(--ggarry-border-default) 55%, transparent);
+  background: var(--skeleton-fill);
   animation: ggarry-fade var(--ggarry-duration-pulse) var(--ggarry-easing-breathe) infinite;
 }
 

@@ -262,3 +262,15 @@
 @media (hover:hover) {
   [data-scope='nav'][data-part='row']:not(:hover):not(:focus-within) > [data-part='actions'] {opacity:0;}
 }
+
+[data-gg-quiet] [data-scope='nav'][data-part='row'] > button[aria-current] {
+  color: var(--ggarry-text-default);
+  background: var(--ggarry-bg-muted);
+}
+@supports (mask-image: linear-gradient(black,transparent)) {
+  [data-gg-quiet] [data-scope='nav'][data-part='row'] > button span:first-child {
+    text-overflow: clip;
+    padding-inline-end: 1em;
+    mask-image: linear-gradient(to right, black calc(100% - 1em), transparent);
+  }
+}

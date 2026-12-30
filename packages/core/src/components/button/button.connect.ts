@@ -15,6 +15,7 @@ export function connect<T = Dict>(props: ButtonProps, normalize: Normalizer<T>) 
     disabled = false,
     loading = false,
     iconOnly = false,
+    round = false,
     fullWidth = false,
     type = 'button',
   } = props
@@ -30,6 +31,7 @@ export function connect<T = Dict>(props: ButtonProps, normalize: Normalizer<T>) 
       'data-size': size,
       'data-disabled': disabled ? '' : undefined,
       'data-loading': loading ? '' : undefined,
+      'data-round': round && iconOnly ? '' : undefined,
       'data-icon-only': iconOnly ? '' : undefined,
       'data-full-width': fullWidth && !iconOnly ? '' : undefined,
     }),

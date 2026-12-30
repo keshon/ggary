@@ -130,4 +130,16 @@ export { default as ComposerToolbar } from './components/composer/ComposerToolba
 export { default as StepGroup } from './components/step/StepGroup.svelte'
 export { default as NavSection } from './components/nav/NavSection.svelte'
 export { default as NavRow } from './components/nav/NavRow.svelte'
-export { captureThreadPosition } from '@ggary/core/thread'
+export { captureThreadPosition, revealThreadTarget, revealText } from '@ggary/core/thread'
+
+export type { ThreadMarker } from '@ggary/core/thread'
+export { default as Attachment } from './components/thread/Attachment.svelte'
+export { default as MessageActions } from './components/thread/MessageActions.svelte'
+export type { AttachmentProps } from '@ggary/core/thread'
+export { graphCubic, graphTransition, graphCurveClear, graphOrder, canLinkGraph, graphGrid, graphZoomAt } from '@ggary/core/graph'
+export type { GraphLink } from '@ggary/core/graph'
+
+export { DataTree } from './components/data-tree'
+export type { DataTreeProps } from '@ggary/core/data-tree'
+
+export { trackHorizontalScroll } from '@ggary/core'
