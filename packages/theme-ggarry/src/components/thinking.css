@@ -10,7 +10,7 @@
 [data-scope='thinking'][data-part='root'] {
   color: var(--ggarry-text-muted);
   font-family: var(--ggarry-font-family-sans);
-  font-size: var(--ggarry-font-size-xs);
+  font-size: var(--ggarry-font-size-sm);
 }
 
 [data-scope='thinking'][data-part='trigger'] {

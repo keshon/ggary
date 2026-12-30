@@ -26,6 +26,7 @@
     placeholder,
     bar,
     busy,
+    submitWhileBusy,
     disabled,
     submitOnEnter,
     rows,
@@ -49,7 +50,7 @@
     if (text !== '') onSend?.(text)
   }
 
-  const api = $derived(connect({ label, placeholder, bar, busy, disabled, submitOnEnter, rows, maxRows }, svelteNormalizer, { onSend: send, onStop, words }))
+  const api = $derived(connect({ label, placeholder, bar, busy, submitWhileBusy, disabled, submitOnEnter, rows, maxRows }, svelteNormalizer, { onSend: send, onStop, words }))
 </script>
 
 <div {...api.rootProps}>

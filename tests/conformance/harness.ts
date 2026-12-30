@@ -902,6 +902,7 @@ export interface AvatarGroupProps {
 }
 
 export interface SpinnerProps {
+  variant?: 'ring' | 'dots'
   label?: string
   size?: 'sm' | 'md' | 'lg'
 }
@@ -1165,6 +1166,7 @@ export interface ComposerProps {
   placeholder?: string
   bar?: import('../../packages/core/src/components/composer').ComposerBar
   busy?: boolean
+  submitWhileBusy?: boolean
   disabled?: boolean
   submitOnEnter?: boolean
   rows?: number

@@ -15,3 +15,26 @@
 
 [data-scope='spinner'][data-part='track'] { color: var(--ggarry-border-default); }
 [data-scope='spinner'][data-part='arc'] { color: var(--ggarry-bg-accent); }
+
+[data-scope='spinner'][data-part='root'][data-variant='dots'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  inline-size: auto;
+  aspect-ratio: 5 / 4;
+}
+[data-scope='spinner'][data-part='dot'] {
+  inline-size: 20%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-scope='spinner'][data-part='dot'] { animation: gg-spinner-wave var(--ggarry-duration-pulse) var(--ggarry-easing-breathe) infinite; }
+  [data-scope='spinner'][data-part='dot']:nth-child(2) { animation-delay: var(--ggarry-duration-fast); }
+  [data-scope='spinner'][data-part='dot']:nth-child(3) { animation-delay: calc(2 * var(--ggarry-duration-fast)); }
+}
+@keyframes gg-spinner-wave {
+  0%, 50%, 100% { opacity: .55; transform: translateY(0); }
+  25% { opacity: 1; transform: translateY(-65%); }
+}

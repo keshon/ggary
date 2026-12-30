@@ -27,6 +27,8 @@ export interface ComposerProps {
    * stays editable: the next instruction can be written while this one runs.
    */
   busy?: boolean
+  /** Allow Enter to submit a clarification while the button still stops the run. */
+  submitWhileBusy?: boolean
   /** Nothing to send: an empty field, or an owner that has closed the thread. */
   disabled?: boolean
   /**

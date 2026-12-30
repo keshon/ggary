@@ -113,3 +113,14 @@ describe('composer suggestions', () => {
     expect(completeComposerQuery(text, query, '@file')).toEqual({ value: 'Read @file today', caret: 10 })
   })
 })
+
+it('allows a clarification on Enter while the button still stops the current run', () => {
+  const onSend = vi.fn(), onStop = vi.fn()
+  const api = connect({ label: 'Ask', busy: true, submitWhileBusy: true }, same, { onSend, onStop })
+  const key = api.fieldProps.onKeyDown as (event: unknown) => void
+  key({ key: 'Enter', shiftKey: true })
+  key({ key: 'Enter', preventDefault: vi.fn() })
+  ;(api.sendProps.onClick as () => void)()
+  expect(onSend).toHaveBeenCalledTimes(1)
+  expect(onStop).toHaveBeenCalledTimes(1)
+})

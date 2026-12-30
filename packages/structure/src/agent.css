@@ -337,10 +337,13 @@
 [data-scope='step'][data-part='name'] {
   flex: 0 1 auto;
   max-inline-size: 48%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 /* A path longer than the line would otherwise drive the time past the edge. */
 [data-scope='step'][data-part='argument'] {
-  min-inline-size: 0;
+  flex: 1 1 0;
+  min-inline-size: min(5ch, 16%);
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;

@@ -7,8 +7,11 @@ export function Spinner(props: SpinnerProps) {
   const api = connect(props, reactNormalizer)
   return (
     <span {...api.rootProps}>
-      <span {...api.trackProps} />
-      <span {...api.arcProps} />
+      {api.dots ? (
+        <><span {...api.dotProps} /><span {...api.dotProps} /><span {...api.dotProps} /></>
+      ) : (
+        <><span {...api.trackProps} /><span {...api.arcProps} /></>
+      )}
     </span>
   )
 }

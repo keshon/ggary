@@ -102,6 +102,15 @@ export function displayConformance(adapter: Adapter) {
   })
 
   describe('spinner', () => {
+    it('can show three decorative dots under one named status', async () => {
+      const m = await adapter.spinner({ variant: 'dots', label: 'Thinking' }, freshTarget())
+      const root = part(m.root, 'spinner', 'root')!
+      expect(root.getAttribute('aria-label')).toBe('Thinking')
+      expect(root.querySelectorAll('[data-part="dot"][aria-hidden="true"]')).toHaveLength(3)
+      expect(root.querySelector('[data-part="arc"]')).toBeNull()
+      await m.update({ variant: 'ring' })
+      expect(part(m.root, 'spinner', 'arc')).toBeTruthy()
+    })
     it('is a named status, drawn by two glyphs hidden from assistive tech', async () => {
       const m = await adapter.spinner({}, freshTarget())
       const root = part(m.root, 'spinner', 'root')!

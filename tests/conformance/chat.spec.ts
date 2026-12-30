@@ -138,6 +138,17 @@ export function composerConformance(adapter: Adapter) {
       expect(onSend).not.toHaveBeenCalled()
     })
 
+    it('can send a clarification with Enter while the button remains Stop', async () => {
+      const onSend = vi.fn()
+      const onStop = vi.fn()
+      const c = await composer({ label: 'Ask', defaultValue: 'clarify', busy: true, submitWhileBusy: true, onSend, onStop }, freshTarget())
+      await adapter.act(() => keydown(field(c.root), 'Enter'))
+      expect(onSend).toHaveBeenCalledWith('clarify')
+      await adapter.act(() => click(part(c.root, 'composer', 'send')!))
+      expect(onStop).toHaveBeenCalledOnce()
+      expect(onSend).toHaveBeenCalledOnce()
+    })
+
     it('holds the message’s other controls in the bar, before the send', async () => {
       const c = await composer({ label: 'Ask', extra: true }, freshTarget())
       const bar = part(c.root, 'composer', 'bar')!

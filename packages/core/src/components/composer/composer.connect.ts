@@ -73,7 +73,7 @@ export function connect<T = Dict>(props: ComposerProps, normalize: Normalizer<T>
   const { words = {} } = options
   const { label, placeholder, bar = 'edge', busy = false, disabled = false, submitOnEnter = true, rows = 1, maxRows = 8 } = props
   const say = { ...WORDS, ...words }
-  const rules: SendRules = { submitOnEnter, busy, disabled }
+  const rules: SendRules = { submitOnEnter, busy: busy && !props.submitWhileBusy, disabled }
 
   return {
     busy,

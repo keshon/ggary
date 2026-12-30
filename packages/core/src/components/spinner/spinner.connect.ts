@@ -10,9 +10,11 @@ import type { SpinnerProps } from './spinner.types'
  * rotation at a fractional pixel ratio, which a border ring does.
  */
 export function connect<T = Dict>(props: SpinnerProps, normalize: Normalizer<T>) {
-  const { label = 'Loading', size = 'md' } = props
+  const { label = 'Loading', size = 'md', variant = 'ring' } = props
   return {
-    rootProps: normalize({ ...spinnerAnatomy.attrs('root'), role: 'status', 'aria-label': label, 'data-size': size }),
+    dots: variant === 'dots',
+    rootProps: normalize({ ...spinnerAnatomy.attrs('root'), role: 'status', 'aria-label': label, 'data-size': size, 'data-variant': variant }),
+    dotProps: normalize({ ...spinnerAnatomy.attrs('dot'), 'aria-hidden': 'true' }),
     trackProps: normalize({ ...spinnerAnatomy.attrs('track'), 'data-icon': 'spinner-track' satisfies IconName, 'aria-hidden': 'true' }),
     arcProps: normalize({ ...spinnerAnatomy.attrs('arc'), 'data-icon': 'spinner-arc' satisfies IconName, 'aria-hidden': 'true' }),
   }
