@@ -1,0 +1,12 @@
+.thread-demo {
+  inline-size: min(100%, 46rem);
+  min-inline-size: 0;
+  block-size: clamp(20rem, 55vh, 30rem);
+  margin-inline: auto;
+}
+.thread-demo [data-gg-thread] > :is([data-part='messages'], [data-part='dock']) {
+  padding-inline: var(--ggarry-space-3);
+}
+.thread-demo [data-gg-thread] > [data-part='dock'] {
+  padding-block-end: var(--ggarry-space-2);
+}
