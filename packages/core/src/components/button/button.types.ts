@@ -33,5 +33,7 @@ export interface ButtonProps {
    */
   loading?: boolean
   fullWidth?: boolean
+  /** Square icon button. Supply an accessible name with aria-label. */
+  iconOnly?: boolean
   type?: 'button' | 'submit' | 'reset'
 }

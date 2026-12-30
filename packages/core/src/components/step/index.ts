@@ -1,4 +1,4 @@
-export { stepAnatomy } from './step.anatomy'
+export { stepAnatomy, stepGroupAnatomy } from './step.anatomy'
 export type { StepPart } from './step.anatomy'
 export { connect, STEP_TONES, STEP_WORDS, stepDuration } from './step.connect'
 export type { StepApi } from './step.connect'

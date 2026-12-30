@@ -382,6 +382,14 @@ export function diffConformance(adapter: Adapter) {
   ]
 
   describe('diff', () => {
+    test('marks replacement tokens without changing copied text', async () => {
+      const before = '  timeout = 5 * second'
+      const after = '  timeout = 10 * second'
+      const m = await adapter.diff({ path: 'a.go', before, after }, freshTarget())
+      expect(parts(m.root, 'diff', 'fragment').map(el => el.textContent)).toEqual(['5', '10'])
+      expect(parts(m.root, 'diff', 'code').map(el => el.textContent)).toEqual([before, after])
+    })
+
     test('heads with what became of the file, its path and what moved', async () => {
       const m = await adapter.diff({ path: 'src/world/biomes.ts', change: 'modified', rows, locale: 'en-GB' }, freshTarget())
       // The mark is the kit's FileChange, not a part of the diff.

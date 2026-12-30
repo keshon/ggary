@@ -14,6 +14,7 @@ export function connect<T = Dict>(props: ButtonProps, normalize: Normalizer<T>) 
     size = 'md',
     disabled = false,
     loading = false,
+    iconOnly = false,
     fullWidth = false,
     type = 'button',
   } = props
@@ -29,7 +30,8 @@ export function connect<T = Dict>(props: ButtonProps, normalize: Normalizer<T>) 
       'data-size': size,
       'data-disabled': disabled ? '' : undefined,
       'data-loading': loading ? '' : undefined,
-      'data-full-width': fullWidth ? '' : undefined,
+      'data-icon-only': iconOnly ? '' : undefined,
+      'data-full-width': fullWidth && !iconOnly ? '' : undefined,
     }),
     spinnerProps: normalize({ ...buttonAnatomy.attrs('spinner'), 'aria-hidden': 'true' }),
   }

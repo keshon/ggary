@@ -26,6 +26,7 @@
 }
 [data-scope='panel'][data-part='header'] {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   flex: none;
 }
@@ -35,11 +36,14 @@
 /* The title takes the free space, so the actions sit at the end: a theme's
    reset may zero margins, which would lose an auto margin. */
 [data-scope='panel'][data-part='title'] {
+  overflow-wrap: anywhere;
   flex: 1 1 auto;
   min-inline-size: 0;
   margin: 0;
 }
 [data-scope='panel'][data-part='actions'] {
+  max-inline-size: 100%;
+  flex-wrap: wrap;
   display: flex;
   flex: none;
   align-items: center;

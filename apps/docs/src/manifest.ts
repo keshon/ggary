@@ -174,6 +174,8 @@ export const MANIFEST: DocGroup[] = [
       { id: 'lanes', title: 'Lanes' },
       { id: 'turn', title: 'Turn' },
       { id: 'composer', title: 'Composer' },
+      { id: 'composer-suggestions', title: 'ComposerSuggestions' },
+      { id: 'thread', title: 'Thread' },
       { id: 'thinking', title: 'Thinking' },
       { id: 'approval', title: 'Approval' },
       { id: 'failure', title: 'Failure' },

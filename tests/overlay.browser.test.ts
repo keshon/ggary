@@ -53,6 +53,20 @@ const menuOpen = () => !!document.querySelector('[data-scope="menu"][data-part="
 const dialogOpen = () => !!document.querySelector('[data-scope=dialog][data-part=content][data-state=open]')
 
 describe('popover in a real browser', () => {
+  it('keeps a tall compact panel within the viewport and scrolls the content', async () => {
+    mount(h(Popover, { compact: true, closeButton: true, title: 'Timeline', trigger: triggerButton('Events') },
+      h('div', { style: { height: '200vh' } }, 'Events')))
+    await userEvent.click(document.querySelector('[data-testid="trigger"]')!)
+    await settle()
+    const content = document.querySelector<HTMLElement>('[data-scope="popover"][data-part="content"]')!
+    expect(box(content).bottom).toBeLessThanOrEqual(window.innerHeight)
+    expect(box(content).top).toBeGreaterThanOrEqual(0)
+    expect(content.scrollHeight).toBeGreaterThan(content.clientHeight)
+    content.scrollTop = 100
+    expect(content.scrollTop).toBe(100)
+    expect(box(content.querySelector('[data-part="close-icon"]')!).width).toBeLessThanOrEqual(14)
+  })
+
   it('sits under its trigger in the top layer, unclipped by an ancestor that hides overflow', async () => {
     const host = mount(
       h(

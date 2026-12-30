@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { connect, keyIntent } from '../packages/core/src/components/composer'
+import { composerQuery, completeComposerQuery, connect, keyIntent } from '../packages/core/src/components/composer'
 
 const same = (p: Record<string, unknown>) => p
 const rules = { submitOnEnter: true, busy: false, disabled: false }
@@ -96,5 +96,20 @@ describe('composer', () => {
   it('takes the words of another language', () => {
     const api = connect({ label: 'Спросить', busy: true }, same, { words: { send: 'Отправить', stop: 'Остановить' } })
     expect(api.sendProps['aria-label']).toBe('Остановить')
+  })
+})
+
+describe('composer suggestions', () => {
+  it('only considers the token at an unselected caret', () => {
+    expect(composerQuery('Read @file', 0)).toBeUndefined()
+    expect(composerQuery('Read @file', 6, 8)).toBeUndefined()
+    expect(composerQuery('a@b', 3)).toBeUndefined()
+    expect(composerQuery('run /tmp', 8)).toBeUndefined()
+    expect(composerQuery('/ste', 4)?.prefix).toBe('/ste')
+  })
+  it('keeps the rest of the draft when replacing a token in the middle', () => {
+    const text = 'Read @foo today'
+    const query = composerQuery(text, 7)!
+    expect(completeComposerQuery(text, query, '@file')).toEqual({ value: 'Read @file today', caret: 10 })
   })
 })

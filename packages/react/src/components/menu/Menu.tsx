@@ -129,7 +129,7 @@ export function Menu({ items, trigger, onSelect, open, defaultOpen = false, onOp
       if (key.startsWith('--')) style[key] = computed.getPropertyValue(key)
     }
     setEnvironment({ style, mode: config.mode, dir: config.dir, locale: config.locale,
-      container: anchor.current.closest<HTMLElement>('[data-backend="base-ui"]:is([data-scope="dialog"][data-part="layer"], [data-scope="popover"][data-part="positioner"])') ?? undefined })
+      container: anchor.current.closest<HTMLElement>('dialog, [data-backend="base-ui"]:is([data-scope="dialog"][data-part="layer"], [data-scope="popover"][data-part="positioner"])') ?? undefined })
   }, [shown, config])
   return <DirectionProvider direction={config.dir ?? 'ltr'}><Primitive.Root open={shown} triggerId={`${id}-trigger`} modal={false}
     onOpenChange={(next, details) => {

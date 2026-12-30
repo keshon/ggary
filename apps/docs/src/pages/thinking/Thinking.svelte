@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Thinking, Turn } from '@ggary/svelte'
+  import { Step, Thinking, Turn } from '@ggary/svelte'
   import DemoPage from '../../svelte/DemoPage.svelte'
   import Specimen from '../../svelte/Specimen.svelte'
   import { chatThread } from '../../data/agent'
@@ -19,6 +19,12 @@
   {#snippet composition()}
     <Specimen label="in a Turn's before" wide>
       <Turn who="Agent" time="14:02" tokens={1284} duration={4.1} locale="en-GB" before={reasoning}>{chatThread.answer}</Turn>
+    </Specimen>
+    <Specimen label="Thinking + Step · data-gg-trace" wide>
+      <div data-gg-trace="">
+        <Thinking duration={2.1} defaultOpen>Check the timeout before editing.</Thinking>
+        <Step name="read_file" state="ok" argument="client.go" defaultOpen>{#snippet output()}timeout := 5{/snippet}</Step>
+      </div>
     </Specimen>
   {/snippet}
 </DemoPage>

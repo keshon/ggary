@@ -50,6 +50,8 @@ export interface ApprovalProps {
 
 /** Everything fixed that the block says. */
 export interface ApprovalWords {
+  /** Optional heading for a completed decision. */
+  decidedTitle?: string
   /** The heading, when none is given. Default "Confirmation is required". */
   title?: string
   /** The name of the consequences list, with their number. Default `(n) => \`It will touch ${n}\`` — used as the list's accessible name. */

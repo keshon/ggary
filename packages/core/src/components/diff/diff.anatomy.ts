@@ -15,6 +15,7 @@ export const diffAnatomy = createAnatomy('diff', [
   'row',
   'num',
   'code',
+  'fragment',
   'fold',
 ] as const)
 export type DiffPart = (typeof diffAnatomy.parts)[number]

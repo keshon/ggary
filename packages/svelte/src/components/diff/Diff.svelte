@@ -34,7 +34,7 @@
       {:else}
         <div {...row.rowProps}>
           {#each row.numbers as number}<span {...api.numProps}>{number ?? ''}</span>{/each}
-          <span {...api.codeProps}>{row.line?.text}</span>
+          <span {...api.codeProps}>{#if row.fragments}{#each row.fragments as part}{#if part.changed}<span {...api.fragmentProps}>{part.text}</span>{:else}{part.text}{/if}{/each}{:else}{row.line?.text}{/if}</span>
         </div>
       {/if}
     {/each}

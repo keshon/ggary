@@ -42,7 +42,7 @@
   {/snippet}
   {#snippet composition()}
     <Specimen label="Select + nested Popover">
-    <Popover title="Preferences" closeButton>
+    <Popover compact title="Preferences" closeButton>
       {#snippet trigger(props)}<Button {...props}>Open preferences</Button>{/snippet}
       <div class="select-pilot-layout">
         <Field label="Name"><Input defaultValue="Garry" /></Field>

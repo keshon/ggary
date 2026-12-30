@@ -217,6 +217,13 @@
     "verification": "Ownership inventory only; not an accessibility certification"
   },
   {
+    "directory": "composer-suggestions",
+    "primitives": [],
+    "internalComponents": [],
+    "decision": "Retain GGary presentation or small utility; no blanket primitive migration",
+    "verification": "Ownership inventory only; not an accessibility certification"
+  },
+  {
     "directory": "config-provider",
     "primitives": [],
     "internalComponents": [],
@@ -564,7 +571,8 @@
     "directory": "nav",
     "primitives": [],
     "internalComponents": [
-      "config-provider"
+      "config-provider",
+      "icon"
     ],
     "decision": "Retain native browser semantics with GGary presentation/integration",
     "verification": "Ownership inventory only; not an accessibility certification"
@@ -812,6 +820,7 @@
     "primitives": [],
     "internalComponents": [
       "config-provider",
+      "icon",
       "states"
     ],
     "decision": "Retain GGary presentation or small utility; no blanket primitive migration",
@@ -894,6 +903,16 @@
     "internalComponents": [
       "config-provider",
       "states"
+    ],
+    "decision": "Retain GGary presentation or small utility; no blanket primitive migration",
+    "verification": "Ownership inventory only; not an accessibility certification"
+  },
+  {
+    "directory": "thread",
+    "primitives": [],
+    "internalComponents": [
+      "button",
+      "icon"
     ],
     "decision": "Retain GGary presentation or small utility; no blanket primitive migration",
     "verification": "Ownership inventory only; not an accessibility certification"

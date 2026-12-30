@@ -17,6 +17,10 @@ export interface PopoverProps {
   placement?: PopoverPlacement
   closeOnEscape?: boolean
   closeOnOutside?: boolean
+  /** Dense typography for utility panels. */
+  compact?: boolean
+  /** Optional focus destination when opened from a command. */
+  returnFocus?: () => HTMLElement | null
   /** A ✕ in the corner. Default false: a popover usually closes on a press outside. */
   closeButton?: boolean
   closeLabel?: string
@@ -24,7 +28,7 @@ export interface PopoverProps {
 
 export function Popover({ open, defaultOpen = false, onOpenChange, trigger, title, children,
   placement = 'bottom-start', closeOnEscape = true, closeOnOutside = true,
-  closeButton = false, closeLabel = 'Close',
+  returnFocus, compact = false, closeButton = false, closeLabel = 'Close',
 }: PopoverProps) {
   const id = `gg-base-popover-${useId().replace(/:/g, '')}`
   const config = useConfig()
@@ -69,9 +73,9 @@ export function Popover({ open, defaultOpen = false, onOpenChange, trigger, titl
     <Primitive.Portal keepMounted container={container}>
       <Primitive.Positioner {...part('positioner')} positionMethod="fixed"
         side={side as 'top' | 'bottom' | 'left' | 'right'} align={(alignment ?? 'center') as 'start' | 'end' | 'center'}
-        sideOffset={6} data-mode={config.mode} dir={config.dir} lang={config.locale} style={{ ...inheritedStyle, '--gg-available-width': 'var(--available-width, 100vw)' } as CSSProperties}>
-        <Primitive.Popup {...part('content')} id={`${id}-content`}
-          data-state={shown ? 'open' : 'closed'} finalFocus={triggerRef}>
+        sideOffset={6} data-mode={config.mode} dir={config.dir} lang={config.locale} style={{ ...inheritedStyle, '--gg-available-width': 'var(--available-width, 100vw)', '--gg-available-height': 'var(--available-height, 100dvh)' } as CSSProperties}>
+        <Primitive.Popup {...part('content')} data-compact={compact || undefined} id={`${id}-content`}
+          data-state={shown ? 'open' : 'closed'} finalFocus={returnFocus ?? triggerRef}>
           {shown && <>
             {title != null && <Primitive.Title {...part('title')}>{title}</Primitive.Title>}
             {closeButton && <Primitive.Close {...part('close')} aria-label={closeLabel}>

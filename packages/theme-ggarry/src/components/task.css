@@ -22,7 +22,7 @@
 [data-scope='queue'][data-part='root'] {
   /* Not cosmetic: without it the highlight of the chosen row meets the
      highlight under the pointer and the two read as one block. */
-  gap: var(--ggarry-space-1);
+  gap: var(--ggarry-interaction-gap);
   font-family: var(--ggarry-font-family-sans);
 }
 
@@ -32,22 +32,22 @@
   --gg-task-gutter: 14px;
   gap: var(--ggarry-space-2);
   padding: var(--ggarry-space-1) var(--ggarry-space-2);
-  border-radius: var(--ggarry-radius-sm);
+  border-radius: var(--ggarry-radius-field-md);
   font-size: var(--ggarry-font-size-sm);
   color: var(--ggarry-text-default);
   /* A row is chosen, not typed into: the text cursor would promise otherwise. */
   cursor: default;
 }
 
-[data-scope='task'][data-part='root']:hover {
+[data-scope='task'][data-part='root']:hover:where(:not([data-disabled])) {
   background: var(--ggarry-interaction-hover);
 }
 /* Declared after hover, and the two add up: hovering the chosen row stays visible. */
 [data-scope='task'][data-part='root'][aria-selected='true'] {
-  background: var(--ggarry-bg-accent-subtle);
+  background: var(--ggarry-interaction-selected);
 }
-[data-scope='task'][data-part='root'][aria-selected='true']:hover {
-  background: color-mix(in oklab, var(--ggarry-bg-accent-subtle), var(--ggarry-bg-subtle));
+[data-scope='task'][data-part='root'][aria-selected='true']:hover:where(:not([data-disabled])) {
+  background: var(--ggarry-interaction-selected-hover);
 }
 
 [data-scope='task'][data-part='title'] {
@@ -62,8 +62,8 @@
 [data-scope='task'][data-part='root'][data-state='skipped'] {
   opacity: var(--ggarry-opacity-quiet);
 }
-/* Shown, and out of reach: the row keeps its place in the arrow traversal. */
 [data-scope='task'][data-part='root'][data-disabled] {
+  cursor: not-allowed;
   color: var(--ggarry-text-muted);
 }
 

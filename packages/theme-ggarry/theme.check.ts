@@ -398,6 +398,8 @@ const pairs: Pair[] = [
   { label: 'diff: the count of deleted lines', fg: '--ggarry-text-danger', bg: ['--ggarry-bg-subtle'], min: TEXT },
   { label: 'diff: code on an added line', fg: '--ggarry-text-default', bg: ['--ggarry-bg-surface', '--ggarry-bg-added'], min: TEXT },
   { label: 'diff: code on a deleted line', fg: '--ggarry-text-default', bg: ['--ggarry-bg-surface', '--ggarry-bg-removed'], min: TEXT },
+  { label: 'diff: added fragment', fg: '--ggarry-text-default', bg: ['--ggarry-bg-added', 'color-mix(in oklab, var(--ggarry-text-success) 23%, transparent)'], min: TEXT },
+  { label: 'diff: removed fragment', fg: '--ggarry-text-default', bg: ['--ggarry-bg-removed', 'color-mix(in oklab, var(--ggarry-text-danger) 23%, transparent)'], min: TEXT },
   // The signs are the carriers colour is not allowed to replace, so they are
   // held to the threshold of text rather than of a mark.
   { label: 'diff: the plus of an addition', fg: '--ggarry-text-success', bg: ['--ggarry-bg-surface', '--ggarry-bg-added'], min: TEXT },

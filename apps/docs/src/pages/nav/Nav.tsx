@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Nav } from '@ggary/react'
+import { Nav, NavRow, NavSection } from '@ggary/react'
 import { DemoPage, Specimen } from '../../react/DemoPage'
 import { decoratedGroups, groups, withSections } from './data'
 
@@ -10,11 +10,19 @@ function Opened() {
 }
 
 export default function NavPage() {
+  const [expanded, toggle] = useState(true)
+  const [selected, select] = useState(0)
   return (
     <DemoPage
       variants={
         <>
-          <Specimen label="groups">
+          <Specimen label="NavSection · NavRow">
+          <NavSection label="Sessions" count={2} expanded={expanded} onExpandedChange={toggle}>
+            <NavRow label="Planning" current={selected===0} onSelect={()=>select(0)}/>
+            <NavRow label="Review" current={selected===1} onSelect={()=>select(1)}/>
+          </NavSection>
+        </Specimen>
+        <Specimen label="groups">
             <Nav label="Sections" groups={groups} />
           </Specimen>
           <Specimen label="icon · count">

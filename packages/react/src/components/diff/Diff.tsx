@@ -35,7 +35,9 @@ export function Diff(own: DiffProps) {
                   {number}
                 </span>
               ))}
-              <span {...api.codeProps}>{row.line!.text}</span>
+              <span {...api.codeProps}>{row.fragments?.map((part, i) =>
+                part.changed ? <span key={i} {...api.fragmentProps}>{part.text}</span> : part.text
+              ) ?? row.line!.text}</span>
             </div>
           )
         )}

@@ -1,4 +1,4 @@
-import { Thinking, Turn } from '@ggary/react'
+import { Step, Thinking, Turn } from '@ggary/react'
 import { DemoPage, Specimen } from '../../react/DemoPage'
 import { chatThread } from '../../data/agent'
 
@@ -36,11 +36,19 @@ export default function ThinkingPage() {
         </>
       }
       composition={
-        <Specimen label="in a Turn's before" wide>
-          <Turn who="Agent" time="14:02" tokens={1284} duration={4.1} locale="en-GB" before={<Thinking duration={4.1} locale="en-GB">{chatThread.reasoning}</Thinking>}>
-            {chatThread.answer}
-          </Turn>
-        </Specimen>
+        <>
+          <Specimen label="in a Turn's before" wide>
+            <Turn who="Agent" time="14:02" tokens={1284} duration={4.1} locale="en-GB" before={<Thinking duration={4.1} locale="en-GB">{chatThread.reasoning}</Thinking>}>
+              {chatThread.answer}
+            </Turn>
+          </Specimen>
+          <Specimen label="Thinking + Step · data-gg-trace" wide>
+            <div data-gg-trace="">
+              <Thinking duration={2.1} defaultOpen>Check the timeout before editing.</Thinking>
+              <Step name="read_file" state="ok" argument="client.go" output="timeout := 5" defaultOpen />
+            </div>
+          </Specimen>
+        </>
       }
     />
   )

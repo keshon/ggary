@@ -1,0 +1,124 @@
+/* One decision per patch. Keep the standalone layouts for extra actions and effects. */
+[data-gg-review] {
+  container: gg-review / inline-size;
+  min-inline-size: 0;
+  border: 1px solid var(--ggarry-border-default);
+  border-radius: var(--ggarry-radius-lg);
+  overflow: clip;
+  box-shadow: var(--ggarry-shadow-sm);
+}
+[data-gg-review] > :is([data-scope='diff'], [data-scope='approval'])[data-part='root'] {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+[data-gg-review] > [data-scope='approval'][data-part='root'] {
+  border-block-start: 1px solid var(--ggarry-border-default);
+}
+[data-gg-review] [data-scope='approval'][data-part='what'] {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ggarry-text-muted);
+}
+@container gg-review (min-width: 30rem) {
+  [data-gg-review] > [data-scope='approval'][data-part='root'][data-state='pending']:not(:has([data-part='effects'], [data-part='actions'] > :nth-child(3))) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(50%);
+    gap: var(--ggarry-space-1) var(--ggarry-space-3);
+    align-items: center;
+  }
+  [data-gg-review] [data-scope='approval'][data-part='actions'] {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
+
+/* Thinking and Step share one disclosure column and one guide. */
+[data-gg-trace] {
+  border-inline-start: var(--ggarry-size-indicator) solid var(--ggarry-border-default);
+  padding-inline-start: var(--ggarry-space-2);
+}
+[data-gg-trace] [data-scope='thinking'][data-part='trigger'] {
+  margin-inline-start: 0;
+  min-block-size: var(--ggarry-size-control-sm);
+}
+[data-gg-trace] [data-scope='thinking'][data-part='body'] {
+  border: 0;
+  margin-block: 0 var(--ggarry-space-2);
+  padding-inline-start: calc(12px + 2 * var(--ggarry-space-2));
+}
+[data-gg-trace] [data-scope='step'][data-part='body'] {
+  padding-inline-start: calc(12px + 2 * var(--ggarry-space-2));
+}
+
+/* Disclosure groups reuse the same SVG indicator as Step. */
+[data-gg-step-group] > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ggarry-space-2);
+  min-block-size: var(--ggarry-size-control-sm);
+  border-radius: var(--ggarry-radius-md);
+  list-style: none;
+  cursor: pointer;
+}
+[data-gg-step-group] > summary::-webkit-details-marker { display: none; }
+[data-gg-step-group] > summary:hover { background: var(--ggarry-interaction-hover); }
+[data-gg-step-group] > summary > [data-icon='chevron-right'] {
+  flex: none;
+  transform-origin: center;
+  transition: rotate var(--ggarry-duration-fast) var(--ggarry-easing-standard);
+}
+[data-gg-step-group]:not([open]):dir(rtl) > summary > [data-icon='chevron-right'] { rotate: 180deg; }
+[data-gg-step-group][open] > summary > [data-icon='chevron-right'] { rotate: 90deg; }
+@media (prefers-reduced-motion: reduce) {
+  [data-gg-step-group] > summary > [data-icon='chevron-right'] { transition: none; }
+}
+[data-gg-thread] :is([data-scope='approval'],[data-scope='failure'])[data-part='root']:not([data-state='pending']) {
+  padding: var(--ggarry-space-2) var(--ggarry-space-3);
+  gap: var(--ggarry-space-1);
+  border-radius: var(--ggarry-radius-field-md);
+}
+[data-gg-step-group] > summary { padding-inline:var(--ggarry-space-2); }
+[data-gg-step-group] > summary strong { font-weight:var(--ggarry-font-weight-medium); }
+
+[data-scope='step-group'] > summary {
+  padding:var(--ggarry-space-1) var(--ggarry-space-2);
+  background:var(--ggarry-bg-canvas);
+  font-size:var(--ggarry-font-size-xs);
+  flex-wrap:wrap;
+  overflow-wrap:anywhere;
+}
+[data-scope='step-group'] > summary > [data-part='status'] {
+  margin-inline-start:auto;
+  display:flex;
+  align-items:center;
+  gap:var(--ggarry-space-2);
+}
+[data-scope='step-group'][open] > summary { margin-block-end:var(--ggarry-space-2); }
+[data-scope='composer'][data-part='toolbar'] {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:var(--ggarry-space-2);
+  margin-block-start:var(--ggarry-space-2);
+}
+[data-gg-compact] [data-scope='segmented-control'][data-part='root'][data-size='sm'] {
+  --segmented-inset:var(--ggarry-interaction-gap);
+  letter-spacing:normal;
+}
+[data-gg-compact] [data-scope='segmented-control'][data-part='root'][data-size='sm'] > [data-part='item'] {
+  padding-inline:calc(var(--ggarry-space-2) - var(--ggarry-interaction-gap));
+  font-weight:var(--ggarry-font-weight-medium);
+}
+[data-gg-compact] [data-scope='button'][data-size='sm'] {
+  font-size:var(--ggarry-font-size-xs);
+  font-weight:var(--ggarry-font-weight-medium);
+}
+@container gg-toolbar (max-width:25rem) {
+  [data-scope='composer'][data-part='toolbar'] { gap:var(--ggarry-space-1); }
+}
+[data-scope='nav']:is([data-part='section'],[data-part='row'])[data-size='md'] > button,
+[data-scope='step-group'][data-size='md'] > summary { min-block-size:var(--ggarry-size-control-md); }
+[data-scope='nav']:is([data-part='section'],[data-part='row'])[data-size='lg'] > button,
+[data-scope='step-group'][data-size='lg'] > summary { min-block-size:var(--ggarry-size-control-lg); }

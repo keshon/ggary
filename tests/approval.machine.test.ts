@@ -13,6 +13,14 @@ describe('approval', () => {
     expect(api.title).toBe('Confirmation is required')
   })
 
+  it('retires the question after a decision and respects custom headings', () => {
+    const props = { ...base, state: 'approved' as const }
+    expect(connect(props, same).title).toBe('Permission request')
+    expect(connect(props, same).iconProps['data-icon']).toBe('status-ok')
+    expect(connect(props, same, { words: { decidedTitle: 'Recorded' } }).title).toBe('Recorded')
+    expect(connect({ ...props, title: 'Publish' }, same).title).toBe('Publish')
+  })
+
   it('reaches a live region while it waits, and stops shouting once answered', () => {
     expect(connect(base, same).rootProps['aria-live']).toBe('polite')
     expect(connect({ ...base, live: 'assertive' }, same).rootProps['aria-live']).toBe('assertive')

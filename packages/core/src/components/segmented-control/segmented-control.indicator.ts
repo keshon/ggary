@@ -13,6 +13,10 @@ export function observeSegmentedIndicator(root: HTMLElement) {
 
     const rootBox = root.getBoundingClientRect()
     const itemBox = selected.getBoundingClientRect()
+    if (!itemBox.width) {
+      root.removeAttribute('data-indicator-ready')
+      return
+    }
     root.style.setProperty('--segmented-indicator-x', `${itemBox.left - rootBox.left}px`)
     root.style.setProperty('--segmented-indicator-width', `${itemBox.width}px`)
     root.setAttribute('data-indicator-ready', '')

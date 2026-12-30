@@ -69,7 +69,7 @@ export function connect<T = Dict>(props: FailureProps, normalize: Normalizer<T>,
     headProps: normalize({ ...anatomy.attrs('head') }),
     // The tone's own glyph: colour is never the only carrier, and a red ground
     // alone reports nothing under forced colours or to a screen reader.
-    iconProps: normalize({ ...anatomy.attrs('icon'), 'data-icon': 'status-error' satisfies IconName, 'aria-hidden': 'true' }),
+    iconProps: normalize({ ...anatomy.attrs('icon'), 'data-icon': (state === 'resolved' ? 'status-ok' : 'status-error') satisfies IconName, 'aria-hidden': 'true' }),
     titleProps: normalize({ ...anatomy.attrs('title') }),
     reasonProps: normalize({ ...anatomy.attrs('reason') }),
 

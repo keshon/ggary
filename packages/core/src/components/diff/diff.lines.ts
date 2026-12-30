@@ -3,11 +3,7 @@ import type { DiffLine, DiffRow } from './diff.types'
 /**
  * Two texts into rows, line by line.
  *
- * A line-level LCS and nothing more. Word-level marks inside a line, rename
- * detection, a three-way merge — those belong to whatever produced the change,
- * and a component that guessed at them would be guessing differently from the
- * tool the reader trusts. An application that already holds a patch hands the
- * rows over instead.
+ * The same bounded comparison also runs on tokens within replacement lines.
  *
  * The table is quadratic, so the common head and tail are taken off first,
  * which is most of a real edit, and a middle still too large for the table is
@@ -26,8 +22,10 @@ export function textLines(text: string): string[] {
 }
 
 export function diffLines(before: string, after: string, cells = LCS_CELLS): DiffLine[] {
-  const a = textLines(before)
-  const b = textLines(after)
+  return diffSequence(textLines(before), textLines(after), cells)
+}
+
+export function diffSequence(a: string[], b: string[], cells: number): DiffLine[] {
 
   let head = 0
   while (head < a.length && head < b.length && a[head] === b[head]) head += 1

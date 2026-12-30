@@ -18,13 +18,15 @@
     placement?: PopoverPlacement
     closeOnEscape?: boolean
     closeOnOutside?: boolean
+    returnFocus?: () => HTMLElement | null
+    compact?: boolean
     closeButton?: boolean
     closeLabel?: string
   }
 
   let { open = $bindable(), defaultOpen = false, onOpenChange, trigger, title,
     children, placement = 'bottom-start', closeOnEscape = true, closeOnOutside = true,
-    closeButton = false, closeLabel = 'Close' }: Props = $props()
+    returnFocus, compact = false, closeButton = false, closeLabel = 'Close' }: Props = $props()
   let localOpen = $state(untrack(() => open ?? defaultOpen))
   const shown = $derived(open ?? localOpen)
   let present = $state(untrack(() => shown))
@@ -66,12 +68,16 @@
   </div>
   <Primitive.Portal>
     <Primitive.Content id={`${id}-content`} forceMount={present} {side} {align} sideOffset={6} strategy="fixed" dir={inheritedDir} style={inheritedStyle}
+      onCloseAutoFocus={(event) => {
+        const target = returnFocus?.()
+        if (target) { event.preventDefault(); target.focus() }
+      }}
       trapFocus={false} preventScroll={false}
       onEscapeKeydown={event => { reason = 'escape'; if (!closeOnEscape) { event.preventDefault(); reason = 'api' } }}
       onInteractOutside={event => { reason = 'outside'; if (!closeOnOutside) { event.preventDefault(); reason = 'api' } }}>
       {#snippet child({ props: contentProps, wrapperProps })}
         <div {...wrapperProps} {...part('positioner')} hidden={!present}>
-          <div {...mergeProps(contentProps, part('content'), { style: { '--gg-available-width': 'var(--bits-floating-available-width)' } })} role="dialog" hidden={!present} data-state={shown ? 'open' : 'closed'} aria-labelledby={title != null ? `${id}-title` : undefined}>
+          <div {...mergeProps(contentProps, part('content'), { style: { '--gg-available-width': 'var(--bits-floating-available-width)', '--gg-available-height': 'var(--bits-floating-available-height)' } })} role="dialog" data-compact={compact || undefined} hidden={!present} data-state={shown ? 'open' : 'closed'} aria-labelledby={title != null ? `${id}-title` : undefined}>
             {#if present}
               {#if title != null}<h2 {...part('title')} id={`${id}-title`}>{title}</h2>{/if}
               {#if closeButton}<Primitive.Close {...part('close')} type="button" aria-label={closeLabel} onclick={() => reason = 'close-button'} onkeydown={() => reason = 'close-button'}><span {...part('close-icon')} data-icon="close" aria-hidden="true"></span></Primitive.Close>{/if}

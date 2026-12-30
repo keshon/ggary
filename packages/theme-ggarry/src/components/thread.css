@@ -1,0 +1,28 @@
+[data-scope='thread'][data-part='dock'] {
+  background:var(--ggarry-bg-surface);
+  padding-block:var(--ggarry-space-2) var(--ggarry-space-4);
+}
+[data-scope='thread'][data-part='dock']:empty { padding:0; }
+[data-scope='thread'][data-jump] > [data-part='dock']:not(:empty)::before {
+  content:'';
+  position:absolute;
+  pointer-events:auto;
+  inset-inline:0;
+  bottom:calc(100% - 1px);
+  height:var(--ggarry-space-4);
+  background:linear-gradient(transparent,var(--ggarry-bg-surface));
+}
+[data-scope='thread'][data-part='jump'] {
+  bottom:calc(100% + var(--ggarry-space-4));
+  z-index:1;
+  border:1px solid var(--ggarry-border-default);
+  border-radius:var(--ggarry-radius-field-sm);
+  box-shadow:var(--ggarry-shadow-sm);
+  background:var(--ggarry-bg-surface);
+}
+
+[data-scope='thread'][data-part='jump'] button {
+  font-size:var(--ggarry-font-size-sm);
+  font-weight:var(--ggarry-font-weight-semibold);
+  padding-inline:var(--ggarry-space-2);
+}

@@ -37,7 +37,7 @@
       {#snippet child({ props: triggerProps })}{@render trigger(triggerProps)}{/snippet}
     </Primitive.Trigger>
   </div>
-  <Primitive.Portal>
+  <Primitive.Portal to={anchor?.closest('dialog') ?? undefined}>
     <Primitive.Content id={`${id}-content`} {side} {align} sideOffset={4} strategy="fixed" loop preventScroll={false} style={inheritedStyle}
       aria-label={label} aria-labelledby={label ? undefined : `${id}-trigger`}
       onEscapeKeydown={() => reason = 'escape'} onInteractOutside={() => reason = 'outside'}

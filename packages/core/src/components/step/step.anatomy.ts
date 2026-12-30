@@ -19,3 +19,5 @@ export const stepAnatomy = createAnatomy('step', [
   'more',
 ] as const)
 export type StepPart = (typeof stepAnatomy.parts)[number]
+
+export const stepGroupAnatomy = createAnatomy('step-group', ['root', 'summary', 'title', 'status', 'trace'] as const)

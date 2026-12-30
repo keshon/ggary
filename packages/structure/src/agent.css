@@ -327,8 +327,16 @@
 [data-scope='step'][data-part='root']:not([open]) > [data-part='head'] > [data-part='indicator']:dir(rtl) {
   scale: -1 1;
 }
+[data-scope='step'][data-part='name'],
+[data-scope='step'][data-part='meta'] {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 [data-scope='step'][data-part='name'] {
-  flex: none;
+  flex: 0 1 auto;
+  max-inline-size: 48%;
 }
 /* A path longer than the line would otherwise drive the time past the edge. */
 [data-scope='step'][data-part='argument'] {
@@ -338,9 +346,9 @@
   text-overflow: ellipsis;
 }
 [data-scope='step'][data-part='meta'] {
-  flex: none;
+  flex: 0 0 auto;
+  max-inline-size: 28%;
   margin-inline-start: auto;
-  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 [data-scope='step'][data-part='body'] {
@@ -508,4 +516,35 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+[data-scope='thread'][data-part='root']:not([hidden]) {
+  display:flex;
+  flex-direction:column;
+  block-size:100%;
+  min-block-size:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  scroll-padding-block-end:calc(var(--gg-thread-dock,0px) + 1rem);
+}
+[data-scope='thread'][data-part='messages'] { flex:1 0 auto; }
+[data-scope='thread'][data-part='dock'] { position:sticky; bottom:0; flex:none; z-index:1; }
+[data-scope='thread'][data-part='jump'] { position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap; }
+[data-scope='thread'][data-part='dock']:has([data-scope='composer-suggestions'][data-part='panel']) > [data-part='jump'] { display:none; }
+[data-scope='composer-suggestions'][data-part='root'] { position:relative; min-width:0; }
+[data-scope='composer-suggestions'][data-part='panel'] { position:absolute; z-index:2; width:min(100%, 32rem); box-sizing:border-box; }
+[data-scope='composer-suggestions'][data-part='list'] {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  overflow:auto;
+  overscroll-behavior:contain;
+  max-height:min(34dvh,18rem);
+}
+[data-scope='composer-suggestions'][data-part='option'] {
+  flex:none;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  text-align:start;
+  overflow-wrap:anywhere;
 }

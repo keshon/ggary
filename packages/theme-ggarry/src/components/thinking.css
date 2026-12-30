@@ -17,11 +17,12 @@
   gap: var(--ggarry-space-2);
   padding: var(--ggarry-space-1) var(--ggarry-space-2);
   margin-inline-start: calc(-1 * var(--ggarry-space-2));
-  border-radius: var(--ggarry-radius-sm);
+  border-radius: var(--ggarry-radius-md);
   color: inherit;
   transition: color var(--ggarry-duration-fast) var(--ggarry-easing-standard);
 }
 [data-scope='thinking'][data-part='trigger']:hover:not(:disabled) {
+  background: var(--ggarry-interaction-hover);
   color: var(--ggarry-text-default);
 }
 [data-scope='thinking'][data-part='trigger']:focus-visible {

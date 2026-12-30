@@ -167,3 +167,19 @@ describe('the glyph compiler', () => {
     expect(() => compileIcons({ srcDir: dir, outCss: join(dir, 'o.css') })).toThrow(/kebab-case/)
   })
 })
+
+describe('built-in icon geometry', () => {
+  it('uses the same coordinate system and keeps paired directions balanced', () => {
+    const svg = (name: string) => readFileSync(pkg('icons', 'svg', name + '.svg'), 'utf8')
+    for (const name of baseGlyphs) {
+      expect(svg(name), name).toContain('viewBox="0 0 16 16"')
+      const stroke = svg(name).match(/stroke-width="([\d.]+)"/)
+      if (stroke) expect(Number(stroke[1]), name).toBeLessThanOrEqual(2)
+    }
+    for (const group of ['arrow', 'chevron']) {
+      const weights = ['left', 'right', 'up', 'down'].map(dir =>
+        svg(group + '-' + dir).match(/stroke-width="([\d.]+)"/)?.[1])
+      expect(new Set(weights).size).toBe(1)
+    }
+  })
+})

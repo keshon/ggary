@@ -36,6 +36,13 @@ const line = (i: number): LogLine => ({ id: String(i), level: i % 9 === 0 ? 'war
 const stream = (count: number) => Array.from({ length: count }, (_, i) => line(i))
 
 describe('log', () => {
+  it('uses the entire inspector width for messages when the container is narrow', async () => {
+    const host = await mount(h(Log as never, { lines: stream(1), label: 'The log' }), 'inline-size: 240px')
+    const box = (part: string) => host.querySelector('[data-scope="log"][data-part="' + part + '"]')!.getBoundingClientRect()
+    expect(box('message').top).toBeGreaterThanOrEqual(box('level').bottom)
+    expect(box('message').width).toBeCloseTo(box('line').width, 0)
+  })
+
   it('holds the bottom as lines arrive', async () => {
     const host = await mount(h(Log as never, { lines: stream(60), label: 'The log', style: { blockSize: '120px' } }))
     const log = host.querySelector<HTMLElement>('[data-scope="log"][data-part="root"]')!
@@ -135,6 +142,15 @@ describe('diff', () => {
 })
 
 describe('step', () => {
+  it('keeps the argument and duration visible beside a long tool name', async () => {
+    const name = 'mcp__workspace__search_documents'
+    const host = await mount(h(Step as never, { name, argument: 'client.go', duration: 123 }), 'inline-size:250px')
+    const head = host.querySelector('summary')!
+    expect(head.scrollWidth).toBeLessThanOrEqual(head.clientWidth)
+    expect(head.querySelector('[data-part="argument"]')!.getBoundingClientRect().width).toBeGreaterThan(30)
+    expect(head.querySelector('[data-part="name"]')!.getAttribute('title')).toBe(name)
+  })
+
   it('is opened by find-in-page, which is the whole reason it is a details', async () => {
     const host = await mount(
       h(Step as never, { name: 'read_file', argument: 'a.ts', state: 'ok', output: 'the needle is in here' })

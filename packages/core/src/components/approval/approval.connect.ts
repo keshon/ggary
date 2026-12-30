@@ -4,6 +4,7 @@ import { approvalAnatomy as anatomy } from './approval.anatomy'
 import type { ApprovalDecision, ApprovalEffect, ApprovalProps, ApprovalWords } from './approval.types'
 
 const WORDS: Required<ApprovalWords> = {
+  decidedTitle: 'Permission request',
   title: 'Confirmation is required',
   effects: (count) => `It will touch ${count}`,
   allow: 'Allow',
@@ -50,7 +51,7 @@ export function connect<T = Dict>(props: ApprovalProps, normalize: Normalizer<T>
   return {
     ids,
     effects,
-    title: title ?? say.title,
+    title: title ?? (pending ? say.title : words.decidedTitle ?? words.title ?? say.decidedTitle),
     what,
     /** The only state where the answers are shown. */
     showActions: pending,
@@ -72,7 +73,7 @@ export function connect<T = Dict>(props: ApprovalProps, normalize: Normalizer<T>
     }),
 
     headProps: normalize({ ...anatomy.attrs('head') }),
-    iconProps: normalize({ ...anatomy.attrs('icon'), 'data-icon': 'question' satisfies IconName, 'aria-hidden': 'true' }),
+    iconProps: normalize({ ...anatomy.attrs('icon'), 'data-icon': (pending ? 'question' : state === 'approved' ? 'status-ok' : 'status-error') satisfies IconName, 'aria-hidden': 'true' }),
     titleProps: normalize({ ...anatomy.attrs('title'), id: ids.title }),
     whatProps: normalize({ ...anatomy.attrs('what') }),
 

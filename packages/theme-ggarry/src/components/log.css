@@ -15,6 +15,7 @@
    ========================================================================== */
 
 [data-scope='log'][data-part='root'] {
+  container: gg-log / inline-size;
   padding: var(--ggarry-space-2) var(--ggarry-space-3);
   border: 1px solid var(--ggarry-border-default);
   border-radius: var(--ggarry-radius-md);
@@ -55,4 +56,17 @@
 
 @media (forced-colors: active) {
   [data-scope='log'][data-part='root'] { border-color: CanvasText; }
+}
+
+/* Give the message a full line in a narrow inspector. */
+@container gg-log (max-width: 22rem) {
+  [data-scope='log'][data-part='line'] {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+  [data-scope='log'][data-part='line'] + [data-part='line'] {
+    margin-block-start: var(--ggarry-space-2);
+  }
+  [data-scope='log'][data-part='message'] {
+    grid-column: 1 / -1;
+  }
 }

@@ -126,8 +126,8 @@
   color: var(--ggarry-text-default);
 }
 :is([data-scope='combobox'][data-part='chip-remove-icon'], [data-scope='combobox'][data-part='clear-icon']) {
-  inline-size: 10px;
-  block-size: 10px;
+  inline-size: var(--ggarry-font-size-xs);
+  block-size: var(--ggarry-font-size-xs);
 }
 [data-scope='combobox'][data-part='trigger-icon'] {
   inline-size: 14px;

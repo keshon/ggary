@@ -15,8 +15,8 @@ export interface ButtonProps
  */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(props, ref) {
   props = useConfigured(props, { size: true })
-  const { emphasis, destructive, size, disabled, loading, fullWidth, type, children, ...rest } = props
-  const api = connect({ emphasis, destructive, size, disabled, loading, fullWidth, type }, reactNormalizer)
+  const { emphasis, destructive, size, disabled, loading, iconOnly, fullWidth, type, children, ...rest } = props
+  const api = connect({ emphasis, destructive, size, disabled, loading, iconOnly, fullWidth, type }, reactNormalizer)
 
   return (
     <button ref={ref} {...api.rootProps} {...rest}>

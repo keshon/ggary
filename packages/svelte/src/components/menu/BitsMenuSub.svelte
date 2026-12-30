@@ -23,7 +23,7 @@
 </script>
 <Primitive.Sub bind:open={shown}>
   <Primitive.SubTrigger bind:ref={trigger} {...part('item')} disabled={item.disabled} textValue={item.label} data-type="submenu">{@render children()}</Primitive.SubTrigger>
-  <Primitive.Portal>
+  <Primitive.Portal to={trigger?.closest('dialog') ?? undefined}>
     <Primitive.SubContent strategy="fixed" side={side} align="start" sideOffset={4} loop style={inheritedStyle} {dir} aria-labelledby={trigger?.id}
       onkeydown={event => { if (onNextMenu && event.key === (dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight') && !(event.target as HTMLElement).hasAttribute('data-menu-sub-trigger')) { event.preventDefault(); event.stopPropagation(); onNextMenu(event.key) } }}
       escapeKeydownBehavior="close" onEscapeKeydown={event => { event.preventDefault(); event.stopPropagation(); shown = false; trigger?.focus() }}>

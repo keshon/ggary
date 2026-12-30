@@ -224,3 +224,41 @@
     [data-gg-nav] > :is(a, button)[aria-current='page']):hover {
   background: var(--ggarry-interaction-selected-hover);
 }
+
+[data-scope='nav'][data-part='section'] + [data-part='section'] { margin-block-start:var(--ggarry-space-1); }
+[data-scope='nav']:is([data-part='section'],[data-part='row']) > button {
+  display:flex;
+  align-items:center;
+  gap:var(--ggarry-space-2);
+  width:100%;
+  min-block-size:var(--ggarry-size-control-sm);
+  padding:var(--ggarry-space-1) var(--ggarry-space-2);
+  border:none;
+  background:transparent;
+  border-radius:var(--ggarry-radius-field-sm);
+  color:inherit;
+  font:inherit;
+  font-size:var(--ggarry-font-size-sm);
+  text-align:start;
+  cursor:pointer;
+}
+[data-scope='nav'][data-part='section'] > button strong {font-weight:var(--ggarry-font-weight-semibold);}
+[data-scope='nav'][data-part='section'] > button small {margin-inline-start:auto;color:var(--ggarry-text-muted);font-variant-numeric:tabular-nums;}
+[data-scope='nav'][data-part='section'] > button [data-icon] { flex:none; }
+[data-scope='nav'][data-part='section'] > button [data-icon='chevron-right'] {inline-size:var(--ggarry-font-size-xs);block-size:var(--ggarry-font-size-xs);transform-origin:center;}
+[data-scope='nav'][data-part='section'] > button[aria-expanded=true] [data-icon='chevron-right'] {rotate:90deg;}
+[data-scope='nav'][data-part='section'] > button strong,
+[data-scope='nav'][data-part='row'] > button span:first-child {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+[data-scope='nav'][data-part='row'] {position:relative;margin-block-end:var(--ggarry-interaction-gap);}
+[data-scope='nav'][data-part='row'] > button {
+  padding-inline-start:var(--ggarry-size-control-sm);
+  color:var(--ggarry-text-muted);
+  justify-content:space-between;
+}
+[data-scope='nav'][data-part='row']:has(> [data-part='actions'] > *) > button {padding-inline-end:calc(var(--ggarry-size-control-sm) + var(--ggarry-space-1));}
+[data-scope='nav'][data-part='row'] > [data-part='actions'] {position:absolute;inset-inline-end:var(--ggarry-space-1);top:50%;transform:translateY(-50%);}
+[data-scope='nav']:is([data-part='section'],[data-part='row']) > button:hover {background:var(--ggarry-interaction-hover);color:var(--ggarry-text-default);}
+[data-scope='nav'][data-part='row'] > button[aria-current] {background:var(--ggarry-interaction-selected);color:var(--ggarry-text-accent);font-weight:var(--ggarry-font-weight-medium);}
+@media (hover:hover) {
+  [data-scope='nav'][data-part='row']:not(:hover):not(:focus-within) > [data-part='actions'] {opacity:0;}
+}

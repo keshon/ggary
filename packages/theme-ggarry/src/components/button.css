@@ -174,3 +174,31 @@
   [data-scope='button'][data-part='spinner'] { animation-duration: var(--ggarry-duration-calm); }
   [data-scope='button'][data-part='root'] { transition: none; }
 }
+
+[data-scope='button'][data-part='root'][data-icon-only] {
+  flex:none;
+  box-sizing:border-box;
+  inline-size:var(--button-height);
+  min-inline-size:var(--button-height);
+  block-size:var(--button-height);
+  padding:0;
+}
+[data-scope='button'][data-icon-only] > :is(svg,[data-icon]) {
+  inline-size:var(--ggarry-font-size-lg);
+  block-size:var(--ggarry-font-size-lg);
+}
+[data-scope='button'][data-icon-only][data-loading] > :not([data-part='spinner']) { display:none; }
+[data-scope='button'][data-emphasis='minimal']:is([aria-pressed='true'],[aria-expanded='true']) {
+  --button-bg:var(--ggarry-interaction-selected);
+  --button-bg-hover:var(--ggarry-interaction-selected-hover);
+  --button-fg:var(--ggarry-text-accent);
+}
+
+/* Match the compact popover close glyph while keeping the square hit target. */
+[data-scope='button'][data-icon-only][data-size='sm'] > [data-icon='close'] {
+  inline-size:var(--ggarry-font-size-md);
+  block-size:var(--ggarry-font-size-md);
+}
+[data-gg-compact] [data-scope='button'][data-emphasis='minimal']:not([data-destructive],[aria-pressed='true'],[aria-expanded='true'],[data-disabled]) {
+  --button-fg:var(--ggarry-text-muted);
+}

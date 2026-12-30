@@ -16,6 +16,7 @@
     size: ownSize,
     disabled = false,
     loading = false,
+    iconOnly = false,
     fullWidth = false,
     type = 'button',
     children,
@@ -26,7 +27,7 @@
   const size = $derived(ownSize ?? kit().size ?? 'md')
 
   // Same `connect()` React uses; only the normalizer differs.
-  const api = $derived(connect({ emphasis, destructive, size, disabled, loading, fullWidth, type }, svelteNormalizer))
+  const api = $derived(connect({ emphasis, destructive, size, disabled, loading, iconOnly, fullWidth, type }, svelteNormalizer))
 </script>
 
 <button {...api.rootProps} {...rest}>

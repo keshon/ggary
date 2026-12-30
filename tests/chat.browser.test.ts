@@ -3,7 +3,7 @@ import { page, userEvent } from '@vitest/browser/context'
 import '../packages/theme-ggarry/src/index.css'
 import { createElement as h } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
-import { Approval, Composer, Thinking, Turn } from '../packages/react/src/index'
+import { Approval, Composer, ComposerSuggestions, Thread, Thinking, Turn } from '../packages/react/src/index'
 
 /**
  * What only a browser can say about the conversation half of the agent layer:
@@ -173,4 +173,68 @@ describe('approval', () => {
     await wait(20)
     expect(getComputedStyle(root).borderInlineStartColor).not.toBe(waiting)
   })
+})
+
+describe('thread and composer suggestions', () => {
+  it('keeps the reader in place until they jump back', async () => {
+    const host = await mount(h('div', { style: { height: 200 } }, h(Thread, {
+      label: 'History', children: h('div', { style: { height: 700 } }), composer: h(Composer, { label: 'Reply' }),
+    })))
+    const region = box(host, 'thread', 'root')
+    expect(region.scrollTop).toBeGreaterThan(490)
+    region.scrollTop = 100
+    await wait(60)
+    box(host, 'thread', 'messages').style.height = '900px'
+    await wait(60)
+    expect(region.scrollTop).toBe(100)
+    box(host, 'thread', 'jump').querySelector('button')!.click()
+    await wait(60)
+    expect(region.scrollTop + region.clientHeight).toBe(region.scrollHeight)
+  })
+
+  it('chooses a command without sending and dismisses suggestions', async () => {
+    const onValueChange = vi.fn()
+    const onSend = vi.fn()
+    const host = await mount(h(ComposerSuggestions, {
+      items: [{ value: '/help' }, { value: '/model' }], onValueChange,
+      children: h(Composer, { label: 'Draft', onSend }),
+    }))
+    host.querySelector('textarea')!.focus()
+    await userEvent.keyboard('/{ArrowDown}{Enter}')
+    expect(onValueChange).toHaveBeenCalledWith('/model ')
+    expect(onSend).not.toHaveBeenCalled()
+    await userEvent.keyboard('h{Escape}')
+    expect(host.querySelector('[role=listbox]')).toBeNull()
+  })
+})
+
+it('jumps to the requested review even with later messages', async () => {
+  const host = await mount(h('div', { style: { height: 220 } }, h(Thread, {
+    label: 'History', jumpLabel: 'Review', jumpTarget: 'patch',
+    children: h('div', { style: { height: 1000, paddingTop: 300 } }, h('p', {id:'patch'}, 'Changes')),
+    composer: h(Composer, { label:'Reply' }),
+  })))
+  const region = box(host, 'thread', 'root')
+  expect(region.dataset.jump).toBe('up')
+  box(host, 'thread', 'jump').querySelector('button')!.click()
+  await wait(60)
+  expect(Math.abs(host.querySelector('#patch')!.getBoundingClientRect().top - region.getBoundingClientRect().top)).toBeLessThan(2)
+  expect(box(host, 'thread', 'jump')).toBeNull()
+})
+
+it('fits suggestions inside the thread above the composer', async () => {
+  const host = await mount(h('div', { style: { height: 200 } }, h(Thread, {
+    label: 'Short window', children: 'History',
+    composer: h(ComposerSuggestions, {
+      items: Array.from({length: 20}, (_, i) => ({ value: '/cmd' + i })), onValueChange: vi.fn(),
+      children: h(Composer, {label:'Draft'}),
+    }),
+  })))
+  host.querySelector('textarea')!.focus()
+  await userEvent.keyboard('/{ArrowUp}')
+  await wait(80)
+  const panel = box(host, 'composer-suggestions', 'panel').getBoundingClientRect()
+  const option = host.querySelector('[aria-selected=true]')!.getBoundingClientRect()
+  expect(panel.top).toBeGreaterThanOrEqual(box(host, 'thread', 'root').getBoundingClientRect().top)
+  expect(option.bottom).toBeLessThanOrEqual(panel.bottom)
 })

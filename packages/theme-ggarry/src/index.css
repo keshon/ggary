@@ -129,6 +129,9 @@
 @import './components/thinking.css' layer(gg.components);
 @import './components/approval.css' layer(gg.components);
 @import './components/failure.css' layer(gg.components);
+@import './components/agent-composition.css' layer(gg.components);
+@import './components/thread.css' layer(gg.components);
+@import './components/composer-suggestions.css' layer(gg.components);
 @import './components/step.css' layer(gg.components);
 @import './components/log.css' layer(gg.components);
 @import './components/diff.css' layer(gg.components);

@@ -102,3 +102,16 @@
   [data-scope='diff'][data-part='head'],
   [data-scope='diff'][data-part='fold'] { border-color: CanvasText; }
 }
+
+/* Never pad inline edits: columns, tabs and copied code must stay intact. */
+[data-scope='diff'][data-part='fragment'] {
+  border-radius: var(--ggarry-radius-mark);
+  background: color-mix(in oklab, var(--ggarry-diff-ink) 23%, transparent);
+  box-shadow: inset 0 -1px var(--ggarry-diff-ink);
+}
+[data-scope='diff'][data-part='row'][data-kind='add'] { --ggarry-diff-ink: var(--ggarry-text-success); }
+[data-scope='diff'][data-part='row'][data-kind='del'] { --ggarry-diff-ink: var(--ggarry-text-danger); }
+
+@media print, (forced-colors: active) {
+  [data-scope='diff'][data-part='fragment'] { text-decoration: underline; }
+}

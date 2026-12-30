@@ -7,7 +7,7 @@
    ========================================================================== */
 
 [data-scope='popover'][data-part='content'] {
-  min-inline-size: 220px;
+  min-inline-size: min(220px, var(--gg-available-width, 100vw));
   max-inline-size: min(360px, var(--gg-available-width, 100vw));
   padding: var(--ggarry-space-4);
   background: var(--ggarry-bg-raised);
@@ -54,6 +54,63 @@
 }
 
 [data-scope='popover'][data-part='close-icon'] {
-  inline-size: 16px;
-  block-size: 16px;
+  inline-size: 14px;
+  block-size: 14px;
 }
+
+/* Compact panels share the same surface, header and list metrics. */
+[data-scope='popover'][data-part='content'][data-compact],
+[data-scope='composer-suggestions'][data-part='panel'] {
+  box-sizing:border-box;
+  padding:var(--ggarry-space-3);
+  border:1px solid var(--ggarry-border-default);
+  border-radius:var(--ggarry-radius-lg);
+  background:var(--ggarry-bg-raised);
+  color:var(--ggarry-text-default);
+  box-shadow:var(--ggarry-shadow-popover);
+  font-family:var(--ggarry-font-family-sans);
+  font-size:var(--ggarry-font-size-xs);
+  line-height:var(--ggarry-line-height-snug);
+}
+[data-scope='popover'][data-compact] > [data-part='title'],
+[data-scope='composer-suggestions'][data-part='heading'] {
+  display:flex;
+  align-items:center;
+  min-block-size:var(--ggarry-line-height-row);
+  color:var(--ggarry-text-default);
+  font-size:var(--ggarry-font-size-sm);
+  font-weight:var(--ggarry-font-weight-semibold);
+  line-height:var(--ggarry-line-height-tight);
+  margin:0 0 var(--ggarry-space-2);
+}
+[data-scope='popover'][data-compact] > [data-part='close'] {
+  inline-size:var(--ggarry-size-control-sm);
+  block-size:var(--ggarry-size-control-sm);
+}
+[data-scope='popover'][data-compact] [data-part='close-icon'] {
+  inline-size:var(--ggarry-font-size-md);
+  block-size:var(--ggarry-font-size-md);
+}
+[data-gg-panel-list], [data-scope='composer-suggestions'][data-part='list'] {
+  display:flex;
+  flex-direction:column;
+  gap:var(--ggarry-interaction-gap);
+  margin-inline:calc(-1 * var(--ggarry-space-1));
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+[data-gg-panel-list] > button,
+[data-scope='composer-suggestions'][data-part='option'] {
+  flex:none;
+  padding:var(--ggarry-space-2);
+  border:none;
+  border-radius:var(--ggarry-radius-field-sm);
+  background:transparent;
+  font:inherit;
+  text-align:start;
+  color:inherit;
+  line-height:var(--ggarry-line-height-row);
+  cursor:pointer;
+}
+[data-gg-panel-list] > button:hover,
+[data-scope='composer-suggestions'][data-part='option']:hover { background:var(--ggarry-interaction-hover); }

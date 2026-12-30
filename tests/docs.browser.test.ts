@@ -73,6 +73,33 @@ describe('docs pages', () => {
     const react = outline(reactHost)
     expect(react.length).toBeGreaterThan(0)
     expect(outline(svelteHost)).toEqual(react)
+    if (id === 'thread') {
+      for (const host of [reactHost, svelteHost]) {
+        const toolbar = host.querySelector('[data-part=toolbar]')!
+        const button = toolbar.querySelector<HTMLButtonElement>('[data-icon-only]')!
+        const box = button.getBoundingClientRect()
+        expect(box.width).toBeGreaterThan(0)
+        expect(box.width).toBe(box.height)
+        button.click()
+        const group = host.querySelector<HTMLDetailsElement>('[data-gg-step-group]')!
+        group.querySelector('summary')!.click()
+        await frames()
+        expect(group.open).toBe(true)
+        expect(toolbar.textContent).toContain('Workspace files')
+      }
+    }
+    if (id === 'nav') {
+      for (const host of [reactHost, svelteHost]) {
+        const group = host.querySelector('[data-scope=nav][data-part=section]')!
+        const rows = group.querySelectorAll<HTMLButtonElement>('[data-part=row] > button')
+        rows[1].click()
+        await frames()
+        expect(rows[1].getAttribute('aria-current')).toBe('page')
+        group.querySelector('button')!.click()
+        await frames()
+        expect(rows[1].getClientRects()).toHaveLength(0)
+      }
+    }
     if (id === 'split') {
       for (const host of [reactHost, svelteHost]) {
         const [selected, next] = host.querySelectorAll('[data-scope=list][data-part=item]')

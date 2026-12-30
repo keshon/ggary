@@ -51,7 +51,7 @@ export default function PopoverPage() {
       composition={
         <>
         <Specimen label="Select + nested Popover">
-          <Popover title="Preferences" closeButton trigger={(props) => <Button {...props}>Open preferences</Button>}>
+          <Popover compact title="Preferences" closeButton trigger={(props) => <Button {...props}>Open preferences</Button>}>
             <div className="select-pilot-layout">
               <Field label="Name"><Input defaultValue="Garry" /></Field>
               <Select label="Preference role" defaultValue="editor" items={[{ value: 'editor', label: 'Editor' }, { value: 'viewer', label: 'Viewer' }]} />

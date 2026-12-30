@@ -105,10 +105,10 @@ export function connect<T = Dict>(props: StepProps, normalize: Normalizer<T>, op
       'aria-hidden': 'true',
       'data-icon': 'chevron-right' satisfies IconName,
     }),
-    nameProps: normalize({ ...anatomy.attrs('name') }),
+    nameProps: normalize({ ...anatomy.attrs('name'), title: name }),
     // A path longer than the line would push the time past the edge.
     argumentProps: normalize({ ...anatomy.attrs('argument'), title: argument }),
-    metaProps: normalize({ ...anatomy.attrs('meta') }),
+    metaProps: normalize({ ...anatomy.attrs('meta'), title: meta }),
     statusProps: normalize({ ...anatomy.attrs('status') }),
     bodyProps: normalize({ ...anatomy.attrs('body') }),
 

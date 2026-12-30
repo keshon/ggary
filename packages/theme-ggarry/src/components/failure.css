@@ -32,7 +32,7 @@
 /* Keep the machine-readable reason distinct from the surrounding text. */
 [data-scope='failure'][data-part='reason'] {
   padding: var(--ggarry-space-2) var(--ggarry-space-3);
-  border-radius: var(--ggarry-radius-sm);
+  border-radius: var(--ggarry-radius-md);
   background: var(--ggarry-bg-subtle);
   font-family: var(--ggarry-font-family-mono);
   font-size: var(--ggarry-font-size-xs);

@@ -27,3 +27,10 @@
     }
   }
 }
+
+/* Allow an inset list to place its thumb at the panel edge. */
+[data-gg-scroll][data-gg-edge] {
+  margin-inline-end: calc(-1 * var(--gg-scroll-inset, var(--ggarry-space-3)));
+  padding-inline-end: var(--gg-scroll-inset, var(--ggarry-space-3));
+  overscroll-behavior: contain;
+}

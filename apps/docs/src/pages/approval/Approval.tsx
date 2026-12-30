@@ -1,4 +1,4 @@
-import { Approval, Button, Turn } from '@ggary/react'
+import { Approval, Button, Diff, Turn } from '@ggary/react'
 import { DemoPage, Specimen } from '../../react/DemoPage'
 import { chatApproval, chatThread } from '../../data/agent'
 
@@ -26,6 +26,12 @@ export default function ApprovalPage() {
       }
       composition={
         <>
+          <Specimen label="Diff + Approval · data-gg-review" wide>
+            <div data-gg-review="">
+              <Diff path="client.go" change="modified" before="timeout := 5" after="timeout := 10" />
+              <Approval title="Apply this patch?" what="edit_file client.go" />
+            </div>
+          </Specimen>
           <Specimen label="title · no effects" wide>
             <Approval what="git push --force origin main" title="Rewrite the history of main?" />
           </Specimen>

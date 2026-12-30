@@ -51,7 +51,7 @@
    character: the monospace face, on a plate that says "this is quoted". */
 [data-scope='approval'][data-part='what'] {
   padding: var(--ggarry-space-2) var(--ggarry-space-3);
-  border-radius: var(--ggarry-radius-sm);
+  border-radius: var(--ggarry-radius-md);
   background: var(--ggarry-bg-subtle);
   box-shadow: var(--ggarry-shadow-recessed);
   font-family: var(--ggarry-font-family-mono);

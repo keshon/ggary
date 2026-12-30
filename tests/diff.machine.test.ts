@@ -165,7 +165,27 @@ describe('diff', () => {
   })
 
   it('formats the figures in the page’s locale', () => {
+    const one = connect({ path: 'a.ts', rows: [{ kind: 'fold', count: 1 }] }, same)
+    expect(one.rows[0].fold).toBe('1 line skipped')
     const many = connect({ path: 'a.ts', rows: [{ kind: 'fold', count: 12_000 }], locale: 'en-GB' }, same)
     expect(many.rows[0].fold).toBe('12,000 lines skipped')
+  })
+})
+
+describe('inline diff', () => {
+  const highlights = (before: string, after: string) =>
+    connect({ path: 'a.ts', before, after }, same).rows.map(row =>
+      row.fragments?.filter(part => part.changed).map(part => part.text) ?? [])
+
+  it('keeps separated edits distinct and preserves Unicode identifiers', () => {
+    expect(highlights('цена = 10 + 3', 'сумма = 100 + 3')).toEqual([['цена', '10'], ['сумма', '100']])
+  })
+  it('does not highlight unchanged tokens opposite an insertion or deletion', () => {
+    expect(highlights('f(x)', 'f(x, y)')).toEqual([[], [', y']])
+    expect(highlights('f(x, y)', 'f(x)')).toEqual([[', y'], []])
+  })
+  it('leaves unpaired rows and oversized edits at line granularity', () => {
+    expect(highlights('x = 1', 'x = 2\ny = 3')).toEqual([[], [], []])
+    expect(highlights('x+'.repeat(1000), 'y+'.repeat(1000))).toEqual([[], []])
   })
 })

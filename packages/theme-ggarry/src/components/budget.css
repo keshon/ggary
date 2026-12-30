@@ -11,6 +11,7 @@
    ========================================================================== */
 
 [data-scope='budget'][data-part='root'] {
+  container: gg-budget / inline-size;
   gap: var(--ggarry-space-2);
   font-family: var(--ggarry-font-family-sans);
 }
@@ -25,4 +26,13 @@
 }
 [data-scope='budget'][data-part='root'][data-tone='error'] [data-part='note'] {
   color: var(--ggarry-text-danger);
+}
+
+@container gg-budget (max-width: 17rem) {
+  [data-scope='budget'] [data-scope='meter']:is([data-part='label'], [data-part='value']) {
+    grid-column: 1 / -1;
+    justify-self: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }

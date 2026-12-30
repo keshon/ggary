@@ -70,3 +70,10 @@
 :is([data-scope='popover'], [data-scope='tooltip'])[data-part='content'][data-backend='bits-ui'][hidden] { display: none; }
 
 [data-scope='popconfirm'][data-part='content'][data-backend='bits-ui'] { position: relative; inset: auto; z-index: calc(var(--gg-z-dialog, 1000) + var(--gg-z-popover, 50)); }
+
+[data-scope='popover'][data-part='content'][data-backend] {
+  box-sizing: border-box;
+  max-block-size: min(var(--gg-available-height, 100dvh), calc(100dvh - 16px));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
