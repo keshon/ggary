@@ -15,6 +15,7 @@ export default function ComboboxPage() {
     <DemoPage
       variants={
         <>
+          <Specimen label="No visible label" hideLabel><Combobox label="Company" items={companies} placeholder="Find a company" /></Specimen>
           <Specimen label="items">
             <Combobox label="Company" items={companies} defaultValue="acme" />
           </Specimen>
@@ -45,13 +46,13 @@ export default function ComboboxPage() {
         </>
       }
       composition={<>
-        <Specimen label="Base UI · controlled owner can refuse" wide>
+        <Specimen label="controlled owner can refuse" wide>
           <div className="select-pilot-layout">
             <Combobox label="Controlled company" items={companies} value={chosen} onValueChange={next => setRequested(next[0] ?? null)} />
             <div className="select-pilot-actions"><Button onClick={() => setChosen(requested)}>Accept requested value</Button><output>Requested: {requested ?? 'none'}</output></div>
           </div>
         </Specimen>
-        <Specimen label="Base UI · async creation + multiple" wide>
+        <Specimen label="async creation + multiple" wide>
           <Combobox label="Create tags" items={created} multiple placeholder="Type a new tag"
             onCreate={async text => {
               if (text.toLowerCase() === 'error') throw new Error('Demo creation failure; try another name')
@@ -60,23 +61,28 @@ export default function ComboboxPage() {
               return item
             }} />
         </Specimen>
-        <Specimen label="Base UI · native submission/reset" wide>
+        <Specimen label="native submission/reset" wide>
           <form className="select-pilot-layout" onSubmit={event => { event.preventDefault(); setSubmitted(new FormData(event.currentTarget).getAll('tags').join(', ') || 'Empty selection') }}>
             <Combobox label="Form tags" name="tags" items={tags} multiple defaultValue={['enterprise']} />
             <div className="select-pilot-actions"><Button type="submit">Submit tags</Button><Button type="reset">Reset tags</Button><output>{submitted}</output></div>
           </form>
         </Specimen>
-        <Specimen label="Base UI · Dialog + local dark/RTL" wide>
+        <Specimen label="Dialog + local dark/RTL" wide>
           <ConfigProvider mode="dark" dir="rtl">
             <Dialog title="Combobox host" trigger={props => <Button {...props}>Open Combobox host</Button>}>
               <Combobox label="Hosted company" items={companies} placeholder="Type to filter" />
             </Dialog>
           </ConfigProvider>
         </Specimen>
-        <Specimen label="Base UI · Popover + remote search" wide>
+        <Specimen label="Popover + remote search" wide>
           <Popover title="Remote companies" trigger={props => <Button {...props}>Open remote search</Button>}>
             <Combobox label="Remote company" load={searchCompanies} placeholder="Type to search" />
           </Popover>
+        </Specimen>
+        <Specimen label="Dialog + multiple selection" wide>
+          <Dialog title="Manage tags" trigger={props => <Button {...props}>Edit tags</Button>}>
+            <Combobox label="Dialog tags" items={tags} multiple defaultValue={['enterprise']} />
+          </Dialog>
         </Specimen>
       </>}
     />

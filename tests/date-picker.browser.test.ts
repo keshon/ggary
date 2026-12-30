@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { userEvent } from '@vitest/browser/context'
+import { page, userEvent } from '@vitest/browser/context'
 import '../packages/theme-ggarry/src/index.css'
 import { createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
@@ -113,6 +113,7 @@ describe('date picker', () => {
 
 describe('two months', () => {
   it('stand side by side at one height, titles level, and the keyboard carries the focus from one grid to the other', async () => {
+    await page.viewport(1024, 768)
     const { trigger, content, day } = await mount({ mode: 'range', months: 2, defaultValue: { start: '2026-09-28', end: '2026-10-03' } })
     await userEvent.click(trigger)
     await frames(3)

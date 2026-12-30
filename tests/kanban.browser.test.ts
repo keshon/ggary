@@ -229,10 +229,11 @@ describe('a practical board', () => {
 
   it('a card dragged to a column’s bottom edge scrolls the column', async () => {
     const { list, card } = await mountTall()
+    card('t1').scrollIntoView({ block: 'nearest', inline: 'nearest' })
     const lane = list('todo').getBoundingClientRect()
     const from = card('t1').getBoundingClientRect()
     const down = (type: string, x: number, y: number) =>
-      (document.elementFromPoint(x, y) ?? document.body).dispatchEvent(new PointerEvent(type, { clientX: x, clientY: y, pointerId: 5, pointerType: 'mouse', isPrimary: true, button: 0, bubbles: true, cancelable: true }))
+      (document.elementFromPoint(x, y) ?? document.body).dispatchEvent(new PointerEvent(type, { clientX: x, clientY: y, buttons: type === 'pointerup' ? 0 : 1, pointerId: 5, pointerType: 'mouse', isPrimary: true, button: 0, bubbles: true, cancelable: true }))
     down('pointerdown', from.left + 40, from.top + 10)
     down('pointermove', from.left + 40, lane.bottom - 6)
     await new Promise((resolve) => setTimeout(resolve, 400))
@@ -247,7 +248,7 @@ describe('a practical board', () => {
     await frames(1)
     await userEvent.click(card('b'), { button: 'right', position: { x: 30, y: 12 } })
     await frames(2)
-    const menu = host.querySelector<HTMLElement>('[data-scope="menu"][data-part="content"][data-state="open"]')!
+    const menu = document.querySelector<HTMLElement>('[data-scope="menu"][data-part="content"][data-state="open"]')!
     const at = card('b').getBoundingClientRect()
     const drawn = menu.getBoundingClientRect()
     expect(Math.abs(drawn.left - (at.left + 30))).toBeLessThan(12)
@@ -255,7 +256,7 @@ describe('a practical board', () => {
     await userEvent.hover([...menu.querySelectorAll('[data-part="item"]')].find((item) => item.textContent === 'Move to')!)
     await userEvent.keyboard('{ArrowRight}')
     await frames(2)
-    const done = [...host.querySelectorAll<HTMLElement>('[data-scope="menu"][data-part="item"]')].find((item) => item.textContent === 'Done')!
+    const done = [...document.querySelectorAll<HTMLElement>('[data-scope="menu"][data-part="item"]')].find((item) => item.textContent === 'Done')!
     await userEvent.click(done)
     await new Promise((resolve) => setTimeout(resolve, 250))
     expect(card('b').closest('[data-column]')!.getAttribute('data-column')).toBe('done')

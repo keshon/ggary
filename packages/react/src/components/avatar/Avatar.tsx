@@ -8,9 +8,9 @@ export function Avatar({ name, src, size, decorative }: AvatarProps) {
   const api = connect({ name, src, size, decorative }, reactNormalizer)
   return <Primitive.Root {...api.rootProps} data-backend="base-ui"
     render={(rootProps, state) => <span {...rootProps} data-status={src ? state.imageLoadingStatus : 'none'} />}>
-    <Primitive.Fallback {...api.fallbackProps}>{api.initials}</Primitive.Fallback>
-    {src && <Primitive.Image {...api.imageProps} keepMounted
-      render={(imageProps, state) => <img {...imageProps} data-status={state.imageLoadingStatus} />} />}
+    <span {...api.fallbackProps}>{api.initials}</span>
+    {src && <Primitive.Image key={src} {...api.imageProps} keepMounted
+      render={(imageProps, state) => state.imageLoadingStatus === 'error' ? <></> : <img {...imageProps} data-status={state.imageLoadingStatus} />} />}
   </Primitive.Root>
 }
 

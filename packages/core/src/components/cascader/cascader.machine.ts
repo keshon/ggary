@@ -166,3 +166,18 @@ export function createCascaderMachine(config: CascaderConfig): Machine<CascaderS
     if (previous.intent.nonce !== next.intent.nonce) config.onValueChange?.(next.intent.value, nodesOf(next.items, next.intent.value))
   })
 }
+
+/** Both adapters allow browsing a read-only tree without committing a selection. */
+export function browseCascader(machine: Machine<CascaderState, CascaderEvent>, event: Extract<CascaderEvent, { type: 'SELECT' }>) {
+  const current = machine.getState()
+  const level = event.level ?? current.focusLevel
+  const requested = event.value ?? current.active[level]
+  const path = requested === undefined ? [] : [...current.active.slice(0, level), requested]
+  const nodes = nodesOf(current.items, path)
+  if (!path.length || nodes.length !== path.length || nodes.some(node => node.disabled)) return
+  if (event.value !== undefined) machine.send({ type: 'HIGHLIGHT', level, value: event.value })
+  const next = machine.getState()
+  const node = nodesOf(next.items, next.active)[level]
+  // Read-only still permits walking branches, even with selectParents.
+  if (node?.children?.length && !node.disabled) machine.send({ type: 'INTO' })
+}

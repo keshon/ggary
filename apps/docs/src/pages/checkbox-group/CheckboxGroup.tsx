@@ -8,11 +8,14 @@ const ORIENTATIONS = ['vertical', 'horizontal'] as const
 export default function CheckboxGroupPage() {
   return (
     <DemoPage
-      variants={ORIENTATIONS.map((orientation) => (
-        <Specimen key={orientation} label={`orientation="${orientation}"`} wide={orientation === 'horizontal'}>
-          <CheckboxGroup label="Notifications" orientation={orientation} items={notifyItems} defaultValue={['mentions', 'replies']} />
-        </Specimen>
-      ))}
+      variants={<>
+        <Specimen label="No visible label" hideLabel><CheckboxGroup label="Notifications" items={notifyItems} defaultValue={['mentions']} /></Specimen>
+        {ORIENTATIONS.map((orientation) => (
+          <Specimen key={orientation} label={`orientation="${orientation}"`} wide={orientation === 'horizontal'}>
+            <CheckboxGroup label="Notifications" orientation={orientation} items={notifyItems} defaultValue={['mentions', 'replies']} />
+          </Specimen>
+        ))}
+      </>}
       states={
         <>
           <Specimen label="items[].disabled">

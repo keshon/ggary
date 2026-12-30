@@ -9,6 +9,7 @@ export default function SliderPage() {
     <DemoPage
       variants={
         <>
+          <Specimen label="No visible label" wide><Slider label="Volume" defaultValue={60} /></Specimen>
           <Specimen label="showValue" wide>
             <Slider label="Confidence threshold" defaultValue={80} showValue />
           </Specimen>

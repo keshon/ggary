@@ -18,11 +18,11 @@
 {/snippet}
 
 {#snippet lead()}
-  <Panel plain title={leads[0]} headingLevel={3}><Text emphasis="low">Last call 2 days ago · owner Daria M.</Text></Panel>
+  <Panel title={leads[0]} headingLevel={3}><Text emphasis="low">Last call 2 days ago · owner Daria M.</Text></Panel>
 {/snippet}
 
 {#snippet activity()}
-  <Panel plain title="Activity" headingLevel={3}><Text emphasis="low">Proposal sent · 14:30</Text></Panel>
+  <Panel title="Activity" headingLevel={3}><Text emphasis="low">Proposal sent · 14:30</Text></Panel>
 {/snippet}
 
 {#snippet detail()}

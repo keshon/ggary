@@ -9,12 +9,10 @@ import type { ControlSize } from '../../utils/size'
  *   high     the one primary action on a screen
  *   medium   an ordinary action standing on its own (the default)
  *   low      a control inside a group: a toolbar, a row of glyphs
+ *   subtle   a secondary action with a persistent neutral surface
  *   minimal  an action people go looking for; nothing until hover
- *
- * Four, because Instrument's design principles measured four distinct answers.
- * A theme may draw two levels alike; it may not invent a fifth.
  */
-export type ButtonEmphasis = 'high' | 'medium' | 'low' | 'minimal'
+export type ButtonEmphasis = 'high' | 'medium' | 'low' | 'subtle' | 'minimal'
 
 export type ButtonSize = ControlSize
 

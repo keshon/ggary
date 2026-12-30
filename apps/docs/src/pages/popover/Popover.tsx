@@ -50,7 +50,7 @@ export default function PopoverPage() {
       }
       composition={
         <>
-        <Specimen label="Base UI · Select + nested Popover">
+        <Specimen label="Select + nested Popover">
           <Popover title="Preferences" closeButton trigger={(props) => <Button {...props}>Open preferences</Button>}>
             <div className="select-pilot-layout">
               <Field label="Name"><Input defaultValue="Garry" /></Field>
@@ -61,7 +61,7 @@ export default function PopoverPage() {
             </div>
           </Popover>
         </Specimen>
-        <Specimen label="Base UI · Dialog + local dark/RTL + Popover">
+        <Specimen label="Dialog + local dark/RTL + Popover">
           <ConfigProvider mode="dark" dir="rtl">
             <Dialog title="Popover host" trigger={(props) => <Button {...props}>Open popover host</Button>}>
               <Popover title="Hosted preferences" trigger={(props) => <Button {...props}>Open hosted popover</Button>}>

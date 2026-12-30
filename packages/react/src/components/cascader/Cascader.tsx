@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
-import { connect, createCascaderMachine, focusCascaderItem, nodesOf, type CascaderEvent, type CascaderNode } from '@ggary/core/cascader'
+import { connect, createCascaderMachine, focusCascaderItem, browseCascader, type CascaderEvent, type CascaderNode } from '@ggary/core/cascader'
 import { mergeProps } from '@base-ui/react/merge-props'
 import { useFieldControl, useFieldComposition } from '../field/Field'
 import { useFieldsetGroup } from '../fieldset/Fieldset'
@@ -59,20 +59,7 @@ export function Cascader(props: CascaderProps) {
   const state = useSyncExternalStore(machine.subscribe, machine.getState, machine.getState)
   const send = (event: CascaderEvent) => {
     if (disabled && event.type !== 'CLOSE') return
-    if (readOnly && event.type === 'SELECT') {
-      const current = machine.getState()
-      const level = event.level ?? current.focusLevel
-      const requested = event.value ?? current.active[level]
-      const path = requested === undefined ? [] : [...current.active.slice(0, level), requested]
-      const nodes = nodesOf(current.items, path)
-      if (!path.length || nodes.length !== path.length || nodes.some(node => node.disabled)) return
-      if (event.value !== undefined) machine.send({ type: 'HIGHLIGHT', level, value: event.value })
-      const next = machine.getState()
-      const node = nodesOf(next.items, next.active)[level]
-      // Read-only still permits walking branches, even with selectParents.
-      if (node?.children?.length && !node.disabled) machine.send({ type: 'INTO' })
-      return
-    }
+    if (readOnly && event.type === 'SELECT') return browseCascader(machine, event)
     machine.send(event)
   }
   const api = connect(state, send, reactNormalizer, { label, placeholder, rootLabel, name, size })

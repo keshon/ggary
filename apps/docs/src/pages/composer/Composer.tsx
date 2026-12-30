@@ -5,7 +5,7 @@ import { longDraft } from './data'
 
 const field = { label: 'Describe a task or ask a question', placeholder: 'Describe a task or ask a question' }
 const addContext = (
-  <Button size="sm" emphasis="minimal" aria-label="Add context">
+  <Button size="sm" emphasis="subtle" aria-label="Add context">
     <Icon name="plus" />
   </Button>
 )
@@ -21,7 +21,7 @@ export default function ComposerPage() {
           <Specimen label={`bar="row"`} wide>
             <Composer {...field} bar="row">
               {addContext}
-              <Button size="sm" emphasis="minimal" aria-label="Attach a file">
+              <Button size="sm" emphasis="subtle" aria-label="Attach a file">
                 <Icon name="attachment" />
               </Button>
             </Composer>
@@ -54,10 +54,10 @@ export default function ComposerPage() {
               {addContext}
             </Composer>
             <Toolbar label="Session">
-              <ToolbarButton size="sm" emphasis="minimal">
+              <ToolbarButton size="sm" emphasis="subtle">
                 Auto
               </ToolbarButton>
-              <ToolbarButton size="sm" emphasis="minimal">
+              <ToolbarButton size="sm" emphasis="subtle">
                 Opus 5
               </ToolbarButton>
               <ToolbarSpacer />

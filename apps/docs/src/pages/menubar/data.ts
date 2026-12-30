@@ -6,7 +6,7 @@
 /** Opens the menu of the bar item `value`, as the Down arrow on it does: the first row is highlighted. */
 export function stageOpen(host: HTMLElement, value: string): void {
   host
-    .querySelector<HTMLElement>(`[data-scope="menubar"][data-part="item"][data-value="${value}"]`)
+    .querySelector<HTMLElement>(`[data-scope="menubar"][data-part="item"][data-value="${value}"], [data-scope="menubar"][data-part="item"][id$="-${value}-trigger"]`)
     ?.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }))
 }
 

@@ -24,7 +24,7 @@
   outline: none;
 }
 [data-scope='tree'][data-part='item']:hover:not([data-disabled]):not([data-chosen]) {
-  background: var(--ggarry-bg-subtle);
+  background: var(--ggarry-interaction-hover);
 }
 [data-scope='tree'][data-part='item'][data-chosen] {
   background: var(--ggarry-bg-accent-subtle);

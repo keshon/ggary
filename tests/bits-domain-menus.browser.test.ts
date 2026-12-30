@@ -1,3 +1,4 @@
+import { settleMotion } from './settle-motion'
 import { afterEach, expect, it } from 'vitest'
 import { mount, unmount, flushSync } from 'svelte'
 import { userEvent } from '@vitest/browser/context'
@@ -5,7 +6,8 @@ import Pilot from './fixtures/BitsDomainMenusPilot.svelte'
 import '../packages/structure/src/index.css'
 import '@ggary/theme-ggarry'
 let instance: ReturnType<typeof mount> | undefined
-const settle = async () => { await new Promise(resolve => setTimeout(resolve, 70)); flushSync() }
+const settle = async () => { await new Promise(resolve => setTimeout(resolve, 70)); flushSync(); await settleMotion(); flushSync()
+  await expect.poll(() => document.querySelectorAll('[data-backend=bits-ui][data-ending-style]').length).toBe(0) }
 afterEach(async () => { if (instance) await unmount(instance); instance = undefined; document.body.replaceChildren() })
 const menu = () => document.querySelector<HTMLElement>('[role="menu"]')
 const item = (text: string) => [...document.querySelectorAll<HTMLElement>('[role^="menuitem"]')].find(el => el.querySelector('[data-part="item-text"]')?.textContent === text)!

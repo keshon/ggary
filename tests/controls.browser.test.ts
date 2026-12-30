@@ -1,3 +1,4 @@
+import { flushSync } from 'react-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import { userEvent } from '@vitest/browser/context'
 import { createElement as h, type ReactNode } from 'react'
@@ -29,8 +30,8 @@ const mount = async (...children: ReactNode[]) => {
   const host = document.createElement('div')
   document.body.append(host)
   root = createRoot(host)
-  root.render(h('div', null, ...children))
-  await frames()
+  flushSync(() => root!.render(h('div', null, ...children)))
+  await frames(3)
   return host
 }
 
@@ -107,7 +108,7 @@ describe('slider in a real browser', () => {
     input.focus()
     await userEvent.keyboard('{ArrowRight}')
     await frames(1)
-    expect(input.value).toBe('6')
+    await expect.poll(() => input.value).toBe('6')
     expect(getComputedStyle(slider).getPropertyValue('--slider-fill').trim()).toBe('37.5%')
     expect(part(slider, 'slider', 'output').textContent).toBe('6')
 
@@ -134,7 +135,7 @@ describe('number field in a real browser', () => {
     send('pointerdown', x)
     // Captured by the handle: the pointer leaves it and the drag continues.
     send('pointermove', x + 30)
-    expect(input.value).toBe('115')
+    await expect.poll(() => input.value).toBe('115')
     send('pointermove', x + 30, { shiftKey: true })
     expect(input.value).toBe('250')
     send('pointerup', x + 30)

@@ -28,7 +28,7 @@ function mountToaster(placement: ToastPlacement = 'bottom-end', parent: HTMLElem
   const root = createRoot(host)
   roots.push(root)
   flushSync(() => root.render(h(Toaster, { toaster, placement })))
-  const region = host.querySelector('[data-part="region"]') as HTMLElement
+  const region = document.querySelector('[data-part="region"]') as HTMLElement
   return { toaster, host, region }
 }
 
@@ -43,12 +43,12 @@ describe('toast in a real browser', () => {
     await settle(50)
     expect(region.matches(':popover-open')).toBe(true)
     // The theme slides a toast in from its edge: measure where it comes to rest.
-    await Promise.all(host.querySelector('[data-part="toast"]')!.getAnimations().map((animation) => animation.finished))
-    const toast = host.querySelector('[data-part="toast"]')!.getBoundingClientRect()
+    await Promise.all(document.querySelector('[data-part="toast"]')!.getAnimations().map((animation) => animation.finished))
+    const toast = document.querySelector('[data-part="toast"]')!.getBoundingClientRect()
     expect(Math.round(toast.right)).toBe(800 - 16)
     expect(Math.round(toast.bottom)).toBe(600 - 16)
     const hit = document.elementFromPoint(toast.left + toast.width / 2, toast.top + toast.height / 2)
-    expect(host.querySelector('[data-part="toast"]')!.contains(hit)).toBe(true)
+    expect(document.querySelector('[data-part="toast"]')!.contains(hit)).toBe(true)
   })
 
   it('an empty stretch of the region lets presses through to the page', async () => {
@@ -70,7 +70,7 @@ describe('toast in a real browser', () => {
     // Durations with room for the round trip a real pointer move takes under load.
     toaster.toast({ title: 'Read me', duration: 800 })
     await settle(30)
-    const toast = host.querySelector('[data-part="toast"]') as HTMLElement
+    const toast = document.querySelector('[data-part="toast"]') as HTMLElement
     await userEvent.hover(toast)
     await settle(1200)
     expect(toast.dataset.state).toBe('open')
@@ -87,14 +87,15 @@ describe('toast in a real browser', () => {
     document.body.prepend(before)
     toaster.toast({ title: 'Deleted', duration: 0, action: { label: 'Undo', onClick: () => (undone = true) } })
     // Drawn when it is drawn: a busy machine draws late, and a fixed wait tabs past it.
-    for (let waited = 0; waited < 1000 && !host.querySelector('[data-part="action"]'); waited += 20) await settle(20)
+    for (let waited = 0; waited < 1000 && !document.querySelector('[data-part="action"]'); waited += 20) await settle(20)
     await settle(30)
     before.focus()
     await userEvent.tab()
-    const action = host.querySelector('[data-part="action"]') as HTMLElement
+    const action = document.querySelector('[data-part="action"]') as HTMLElement
+    if (document.activeElement === action.closest('[data-part=toast]')) await userEvent.tab()
     expect(document.activeElement).toBe(action)
     await userEvent.keyboard('{Enter}')
     expect(undone).toBe(true)
-    expect(host.querySelector('[data-part="toast"]')!.getAttribute('data-state')).toBe('leaving')
+    expect(document.querySelector('[data-part="toast"]')!.getAttribute('data-state')).toBe('leaving')
   })
 })

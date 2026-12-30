@@ -77,7 +77,11 @@ export function Tabs(props: TabsProps) {
         </Primitive.Tab>)}
       </Primitive.List>
       {children && items.map((item) => <Primitive.Panel key={item.value} {...part('panel')} value={item.value} keepMounted={keepMounted} data-value={item.value}
-        render={(panelProps, state) => <div {...panelProps} data-state={state.hidden ? 'inactive' : 'active'} />}>
+        render={(panelProps, state) => {
+          // Base UI retains the outgoing panel until its exit transition completes.
+          const hidden = state.hidden || state.transitionStatus === 'ending'
+          return <div {...panelProps} hidden={hidden} data-state={hidden ? 'inactive' : 'active'} />
+        }}>
         {children(item)}
       </Primitive.Panel>)}
     </Primitive.Root>

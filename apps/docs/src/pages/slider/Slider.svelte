@@ -9,6 +9,7 @@
 
 <DemoPage>
   {#snippet variants()}
+    <Specimen label="No visible label" wide><Slider label="Volume" defaultValue={60} /></Specimen>
     <Specimen label="showValue" wide><Slider label="Confidence threshold" defaultValue={80} showValue /></Specimen>
     <Specimen label="marks" wide><Slider label="Retries" min={0} max={10} defaultValue={3} marks={[0, 5, 10]} /></Specimen>
     <Specimen label="showValue formatValue marks" wide>

@@ -30,12 +30,13 @@
 
   /* The boxes and the track: the fill resets, so the border is what is left of
      the control, and a checked box or a switch that is on must say so again. */
-  :is([data-scope='checkbox'], [data-scope='radio'], [data-scope='switch'])[data-part='input'],
+  :is([data-scope='checkbox'], [data-scope='radio'], [data-scope='switch']):is([data-part='input'], [data-part='toggle']),
   [data-scope='data-grid'][data-part='checkbox'] {
     border: 1px solid CanvasText;
   }
   :is([data-scope='checkbox'], [data-scope='radio'])[data-part='input']:is(:checked, [data-state='indeterminate']),
   [data-scope='data-grid'][data-part='checkbox']:is(:checked, :indeterminate),
+  :is([data-scope='checkbox'], [data-scope='radio'], [data-scope='switch'])[data-part='toggle'][data-state='checked'],
   [data-scope='switch'][data-part='input']:checked {
     forced-color-adjust: none;
     background: Highlight;

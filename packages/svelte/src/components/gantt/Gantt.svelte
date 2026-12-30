@@ -41,7 +41,8 @@
     createGanttMachine<T>({
       id: uid('gg-gantt'),
       tasks,
-      defaultScale: scale ?? defaultScale,
+      scale,
+      defaultScale,
       range,
       locale,
       onScaleChange: (next) => {
@@ -52,7 +53,8 @@
       editable: onTaskChange !== undefined,
       onTaskChange: (change) => onTaskChange?.(change),
       groups,
-      defaultCollapsed: collapsed ?? defaultCollapsed,
+      collapsed,
+      defaultCollapsed,
       onCollapsedChange: (next) => {
         collapsed = next
         onCollapsedChange?.(next)

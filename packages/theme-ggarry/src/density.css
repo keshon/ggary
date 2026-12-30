@@ -1,0 +1,20 @@
+/* Page-level density also reaches menus and dialogs portalled into body.
+   Keep the type scale, hit-target floor and the 4px inset for nested controls. */
+:root[data-density='compact'] {
+  --ggarry-space-3: 10px;
+  --ggarry-space-4: 12px;
+  --ggarry-space-5: 16px;
+  --ggarry-space-6: 18px;
+  --ggarry-space-8: 24px;
+  --ggarry-rhythm-option: 6px;
+  --ggarry-rhythm-content: var(--ggarry-space-3);
+  --ggarry-rhythm-block: var(--ggarry-space-4);
+  --ggarry-rhythm-group: var(--ggarry-space-5);
+  --ggarry-rhythm-section: var(--ggarry-space-8);
+  --ggarry-size-control-md: 32px;
+  --ggarry-size-control-lg: 38px;
+  --ggarry-size-row: 28px;
+  --ggarry-grid-row: 32px;
+  --ggarry-option-padding: 4px;
+  --ggarry-row-padding: 6px;
+}

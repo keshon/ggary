@@ -80,8 +80,10 @@ body {
   background: var(--gg-page);
   color: inherit;
 }
+.side [data-scope='nav'][data-part='item'] {
+  border-radius: var(--ggarry-radius-full);
+}
 .side [data-current] {
-  border-radius: 20px;
   box-shadow: none;
   font-weight: 600;
 }
@@ -151,7 +153,7 @@ body {
 /* The label stays outside the stage in both presentations. */
 .specimens {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
   gap: var(--gg-space-block) var(--gg-space-content);
 }
 .specimen {
@@ -178,7 +180,13 @@ body {
 }
 .specimen[data-wide] .specimen-stage {
   display: block;
+  align-content: center;
   padding: 20px;
+}
+:root[data-density='compact'] .specimen-stage {
+  min-block-size: 72px;
+  padding: var(--gg-space-block) var(--gg-space-group);
+  gap: var(--gg-space-content);
 }
 /* Slider steps are semantic values, so an extremely long demo rail turns even
    a sensible step into a visible pixel jump. Keep the specimen representative;
@@ -191,7 +199,10 @@ body {
   max-inline-size: 40rem;
   margin-inline: auto;
 }
-.page[data-stage='surface'] .specimen-stage {
+.page[data-stage='surface'] .specimen-stage,
+.page[data-page='flex'] .specimen-stage:has(input),
+.page[data-page='columns'] .specimen-stage:has([data-scope='metric']),
+.page:is([data-page='card'], [data-page='panel']) .specimen-stage:has([data-tone], [data-rank='support']) {
   background: var(--gg-surface);
   border: 1px solid var(--gg-border);
 }
@@ -307,6 +318,7 @@ body {
   inline-size: min(100%, 320px);
 }
 .select-pilot-actions {
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -326,16 +338,9 @@ body {
 .component-guidance { margin-block-end: 1.5rem; font-size: .875rem; }
 .implementation-badge { display: inline-block; padding: .2rem .55rem; border: 1px solid var(--ggarry-border-default); border-radius: var(--ggarry-radius-sm); color: var(--ggarry-text-muted); font-size: .75rem; }
 
-/* Keep both settings groups reachable without widening the page. */
-@media (max-width: 640px) {
-  .site { --site-bar-height: 100px; }
-  .bar { flex-wrap: wrap; gap: 8px 12px; padding: 8px 12px; }
-  .bar-end { flex-basis: 100%; justify-content: flex-end; }
-  .section { scroll-margin-block-start: 116px; }
-}
 
 /* A Combobox needs room for its editor plus the preview's padding. */
-.combobox-pilot-page .specimens {
+.page:is([data-page='combobox'], [data-page='select'], [data-page='cascader']) .specimens {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
 }
 
@@ -384,3 +389,54 @@ body {
 }
 .example-error-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
 .example-back { color: var(--ggarry-text-accent); text-underline-offset: 3px; }
+
+.page[data-page='command-palette'] .specimen-stage > div { max-inline-size: 40rem; margin-inline: auto; }
+.page[data-page='combobox'] .specimen[data-wide] [data-scope='combobox'][data-part='root'] {
+  inline-size: min(100%, 30rem);
+}
+.page[data-page='card'] .specimen-stage > [data-scope='card'] { inline-size: 100%; }
+.page[data-page='split'] .specimen-stage { overflow-x: auto; }
+.page[data-page='split'] .specimen-stage > [data-scope='split'][data-orientation='horizontal']:not([data-collapsed]) {
+  min-inline-size: 30rem;
+}
+.page[data-page='split'] [data-scope='split'][data-part='pane'] { padding: 8px; }
+.page[data-page='split'] [data-part='pane']:has(> [data-scope='split']) { padding: 0; }
+.page[data-page='shell'] .specimen-stage { padding: 0; overflow: clip; }
+
+.ribbon-window { max-inline-size: 32rem; margin-inline: auto; }
+.ribbon-command {
+  display: block;
+  margin-block-start: 12px;
+  color: var(--gg-text-muted);
+  font-size: 0.875rem;
+}
+
+.page[data-page='form'] .specimen-stage form {
+  max-inline-size: 34rem;
+  margin-inline: auto;
+}
+.page[data-page='form'] [data-scope='date-picker'][data-part='root'] { inline-size: 100%; }
+
+:root[data-density='compact'] .section { margin-block-start: 20px; }
+:root[data-density='compact'] .section-title { margin-block-end: 8px; }
+:root[data-density='compact'] .side [data-part='group'] { gap: 2px; }
+@media (min-width: 861px) {
+  :root[data-density='compact'] .main { padding: 24px 28px 56px; }
+  :root[data-density='compact'] .site { --site-bar-height: 50px; }
+}
+@media (max-width: 980px) {
+  .density-toggle span { display: none; }
+  .density-toggle { padding-inline: 8px; }
+  .bar-end { gap: 6px; }
+}
+@media (max-width: 720px) {
+  .site { --site-bar-height: 100px; }
+  .bar { flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
+  .bar-end { flex-basis: 100%; justify-content: flex-end; }
+  .section { scroll-margin-block-start: 116px; }
+  .bar-search { min-width: 0; flex: 1 1 0; }
+}
+@media (max-width: 365px) {
+  .bar-end [data-scope='segmented-control'][data-part='item'] { padding-inline: 5px; }
+  .bar-end { justify-content: space-between; gap: 3px; }
+}

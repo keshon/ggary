@@ -49,7 +49,7 @@ export default function SectionPage() {
               title="This week"
               headingLevel={3}
               actions={
-                <Button size="sm" emphasis="minimal">
+                <Button size="sm" emphasis="subtle">
                   All weeks
                 </Button>
               }

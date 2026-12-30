@@ -26,6 +26,6 @@
   {/snippet}
   <div {...api.rootProps}>
     <CheckboxGroup label={words.label ?? 'Columns'} items={api.items} value={api.value} onValueChange={api.setVisible} />
-    <Button {...api.resetProps} size="sm" emphasis="minimal" onclick={api.reset}>{words.reset ?? 'Reset columns'}</Button>
+    <Button {...api.resetProps} size="sm" emphasis="subtle" onclick={api.reset}>{words.reset ?? 'Reset columns'}</Button>
   </div>
 </Popover>

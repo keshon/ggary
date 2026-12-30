@@ -1,11 +1,15 @@
 <script lang="ts">
   import { Accordion } from '../../../packages/svelte/src/index'
 
-  let rest: any = $props()
+  let { value, ...rest }: any = $props()
 </script>
 
 {#snippet panel(item: { label: string })}
   Body {item.label}
 {/snippet}
 
-<Accordion {...rest as any} {panel} />
+{#if value !== undefined}
+  <Accordion {...rest} {panel} bind:value={() => value, () => {}} />
+{:else}
+  <Accordion {...rest} {panel} />
+{/if}

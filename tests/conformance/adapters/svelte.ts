@@ -1,5 +1,5 @@
 import { createRawSnippet, flushSync, mount, unmount, type Component } from 'svelte'
-import { Avatar, AvatarGroup, Badge, StatusDot, Timeline, Button, CodeBlock, Copyable, Inserts, Calendar, Cascader, Tree, Progress, Kanban, CommandPalette, Gantt, Checkbox, CheckboxGroup, ChipGroup, Combobox, DatePicker, Breadcrumbs, ChoiceCardGroup, DataGrid, FileDrop, Input, Menubar, Nav, Anchor, NumberField, Pagination, RadioGroup, Rail, Search, SegmentedControl, Select, Skeleton, Slider, Spinner, Steps, Switch, Textarea, Toaster, Divider, TimePicker, Upload, RangeSlider, Icon, Prose, Metric, FileChange, Sparkline, Legend, Meter, Ring, Share, Heatmap, Run, Queue, History, Budget, Log, Diff, Lanes } from '../../../packages/svelte/src/index'
+import { Avatar, AvatarGroup, Badge, StatusDot, Timeline, Button, CodeBlock, Copyable, Inserts, Calendar, Cascader, Tree, Progress, Kanban, Checkbox, CheckboxGroup, ChipGroup, Combobox, DatePicker, Breadcrumbs, ChoiceCardGroup, DataGrid, FileDrop, Input, Menubar, Nav, Anchor, NumberField, Pagination, RadioGroup, Rail, Search, SegmentedControl, Skeleton, Slider, Spinner, Steps, Switch, Textarea, Toaster, Divider, TimePicker, Upload, RangeSlider, Icon, Prose, Metric, FileChange, Sparkline, Legend, Meter, Ring, Share, Heatmap, Run, Queue, History, Budget, Log, Diff, Lanes } from '../../../packages/svelte/src/index'
 import FieldWithControl from './FieldWithControl.svelte'
 import GroupWithControl from './GroupWithControl.svelte'
 import ToolbarWithTools from './ToolbarWithTools.svelte'
@@ -20,6 +20,9 @@ import PopoverWithContent from './PopoverWithContent.svelte'
 import TooltipWithTrigger from './TooltipWithTrigger.svelte'
 import MenuWithTrigger from './MenuWithTrigger.svelte'
 import OverlayWithTrigger from './OverlayWithTrigger.svelte'
+import SelectWithOwner from './SelectWithOwner.svelte'
+import CommandPaletteWithOwner from './CommandPaletteWithOwner.svelte'
+import GanttWithOwner from './GanttWithOwner.svelte'
 import TabsWithPanels from './TabsWithPanels.svelte'
 import TableWithCells from './TableWithCells.svelte'
 import AccordionWithPanels from './AccordionWithPanels.svelte'
@@ -76,7 +79,7 @@ const withLabel = (p: Partial<CheckboxProps>) => {
 
 export const svelte: Adapter = {
   name: 'svelte',
-  supports: { controlled: true, refusal: false, linkRoot: true },
+  supports: { controlled: true, refusal: true, linkRoot: true },
 
   async act(interaction) {
     await interaction()
@@ -93,7 +96,7 @@ export const svelte: Adapter = {
       const { label, ...rest } = p
       return label === undefined ? rest : { ...rest, children: text(label) }
     }),
-  select: (props, target) => mountSvelte(Select as Component<any>, props, target),
+  select: (props, target) => mountSvelte(SelectWithOwner as Component<any>, props, target),
   chipGroup: (props, target) => mountSvelte(ChipGroup as Component<any>, props, target),
   input: (props, target) => mountSvelte(Input as Component<any>, props, target),
   textarea: (props, target) => mountSvelte(Textarea as Component<any>, props, target),
@@ -113,7 +116,7 @@ export const svelte: Adapter = {
   accordion: (props, target) => mountSvelte(AccordionWithPanels as Component<any>, props, target),
   tree: (props, target) => mountSvelte(Tree as Component<any>, props, target),
   form: (props, target) => mountSvelte(FormWithFields as Component<any>, props, target),
-  gantt: (props, target) => mountSvelte(Gantt as Component<any>, props, target),
+  gantt: (props, target) => mountSvelte(GanttWithOwner as Component<any>, props, target),
   codeBlock: (props, target) => mountSvelte(CodeBlock as Component<any>, props, target),
   copyable: (props, target) => mountSvelte(Copyable as Component<any>, props, target),
   inserts: (props, target) => mountSvelte(Inserts as Component<any>, props, target),
@@ -135,7 +138,7 @@ export const svelte: Adapter = {
   log: (props, target) => mountSvelte(Log as Component<any>, props, target),
   diff: (props, target) => mountSvelte(Diff as Component<any>, props, target),
   lanes: (props, target) => mountSvelte(Lanes as Component<any>, props, target),
-  commandPalette: (props, target) => mountSvelte(CommandPalette as Component<any>, props, target),
+  commandPalette: (props, target) => mountSvelte(CommandPaletteWithOwner as Component<any>, props, target),
   kanban: (props, target) => mountSvelte(Kanban as Component<any>, props, target),
   progress: (props, target) => mountSvelte(Progress as Component<any>, props, target),
   meter: (props, target) => mountSvelte(Meter as Component<any>, props, target),

@@ -74,7 +74,7 @@
   {/each}
   <Popover title={words.add ?? 'Add a filter'} placement="bottom-start" open={adding} onOpenChange={(open: boolean) => (adding = open)}>
     {#snippet trigger(props)}
-      <Button {...props} size="sm" emphasis="minimal">{words.add ?? 'Add a filter'}</Button>
+      <Button {...props} size="sm" emphasis="subtle">{words.add ?? 'Add a filter'}</Button>
     {/snippet}
     {#if adding}
       <FilterEditor columns={api.columns} onApply={apply} {words} parts={api} />

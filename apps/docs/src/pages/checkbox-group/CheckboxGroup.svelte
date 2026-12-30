@@ -10,6 +10,7 @@
 
 <DemoPage>
   {#snippet variants()}
+    <Specimen label="No visible label" hideLabel><CheckboxGroup label="Notifications" items={notifyItems} defaultValue={['mentions']} /></Specimen>
     {#each ORIENTATIONS as orientation (orientation)}
       <Specimen label={`orientation="${orientation}"`} wide={orientation === 'horizontal'}>
         <CheckboxGroup label="Notifications" {orientation} items={notifyItems} defaultValue={['mentions', 'replies']} />

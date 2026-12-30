@@ -44,6 +44,7 @@ export function CommandPalette(props: CommandPaletteProps) {
   props = useConfigured(props, { words: 'commandPalette' })
   const { commands, open, defaultOpen, onOpenChange, modal = true, onRun, load, loadOptions, hotkey = 'k', trigger, words } = props
   const id = `gg-palette-${useId().replace(/:/g, '')}`
+  const opener = useRef<HTMLElement | null>(null)
   const callbacks = useRef({ onOpenChange, onRun, load })
   callbacks.current = { onOpenChange, onRun, load }
   const [machine] = useState(() =>
@@ -52,7 +53,10 @@ export function CommandPalette(props: CommandPaletteProps) {
       commands,
       open,
       defaultOpen,
-      onOpenChange: (next) => callbacks.current.onOpenChange?.(next),
+      onOpenChange: (next) => {
+        if (next) opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+        callbacks.current.onOpenChange?.(next)
+      },
       onRun: (command) => callbacks.current.onRun?.(command),
     })
   )
@@ -73,6 +77,20 @@ export function CommandPalette(props: CommandPaletteProps) {
   const [inlineHost, setInlineHost] = useState<HTMLDivElement | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const environment = useOverlayEnvironment(anchorRef, state.open)
+
+  // A command may open another dialog. Return focus before the machine runs
+  // it, without overriding focus moved elsewhere by an outside click.
+  useLayoutEffect(() => {
+    if (state.open || !opener.current) return
+    const target = opener.current
+    opener.current = null
+    queueMicrotask(() => {
+      const active = document.activeElement
+      if (target.isConnected && (active === document.body || active?.id === api.ids.content)) {
+        target.focus({ preventScroll: true })
+      }
+    })
+  }, [state.open, api.ids.content])
 
   const listRef = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => revealPaletteItem(listRef.current, state.highlighted ? api.ids.item(state.highlighted) : null))

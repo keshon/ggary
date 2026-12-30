@@ -55,6 +55,32 @@ dark modes share the same spacing rules.
 
 The architecture is designed to keep behaviour consistent across frameworks without hiding the underlying markup.
 
+Use `<Button emphasis="subtle">Save</Button>` in React or Svelte for a secondary
+action that stays visible on a neutral background. A toggle can also set
+`aria-pressed` to show selection. Use `minimal` for actions that only need
+a background on hover.
+
+### Compact layout
+
+Add `data-density="compact"` to `<html>` to tighten spacing across the page,
+including menus and dialogs mounted in portals. Remove the attribute or set
+it to `regular` to restore the default. This works with either colour mode.
+
+| Measurement | Regular | Compact |
+| --- | ---: | ---: |
+| Medium control | 34 px | 32 px |
+| Large control | 40 px | 38 px |
+| Card padding | 20 px | 16 px |
+| Section gap | 32 px | 24 px |
+| Default DataGrid row | 36 px | 32 px |
+
+Small controls stay at 28 px. Text sizes and corner radii stay the same.
+Use the public `--gg-space-content`, `--gg-space-block` and `--gg-space-section`
+tokens in custom layouts so they follow the density setting.
+
+The docs start in compact mode on wide screens with a fine pointer. The
+**Compact** toggle remembers your preference across the React and Svelte pages.
+
 ### Surfaces and interactions
 
 Use `--gg-page` for the canvas and `--gg-surface` for working areas.
@@ -68,6 +94,13 @@ for interactive rows. Keep disabled rows quiet and keyboard focus visible.
 Kit scroll areas use thin native bars that gain contrast on hover or
 keyboard focus. Add `data-gg-scroll` to an application's own overflow
 container to opt in. The browser and OS control overlay scrollbar visibility.
+
+For a toolbar or filter where the surrounding context already identifies a
+control, keep its label and wrap the control in an element with
+`data-gg-hide-label`. The label remains available to screen readers.
+The utility covers ChipGroup, RadioGroup, CheckboxGroup, Select, Combobox,
+Cascader, DatePicker, TimePicker and RangeSlider. For an Input without a
+visible label, supply `aria-label` directly.
 
 ## Composition
 

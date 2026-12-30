@@ -12,7 +12,7 @@
    ========================================================================== */
 
 [data-scope='data-grid'][data-part='frame'] {
-  --gg-grid-row-height: 36px;
+  --gg-grid-row-height: var(--ggarry-grid-row, 36px);
 
   border: 1px solid var(--ggarry-border-default);
   border-radius: var(--ggarry-radius-lg);
@@ -100,7 +100,7 @@
   box-shadow: inset 0 -1px 0 var(--ggarry-border-default);
 }
 [data-scope='data-grid'][data-part='row']:hover {
-  background: var(--ggarry-bg-subtle);
+  background: var(--ggarry-interaction-hover);
 }
 [data-scope='data-grid'][data-part='row'][data-selected] {
   background: var(--ggarry-bg-accent-subtle);
@@ -374,7 +374,7 @@
   color: var(--ggarry-text-default);
 }
 [data-scope='grid-detail']:is([data-part='prev'], [data-part='next']):hover {
-  background: var(--ggarry-bg-subtle);
+  background: var(--ggarry-interaction-hover);
 }
 [data-scope='grid-detail']:is([data-part='prev'], [data-part='next']):focus-visible {
   outline: var(--ggarry-focus-ring-width) solid var(--ggarry-focus-ring);

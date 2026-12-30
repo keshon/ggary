@@ -4,7 +4,7 @@ import '../packages/theme-ggarry/src/index.css'
 import { createElement as h, Fragment, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import { createRoot, type Root } from 'react-dom/client'
-import { Breadcrumbs, Nav, Pagination, Search, Steps, Toolbar, ToolbarSeparator, ToolbarSpacer } from '../packages/react/src/index'
+import { Breadcrumbs, Nav, Pagination, Search, Steps, Toolbar, ToolbarButton, ToolbarSeparator, ToolbarSpacer } from '../packages/react/src/index'
 
 /**
  * What only a browser answers about the navigation components: the real Tab and
@@ -32,7 +32,7 @@ const part = (root: Element, scope: string, name: string) =>
 
 const toolbarOf = (host: Element) => part(host, 'toolbar', 'root')
 const toolButtons = (host: Element) => [...toolbarOf(host).querySelectorAll('button')] as HTMLButtonElement[]
-const tool = (label: string, disabled = false) => h('button', { key: label, type: 'button', disabled }, label)
+const tool = (label: string, disabled = false) => h(ToolbarButton, { key: label, disabled, children: label })
 
 describe('toolbar in a real browser', () => {
   const strip = () =>

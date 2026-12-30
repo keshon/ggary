@@ -28,7 +28,7 @@
       <Card title="runner-03" subtitle="Has not reported for 5 minutes" tone="warn">
         <Cluster gap="tight">
           <Button size="sm">Restart</Button>
-          <Button size="sm" emphasis="minimal">Logs</Button>
+          <Button size="sm" emphasis="subtle">Logs</Button>
         </Cluster>
       </Card>
     </Specimen>

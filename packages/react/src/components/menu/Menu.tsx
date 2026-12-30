@@ -35,7 +35,7 @@ export function Surface({ children, shown, environment, level, onEscapeKey, id, 
   return <Primitive.Portal keepMounted={level === 0} container={environment.container}>
     <Primitive.Positioner {...part('positioner')} anchor={anchor} positionMethod="fixed"
       side={side as 'top' | 'bottom' | 'left' | 'right'} align={(align ?? 'center') as 'start' | 'end' | 'center'}
-      sideOffset={4} data-mode={environment.mode} dir={environment.dir} lang={environment.locale}
+      sideOffset={4} alignOffset={level ? -5 : 0} data-mode={environment.mode} dir={environment.dir} lang={environment.locale}
       style={{ ...environment.style, '--gg-available-width': 'var(--available-width, 100vw)', '--gg-available-height': 'var(--available-height, 320px)' } as CSSProperties}>
       <Primitive.Popup {...part('content')} id={id} aria-label={label}
         aria-labelledby={label ? undefined : id?.replace('-content', '-trigger')} data-state={shown ? 'open' : 'closed'} data-level={level || undefined}
@@ -71,7 +71,7 @@ function Submenu({ item, ...levelProps }: LevelProps & { item: Extract<MenuItem,
     // cannot replace the destination. Hover/menu switching keeps its own focus.
     if (!next && details.reason === 'escape-key') triggerRef.current?.focus({ preventScroll: true })
   }} closeParentOnEsc={false}>
-    <Primitive.SubmenuTrigger {...part('item')} ref={triggerRef} id={`${id}-trigger`} disabled={item.disabled}
+    <Primitive.SubmenuTrigger closeDelay={140} {...part('item')} ref={triggerRef} id={`${id}-trigger`} disabled={item.disabled}
       label={item.label} data-type="submenu" data-state={shown ? 'open' : 'closed'}>
       <Text item={item} dir={levelProps.environment.dir} />
     </Primitive.SubmenuTrigger>

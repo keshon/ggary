@@ -49,7 +49,7 @@
     "danger": "{color.danger.500}"
   },
   "focus": {
-    "ring": "{color.brand.500}",
+    "ring": "{color.workspace.light.focus}",
     "ring-width": "2px",
     "ring-offset": "2px"
   },
@@ -78,7 +78,7 @@
     "6": "{color.chart.light.6}"
   },
   "interaction": {
-    "hover": "{color.workspace.light.bg-subtle}",
+    "hover": "{color.workspace.light.hover}",
     "selected": "{color.workspace.light.bg-accent-subtle}",
     "selected-hover": "{color.workspace.light.selection-hover}",
     "pressed": "{color.workspace.light.bg-muted}"

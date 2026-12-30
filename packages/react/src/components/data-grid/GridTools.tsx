@@ -116,7 +116,7 @@ function FilterEditor({ columns, column: fixed, filter, onApply, words = {}, pro
         )}
       </div>
       <div {...props.editorActionsProps}>
-        <Button type="button" emphasis="minimal" size="sm" onClick={() => column && current && onApply(column, draftFor(column))}>
+        <Button type="button" emphasis="subtle" size="sm" onClick={() => column && current && onApply(column, draftFor(column))}>
           {words.clear ?? 'Clear'}
         </Button>
         <Button type="submit" emphasis="high" size="sm">
@@ -200,7 +200,7 @@ export function GridFilters<Row>(own: GridFiltersProps<Row>) {
         open={adding}
         onOpenChange={setAdding}
         trigger={(props) => (
-          <Button {...props} size="sm" emphasis="minimal">
+          <Button {...props} size="sm" emphasis="subtle">
             {words.add ?? 'Add a filter'}
           </Button>
         )}
@@ -239,7 +239,7 @@ export function GridColumns<Row>(own: GridColumnsProps<Row>) {
     >
       <div {...api.rootProps}>
         <CheckboxGroup label={words.label ?? 'Columns'} items={api.items} value={api.value} onValueChange={api.setVisible} />
-        <Button {...api.resetProps} size="sm" emphasis="minimal" onClick={api.reset}>
+        <Button {...api.resetProps} size="sm" emphasis="subtle" onClick={api.reset}>
           {words.reset ?? 'Reset columns'}
         </Button>
       </div>

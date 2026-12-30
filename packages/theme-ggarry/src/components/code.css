@@ -59,9 +59,9 @@
   block-size: var(--code-button);
   padding: 0;
   border: 0;
-  border-radius: var(--ggarry-radius-sm);
-  background: transparent;
-  color: var(--ggarry-text-muted);
+  border-radius: var(--ggarry-radius-md);
+  background: var(--ggarry-action-subtle);
+  color: var(--ggarry-text-default);
   cursor: pointer;
   transition: background-color var(--ggarry-duration-fast) var(--ggarry-easing-standard), color var(--ggarry-duration-fast) var(--ggarry-easing-standard);
 }
@@ -76,7 +76,7 @@
   block-size: var(--ggarry-size-tap);
 }
 [data-scope='code'][data-part='copy']:hover {
-  background: var(--ggarry-bg-muted);
+  background: var(--ggarry-action-subtle-hover);
   color: var(--ggarry-text-default);
 }
 [data-scope='code'][data-part='copy']:focus-visible {

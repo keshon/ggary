@@ -1,11 +1,7 @@
 /* ==========================================================================
    GGarry — form
 
-   The summary a failed submit leaves at the form's top: a card with a thick
-   danger edge on its reading side, its heading in the danger ink, and each
-   error a link in the accent's, so it reads as a list of places to go. A
-   control with no Field around it — Select, Combobox, DatePicker — says its
-   form's error under itself as a Field would, and draws its box in danger.
+   Error links jump to the invalid control. Keep the alert colour on the leading edge and title.
    ========================================================================== */
 
 [data-scope='form-summary'][data-part='root'] {
@@ -13,10 +9,9 @@
   flex-direction: column;
   gap: var(--ggarry-space-2);
   padding: var(--ggarry-space-4);
-  border: 1px solid var(--ggarry-border-danger);
-  border-inline-start-width: var(--ggarry-size-edge);
+  border-inline-start: var(--ggarry-size-edge) solid var(--ggarry-text-danger);
   border-radius: var(--ggarry-radius-md);
-  background: var(--ggarry-bg-surface);
+  background: var(--ggarry-bg-danger-subtle);
   font-family: var(--ggarry-font-family-sans);
   color: var(--ggarry-text-default);
 }
@@ -42,12 +37,15 @@
   font-size: var(--ggarry-font-size-sm);
 }
 [data-scope='form-summary'][data-part='link'] {
-  color: var(--ggarry-text-accent);
-  text-decoration: underline;
+  color: var(--ggarry-text-default);
+  line-height: var(--ggarry-line-height-relaxed);
+  text-decoration-color: var(--ggarry-text-muted);
+  text-decoration-line: underline;
   text-underline-offset: 2px;
 }
 [data-scope='form-summary'][data-part='link']:hover {
-  text-decoration-thickness: 2px;
+  color: var(--ggarry-text-accent);
+  text-decoration-color: currentColor;
 }
 [data-scope='form-summary'][data-part='link']:focus-visible {
   border-radius: var(--ggarry-radius-mark);

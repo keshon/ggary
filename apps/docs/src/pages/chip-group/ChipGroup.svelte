@@ -10,6 +10,7 @@
 
 <DemoPage>
   {#snippet variants()}
+    <Specimen label="No visible label" hideLabel><ChipGroup items={tags} label="Tags" mode="multi" defaultValue={['design']} /></Specimen>
     <Specimen label={`mode="multi"`}><ChipGroup items={tags} label="Tags" mode="multi" defaultValue={['design', 'code']} /></Specimen>
     <Specimen label={`mode="single"`}><ChipGroup items={priorities} label="Priority" mode="single" defaultValue={['normal']} /></Specimen>
     <Specimen label={`orientation="vertical"`}>

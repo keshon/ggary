@@ -7,7 +7,7 @@ function RangeForm() {
   const [saved, setSaved] = useState('')
   return <Form onReset={() => setSaved('')} onSubmit={data => {
     const range = data.getAll('budget')
-    if (range[1] === '80') return { errors: { budget: 'An upper limit of 80 demonstrates a server error. Change either endpoint.' } }
+    if (range[1] === '80') return { errors: { budget: 'An upper limit of 80 demonstrates a server error. Change the upper limit.' } }
     setSaved(`Saved budget: ${range.join('–')}; fixed: ${data.getAll('fixed').join('–')}; archived: ${data.has('archived') ? 'yes' : 'no'}.`)
   }}><Stack>
     <FormSummary />
@@ -25,11 +25,14 @@ const DISPLAYS = ['header', 'bubbles', 'inputs'] as const
 export default function RangeSliderPage() {
   return (
     <DemoPage
-      variants={DISPLAYS.map((valueDisplay) => (
-        <Specimen key={valueDisplay} label={`valueDisplay="${valueDisplay}"`} wide>
-          <RangeSlider label="Price" valueDisplay={valueDisplay} prefix="€" min={0} max={200} defaultValue={[40, 120]} formatValue={euro} />
-        </Specimen>
-      ))}
+      variants={<>
+        <Specimen label="No visible label" hideLabel wide><RangeSlider label="Price" prefix="€" min={0} max={200} defaultValue={[40, 120]} formatValue={euro} /></Specimen>
+        {DISPLAYS.map((valueDisplay) => (
+          <Specimen key={valueDisplay} label={`valueDisplay="${valueDisplay}"`} wide>
+            <RangeSlider label="Price" valueDisplay={valueDisplay} prefix="€" min={0} max={200} defaultValue={[40, 120]} formatValue={euro} />
+          </Specimen>
+        ))}
+      </>}
       sizes={SIZES.map((size) => (
         <Specimen key={size} label={`size="${size}"`} wide>
           <RangeSlider size={size} label="Price" min={0} max={200} defaultValue={[40, 120]} formatValue={euro} />

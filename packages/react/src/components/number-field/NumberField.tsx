@@ -1,8 +1,8 @@
 import { useFieldsetGroup } from '../fieldset/Fieldset'
-import { forwardRef, useId, useRef, useState, type InputHTMLAttributes } from 'react'
+import { forwardRef, useEffect, useId, useRef, useState, type InputHTMLAttributes } from 'react'
 import { NumberField as Primitive } from '@base-ui/react/number-field'
 import type { NumberFieldProps as CoreNumberFieldProps } from '@ggary/core/number-field'
-import { mergeProps, reactNormalizer } from '@ggary/core'
+import { attachScrub, mergeProps, reactNormalizer } from '@ggary/core'
 import { useFieldControl } from '../field/Field'
 import { useMergedRef } from '../../utils/use-merged-ref'
 import { useFormReset } from '../../utils/use-form-reset'
@@ -31,6 +31,10 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
   const id = useId()
   const [own, setOwn] = useState(defaultValue ?? null)
   const element = useRef<HTMLInputElement>(null)
+  const handle = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    if (handle.current) return attachScrub(handle.current, () => element.current)
+  }, [axis])
   const ref = useMergedRef(element, forwardedRef)
   useFormReset(element, () => setOwn(defaultValue ?? null))
   const isDisabled = Boolean(disabled || field?.disabled || group?.disabled)
@@ -44,12 +48,12 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
     name={name} form={form} disabled={isDisabled} readOnly={isReadOnly} required={Boolean(required || field?.required)}
     value={value === undefined ? own : value}
     onValueChange={(next) => { if (value === undefined) setOwn(next); onValueChange?.(next) }}>
-    {axis && <Primitive.ScrubArea {...part('axis')} {...state} aria-hidden="true"
-      data-scrub={!isDisabled && !isReadOnly ? '' : undefined} pixelSensitivity={2}>{axis}</Primitive.ScrubArea>}
+    {axis && <span ref={handle} {...part('axis')} {...state} aria-hidden="true"
+      data-scrub={!isDisabled && !isReadOnly ? '' : undefined}>{axis}</span>}
     <Primitive.Input {...mergeProps(rest, reactNormalizer(field ?? {}))} {...part('input')} {...state}
       ref={ref} placeholder={placeholder} aria-label={field ? undefined : label ?? rest['aria-label']}
       aria-invalid={isInvalid || undefined}
-      render={(inputProps) => <input {...inputProps} aria-invalid={isInvalid || undefined}
+      render={(inputProps) => <input {...inputProps} step={step} min={min} max={max} aria-invalid={isInvalid || undefined}
         aria-describedby={(field ? field['aria-describedby'] : inputProps['aria-describedby']) as string | undefined}
         data-invalid={isInvalid ? '' : undefined} />} />
   </Primitive.Root>

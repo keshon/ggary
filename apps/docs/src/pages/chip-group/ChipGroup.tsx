@@ -15,6 +15,7 @@ export default function ChipGroupPage() {
     <DemoPage
       variants={
         <>
+          <Specimen label="No visible label" hideLabel><ChipGroup items={tags} label="Tags" mode="multi" defaultValue={['design']} /></Specimen>
           <Specimen label={`mode="multi"`}>
             <ChipGroup items={tags} label="Tags" mode="multi" defaultValue={['design', 'code']} />
           </Specimen>

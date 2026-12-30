@@ -96,7 +96,7 @@
 }
 
 [data-scope='dialog'][data-part='close']:hover {
-  background: var(--ggarry-bg-subtle);
+  background: var(--ggarry-interaction-hover);
   color: var(--ggarry-text-default);
 }
 

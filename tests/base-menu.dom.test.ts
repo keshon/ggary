@@ -66,9 +66,11 @@ describe('Menu public Base UI integration', () => {
   })
   it('hosted menus remain inside the dialog layer; Escape leaves the dialog open', async () => {
     await mount({ defaultOpen: true }, true)
+    await expect.poll(() => popup().contains(document.activeElement)).toBe(true)
     expect(popup().closest('[data-scope="dialog"][data-part="layer"]')).not.toBeNull()
     expect(popup().closest('[data-scope="dialog"][data-part="content"]')).toBeNull()
     await escape()
+    expect(popup().dataset.state).toBe('closed')
     expect(document.querySelector<HTMLElement>('[data-scope="dialog"][data-part="content"]')!.dataset.state).toBe('open')
   })
 })

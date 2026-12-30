@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { useFormField } from '../form/context.svelte'
   import { Slider as BitsSlider } from 'bits-ui'
   import { connect, placeEnd, type RangeSliderProps, type RangeSliderWords, type RangeValue } from '@ggary/core/range-slider'
   import { onFormReset, svelteNormalizer, uid } from '@ggary/core'
@@ -13,6 +14,7 @@
   type Props = Omit<RangeSliderProps, 'id' | 'value'> & {
     /** Bindable: `[lower, upper]`. A one-way `value` works too. */
     value?: RangeValue
+    readOnly?: boolean
     /** Default: the whole track. */
     defaultValue?: RangeValue
     onValueChange?: (value: RangeValue) => void
@@ -22,7 +24,7 @@
   }
 
   /** A range between two ends, each a thumb on one track: a price from and to, a run time from and to. */
-  let { value = $bindable(), defaultValue, onValueChange, formatValue, words: ownWords, ...own }: Props = $props()
+  let { readOnly, value = $bindable(), defaultValue, onValueChange, formatValue, words: ownWords, ...own }: Props = $props()
   const kit = getConfig()
   const group = getContext<FieldsetContext | undefined>(FIELDSET_CONTEXT)
   // The size travels with the rest of the props to core; the words are laid over the provider's.
@@ -37,9 +39,16 @@
   const initial = untrack(() => value)
   let drafts = $state<[string | null, string | null]>([null, null])
 
+  const form = useFormField(
+    () => typeof rest.name === 'string' ? rest.name : undefined,
+    () => id + '-start',
+    () => rest.label
+  )
   const api = $derived(
     connect({ ...rest, id, value }, svelteNormalizer, {
       onValueChange: (next) => {
+        if (readOnly) return
+        form.edited()
         value = next
         onValueChange?.(next)
       },
@@ -58,22 +67,23 @@
     })
   )
   function change(next: number[]) {
-    if (rest.disabled) return
+    if (rest.disabled || readOnly) return
     const index: 0 | 1 = next[0] !== api.value[0] ? 0 : 1
     const placed = placeEnd(api.value, index, next[index], { min: rest.min ?? 0, max: rest.max ?? 100, step: rest.step ?? 1, minGap: rest.minGap ?? 0 })
     if (placed[0] === api.value[0] && placed[1] === api.value[1]) return
     value = placed
+    form.edited()
     onValueChange?.(placed)
   }
 </script>
 
 {#snippet field(index: 0 | 1)}
   <InputGroup prefix={api.prefix} suffix={api.suffix} size={rest.size} disabled={rest.disabled} invalid={rest.invalid}>
-    <Input {...api.getFieldProps(index)} value={api.fieldText(index)} onValueChange={(text: string) => api.onFieldInput(index, text)} />
+    <Input {...api.getFieldProps(index)} {readOnly} id={index === 0 ? id + '-start' : undefined} value={api.fieldText(index)} onValueChange={(text: string) => api.onFieldInput(index, text)} />
   </InputGroup>
 {/snippet}
 
-<div {...api.rootProps} data-backend="bits-ui">
+<div {...api.rootProps} data-backend="bits-ui" aria-describedby={form.field.controlProps['aria-describedby']} aria-invalid={form.error || rest.invalid ? 'true' : undefined}>
   <div {...api.headerProps}>
     <span {...api.labelProps}>{api.label}</span>
     {#if api.valueDisplay === 'header'}<span {...api.valueProps}>{api.valueText}</span>{/if}
@@ -90,7 +100,7 @@
     <span {...api.trackProps}></span>
     <BitsSlider.Range {...api.rangeProps} />
     {#each [0, 1] as index}
-      <BitsSlider.Thumb {index} aria-label={api.getThumbProps(index as 0 | 1)['aria-label']} aria-valuetext={api.getThumbProps(index as 0 | 1)['aria-valuetext']} data-scope="range-slider" data-part="thumb-handle" data-backend="bits-ui" />
+      <BitsSlider.Thumb {index} aria-readonly={readOnly || undefined} id={index === 0 && api.valueDisplay !== 'inputs' ? id + '-start' : undefined} aria-label={api.getThumbProps(index as 0 | 1)['aria-label']} aria-valuetext={api.getThumbProps(index as 0 | 1)['aria-valuetext']} data-scope="range-slider" data-part="thumb-handle" data-backend="bits-ui" />
     {/each}
   </BitsSlider.Root>
   {#if api.marks.length > 0}
@@ -105,4 +115,5 @@
       {@render field(1)}
     </div>
   {/if}
+  {#if form.error}<span {...form.field.errorProps}>{form.error}</span>{/if}
 </div>

@@ -42,7 +42,7 @@
   "border": {
     "default": "{color.workspace.dark.border-default}",
     "strong": "{color.workspace.dark.border-strong}",
-    "control": "{color.slate.500}",
+    "control": "{color.workspace.dark.control}",
     "accent": "{color.brand.500}",
     "danger": "{color.danger.500}"
   },

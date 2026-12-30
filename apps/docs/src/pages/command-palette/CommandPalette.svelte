@@ -7,8 +7,8 @@
 
 <DemoPage>
   {#snippet states()}
-    <Specimen label="defaultOpen" wide>
-      <div style="width:100%;max-width:640px">
+    <Specimen label={"defaultOpen modal={false}"} wide>
+      <div style="width:100%">
         <CommandPalette defaultOpen modal={false} hotkey={false} {commands} />
       </div>
     </Specimen>

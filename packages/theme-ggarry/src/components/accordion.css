@@ -1,10 +1,7 @@
 /* ==========================================================================
    GGarry — accordion
 
-   Sections parted by hairlines, no card around them: the accordion sits in a
-   page or a panel and takes its surface. A button is a full-width row with a
-   chevron at its end that turns down when the section is open; the section's
-   body lines up with the label above it.
+   A quiet surface groups the expanded content with its trigger.
    ========================================================================== */
 
 [data-scope='accordion'][data-part='root'] {
@@ -12,22 +9,25 @@
   color: var(--ggarry-text-default);
 }
 [data-scope='accordion'][data-part='item'] {
-  border-block-end: 1px solid var(--ggarry-border-default);
+  border-radius: var(--ggarry-radius-md);
 }
-[data-scope='accordion'][data-part='item']:first-child {
-  border-block-start: 1px solid var(--ggarry-border-default);
+[data-scope='accordion'][data-part='item'] + [data-part='item'] {
+  margin-block-start: var(--ggarry-space-1);
+}
+[data-scope='accordion'][data-part='item'][data-state='open'] {
+  background: var(--ggarry-bg-subtle);
 }
 
 [data-scope='accordion'][data-part='trigger'] {
   column-gap: var(--ggarry-space-3);
   row-gap: 2px;
   min-block-size: 44px;
-  padding: var(--ggarry-space-3) var(--ggarry-space-2);
+  padding: var(--ggarry-space-3);
   border-radius: var(--ggarry-radius-md);
   transition: background-color var(--ggarry-duration-fast) var(--ggarry-easing-standard);
 }
 [data-scope='accordion'][data-part='trigger']:hover:not([data-disabled]) {
-  background: var(--ggarry-bg-subtle);
+  background: var(--ggarry-interaction-hover);
 }
 [data-scope='accordion'][data-part='trigger']:focus-visible {
   outline: var(--ggarry-focus-ring-width) solid var(--ggarry-focus-ring);
@@ -58,7 +58,7 @@
 }
 
 [data-scope='accordion'][data-part='body'] {
-  padding: 0 var(--ggarry-space-2) var(--ggarry-space-4);
+  padding: 0 var(--ggarry-space-3) var(--ggarry-space-4);
   color: var(--ggarry-text-default);
   font-size: var(--ggarry-font-size-md);
   line-height: var(--ggarry-line-height-normal);

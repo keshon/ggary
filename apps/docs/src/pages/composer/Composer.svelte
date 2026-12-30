@@ -8,7 +8,7 @@
   const field = { label: 'Describe a task or ask a question', placeholder: 'Describe a task or ask a question' }
 </script>
 
-{#snippet addContext()}<ToolbarButton size="sm" emphasis="minimal" aria-label="Add context"><Icon name="plus" /></ToolbarButton>{/snippet}
+{#snippet addContext()}<ToolbarButton size="sm" emphasis="subtle" aria-label="Add context"><Icon name="plus" /></ToolbarButton>{/snippet}
 
 <DemoPage>
   {#snippet variants()}
@@ -16,7 +16,7 @@
     <Specimen label={`bar="row"`} wide>
       <Composer {...field} bar="row">
         {@render addContext()}
-        <ToolbarButton size="sm" emphasis="minimal" aria-label="Attach a file"><Icon name="attachment" /></ToolbarButton>
+        <ToolbarButton size="sm" emphasis="subtle" aria-label="Attach a file"><Icon name="attachment" /></ToolbarButton>
       </Composer>
     </Specimen>
   {/snippet}
@@ -32,8 +32,8 @@
       <Stack gap="tight">
         <Composer {...field} busy>{@render addContext()}</Composer>
         <Toolbar label="Session">
-          <ToolbarButton size="sm" emphasis="minimal">Auto</ToolbarButton>
-          <ToolbarButton size="sm" emphasis="minimal">Opus 5</ToolbarButton>
+          <ToolbarButton size="sm" emphasis="subtle">Auto</ToolbarButton>
+          <ToolbarButton size="sm" emphasis="subtle">Opus 5</ToolbarButton>
           <ToolbarSpacer />
           <Badge tone="running">working</Badge>
           <Badge tone="warn">context 90%</Badge>

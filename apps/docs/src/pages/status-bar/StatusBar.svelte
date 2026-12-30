@@ -23,7 +23,7 @@
         <StatusBarItem tone="error">3 failed saves</StatusBarItem>
         <StatusBarSpacer />
         <StatusBarItem>700,000 leads</StatusBarItem>
-        <Button size="sm" emphasis="minimal">Sync</Button>
+        <Button size="sm" emphasis="subtle">Sync</Button>
       </StatusBar>
     </Specimen>
     <Specimen label="Icon in a StatusBarItem" wide>

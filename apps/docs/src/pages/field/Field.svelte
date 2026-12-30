@@ -6,6 +6,7 @@
 
 <DemoPage>
   {#snippet variants()}
+    <Specimen label="No visible label"><Field><Input aria-label="Full name" placeholder="Full name" /></Field></Specimen>
     <Specimen label="label">
       <Field label="Full name"><Input name="name" autoComplete="name" /></Field>
     </Specimen>

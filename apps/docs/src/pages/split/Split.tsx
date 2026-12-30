@@ -20,7 +20,7 @@ function Leads() {
 
 function Lead() {
   return (
-    <Panel plain title={leads[0]} headingLevel={3}>
+    <Panel title={leads[0]} headingLevel={3}>
       <Text emphasis="low">Last call 2 days ago · owner Daria M.</Text>
     </Panel>
   )
@@ -65,7 +65,7 @@ export default function SplitPage() {
             <Leads />
             <Split label="Resize the lead" orientation="vertical" style={{ blockSize: '100%' }} {...top}>
               <Lead />
-              <Panel plain title="Activity" headingLevel={3}>
+              <Panel title="Activity" headingLevel={3}>
                 <Text emphasis="low">Proposal sent · 14:30</Text>
               </Panel>
             </Split>

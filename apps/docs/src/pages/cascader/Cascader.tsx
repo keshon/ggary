@@ -31,6 +31,7 @@ const SIZES = ['sm', 'md', 'lg'] as const
 export default function CascaderPage() {
   return (
     <DemoPage
+      variants={<Specimen label="No visible label" hideLabel><Cascader label="City" items={regions} placeholder="Choose a city" /></Specimen>}
       sizes={SIZES.map((size) => (
         <Specimen key={size} label={`size="${size}"`}>
           <Cascader size={size} label="City" items={regions} defaultValue={['rs', 'beg']} />
@@ -61,7 +62,7 @@ export default function CascaderPage() {
               <Cascader fullWidth label="Full row" items={regions} defaultValue={['ru', 'tat', 'kzn']} />
             </div>
           </Specimen>
-          <Specimen label='Base UI · local dark, dir="rtl"'>
+          <Specimen label='local dark, dir="rtl"'>
             <ConfigProvider mode="dark" dir="rtl">
               <Cascader label="RTL city" items={regions} defaultValue={['ru', 'tat', 'kzn']} />
             </ConfigProvider>

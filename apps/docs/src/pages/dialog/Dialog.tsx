@@ -26,7 +26,7 @@ import { DialogSpecimen } from '../../react/DialogSpecimen'
 
 const actions = (save: string, destructive = false) => (
   <>
-    <Button emphasis="minimal">Cancel</Button>
+    <Button emphasis="subtle">Cancel</Button>
     <Button emphasis="high" destructive={destructive}>
       {save}
     </Button>
@@ -69,8 +69,8 @@ export default function DialogPage() {
         </Specimen>
       ))}
       composition={
-        <><Specimen label="Base UI · dialog + Select + nested dialog" wide><BackendPilot /></Specimen>
-        <Specimen label="Base UI · local dark + RTL + Popover" wide>
+        <><Specimen label="dialog + Select + nested dialog" wide><BackendPilot /></Specimen>
+        <Specimen label="local dark + RTL + Popover" wide>
           <ConfigProvider mode="dark" dir="rtl">
             <Dialog title="Scoped dialog" trigger={(props) => <Button {...props}>Open scoped dialog</Button>}>
               <div className="select-pilot-layout">

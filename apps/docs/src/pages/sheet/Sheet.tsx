@@ -40,8 +40,8 @@ export default function SheetPage() {
         </Specimen>
       ))}
       composition={
-        <><Specimen label="Base UI · sheet" wide>
-          <Dialog placement="end" title="Base UI sheet" description="Scroll and Select integration." trigger={(props) => <Button {...props}>Open Base UI sheet</Button>} footer={apply}>
+        <><Specimen label="Scrollable sheet" wide>
+          <Dialog placement="end" title="Run settings" description="Scroll and Select integration." trigger={(props) => <Button {...props}>Open sheet</Button>} footer={apply}>
             <div className="select-pilot-layout"><Parameters />{Array.from({ length: 12 }, (_, i) => <p key={i}>Scrollable content {i + 1}</p>)}</div>
           </Dialog>
         </Specimen><Specimen label="trigger">

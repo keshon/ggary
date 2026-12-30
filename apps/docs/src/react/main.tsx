@@ -5,8 +5,8 @@ import { implementationFor, implementationBadge } from './implementation'
 import { lazy, StrictMode, Suspense, useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Button, Nav, Search, SegmentedControl } from '@ggary/react'
-import { FRAMEWORKS, LOGO, currentPage, demoSurface, goToFramework, navGroups, onRouteChange } from '../site'
-import { MODES, getMode, onModeChange, setMode, type Mode } from '../theme'
+import { FRAMEWORKS, LOGO, currentPage, demoSurface, keepDemoRoute, goToFramework, navGroups, onRouteChange } from '../site'
+import { MODES, getDensity, setDensity, getMode, onModeChange, setMode, type Mode } from '../theme'
 
 /** Each page's React demo, loaded when it is first read. */
 const demos = import.meta.glob<{ default: ComponentType }>('../pages/*/*.tsx')
@@ -19,6 +19,12 @@ const capital = (text: string) => text[0].toUpperCase() + text.slice(1)
 
 function App() {
   const [page, setPage] = useState(currentPage)
+  const [density, showDensity] = useState(getDensity)
+  function toggleDensity() {
+    const next = density === 'compact' ? 'regular' : 'compact'
+    setDensity(next)
+    showDensity(next)
+  }
   const [mode, setShownMode] = useState<Mode>(getMode)
   const [navigationQuery, setNavigationQuery] = useState('')
   const navigationSearch = useRef<HTMLInputElement>(null)
@@ -72,6 +78,10 @@ function App() {
           <kbd aria-hidden="true">/</kbd>
         </div>
         <div className="bar-end">
+          <Button size="sm" emphasis="subtle" className="density-toggle" aria-pressed={density === 'compact'} aria-label="Compact layout" title={density === 'compact' ? 'Switch to regular spacing' : 'Switch to compact spacing'} onClick={toggleDensity}>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true"><path d="M3 8h10M6 3l2 2 2-2M6 13l2-2 2 2" /></svg>
+            <span>Compact</span>
+          </Button>
           <SegmentedControl label="Framework" size="sm" items={FRAMEWORKS} value="react" onValueChange={goToFramework} />
           <SegmentedControl label="Colour mode" size="sm" items={MODES.map((value) => ({ value, label: capital(value) }))} value={mode} onValueChange={(value) => setMode(value as Mode)} />
         </div>
@@ -92,7 +102,7 @@ function App() {
         )}
       </aside>
       <main className="main">
-        <article className="page" data-stage={demoSurface(page.id)} data-page={page.id} key={page.id}>
+        <article onClick={keepDemoRoute} onAuxClick={keepDemoRoute} className="page" data-stage={demoSurface(page.id)} data-page={page.id} key={page.id}>
           <h1 className="page-title">{page.title}</h1>
           <aside className="component-guidance" aria-label="Component information">
             <span className="implementation-badge">{implementationBadge(implementation.label)}</span>

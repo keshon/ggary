@@ -2,7 +2,7 @@
   import { Table } from '../../../packages/svelte/src/index'
   import { textOf } from '../../../packages/core/src/components/table'
 
-  let { renderCell, ...rest }: any = $props()
+  let { renderCell, sort, ...rest }: any = $props()
 </script>
 
 {#snippet cell(row: any, column: any, index: number)}
@@ -10,4 +10,9 @@
   {#if custom != null}{custom}{:else}{textOf(column.value ? column.value(row) : row[column.id])}{/if}
 {/snippet}
 
-<Table {...rest} {cell} />
+{#if sort !== undefined}
+  <!-- The owner accepts requests only through a later prop update. -->
+  <Table {...rest} {cell} bind:sort={() => sort, () => {}} />
+{:else}
+  <Table {...rest} {cell} />
+{/if}

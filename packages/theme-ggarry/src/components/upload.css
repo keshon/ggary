@@ -93,7 +93,7 @@
   color: var(--ggarry-text-muted);
 }
 [data-scope='upload'][data-part='action']:hover:not(:disabled) {
-  background: var(--ggarry-bg-subtle);
+  background: var(--ggarry-interaction-hover);
   color: var(--ggarry-text-default);
 }
 [data-scope='upload'][data-part='action'][data-action='retry'] {
@@ -105,7 +105,7 @@
   font-weight: var(--ggarry-font-weight-medium);
 }
 [data-scope='upload'][data-part='action'][data-action='retry']:hover:not(:disabled) {
-  background: var(--ggarry-bg-subtle);
+  background: var(--ggarry-interaction-hover);
 }
 [data-scope='upload'][data-part='action']:focus-visible {
   outline: var(--ggarry-focus-ring-width) solid var(--ggarry-focus-ring);

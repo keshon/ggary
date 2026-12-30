@@ -1228,12 +1228,7 @@ export interface Adapter {
    */
   supports: {
     controlled: boolean
-    /**
-     * The owner can REFUSE a change: pass a `value`, ignore the callback, and the
-     * component keeps showing the owner's value. React only. Svelte's `bind:`
-     * model writes the change back, so there a change the owner ignores still
-     * moves the component.
-     */
+    /** The owner can decline change requests by retaining its current value. */
     refusal: boolean
     /** A component's root can be another element — a card that is an <a>. */
     linkRoot: boolean

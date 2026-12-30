@@ -106,7 +106,7 @@ describe('status dot', () => {
     expect(colour('error')).toBe(token('--ggarry-text-danger'))
     expect(colour('nested')).toBe(token('--ggarry-text-success'))
     expect(colour('own')).toBe(token('--ggarry-text-warning'))
-    expect(colour('none')).toBe(token('--ggarry-text-muted'))
+    expect(colour('none')).toBe(token('--ggarry-mark-neutral'))
     expect(dotOf(host).getBoundingClientRect().width).toBe(6)
   })
 

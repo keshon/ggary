@@ -149,7 +149,7 @@ describe('editing in place', () => {
     await userEvent.keyboard('{Escape}')
     await until(() => saves.length === 1)
     expect(saves[0]).toMatchObject({ value: 42, previous: 0 })
-    expect(document.activeElement).toBe(scroller)
+    await expect.poll(() => document.activeElement).toBe(scroller)
   })
 
   it('an edit survives its row scrolling out of view, focus and draft and all', async () => {
@@ -214,7 +214,7 @@ describe('what opens from a row', () => {
     const box = target.getBoundingClientRect()
     await userEvent.click(target, { button: 'right', position: { x: 20, y: 10 } })
     const content = document.querySelector<HTMLElement>('[data-scope="menu"][data-part="content"]')!
-    await until(() => content.dataset.state === 'open' && content.style.transform !== '')
+    await until(() => content.dataset.state === 'open' && content.getBoundingClientRect().width > 0)
     await frames()
     const placed = content.getBoundingClientRect()
     expect(Math.abs(placed.left - (box.left + 20))).toBeLessThan(12)
@@ -222,7 +222,7 @@ describe('what opens from a row', () => {
     expect(placed.top).toBeLessThan(box.top + 10 + 16)
     await userEvent.keyboard('{Escape}')
     await until(() => content.dataset.state === 'closed')
-    expect(document.activeElement).toBe(scroller)
+    await expect.poll(() => document.activeElement).toBe(scroller)
     expect(grid().getSnapshot().grid.focus).toEqual({ row: 3, column: 1 })
   })
 
@@ -232,8 +232,9 @@ describe('what opens from a row', () => {
     const { host, cell } = await mount({ detail: true })
     await frames()
     await userEvent.dblClick(cell(2, 2)!)
-    const sheet = host.querySelector<HTMLDialogElement>('dialog')!
-    await until(() => sheet.open)
+    await until(() => !!document.querySelector('[data-scope=dialog][data-part=content]'))
+    const sheet = document.querySelector<HTMLElement>('[data-scope=dialog][data-part=content]')!
+    await until(() => sheet.dataset.state === 'open')
     const title = () => sheet.querySelector('[data-part="title"]')!.textContent
     expect(title()).toBe('Company 3')
     // Non-modal: the grid is still there to press.
@@ -242,6 +243,6 @@ describe('what opens from a row', () => {
     await userEvent.click(other)
     await until(() => title() === 'Company 6')
     expect(sheet.querySelector('[data-part="position"]')!.textContent).toBe('6 of 2,000')
-    expect(sheet.open).toBe(true)
+    expect(sheet.dataset.state === 'open').toBe(true)
   })
 })

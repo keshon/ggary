@@ -25,6 +25,7 @@ export interface ContextMenuProps {
 export function ContextMenu({ items, onSelect, trigger, label = 'Actions', closeOnSelect = true }: ContextMenuProps) {
   const id = `gg-base-context-menu-${useId().replace(/:/g, '')}`
   const config = useConfig()
+  const keyboard = useRef(false)
   const target = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(false)
   const [environment, setEnvironment] = useState<Environment>({ style: {} })
@@ -37,11 +38,17 @@ export function ContextMenu({ items, onSelect, trigger, label = 'Actions', close
       container: target.current.closest<HTMLElement>('[data-backend="base-ui"]:is([data-scope="dialog"][data-part="layer"], [data-scope="popover"][data-part="positioner"])') ?? undefined })
   }, [shown, config])
   const env = { ...environment, onTab: () => setShown(false) }
-  return <DirectionProvider direction={config.dir ?? 'ltr'}><Primitive.Root open={shown} onOpenChange={setShown}>
+  return <DirectionProvider direction={config.dir ?? 'ltr'}><Primitive.Root onOpenChangeComplete={next => {
+    if (next && keyboard.current) {
+      document.getElementById(`${id}-content`)?.querySelector<HTMLElement>('[role^="menuitem"]:not([aria-disabled=true])')?.focus()
+    }
+    keyboard.current = false
+  }} open={shown} onOpenChange={setShown}>
     <Primitive.Trigger ref={target} id={`${id}-trigger`} render={p => trigger({ ...p, 'data-context-menu': shown ? 'open' : 'closed', 'aria-keyshortcuts': 'Shift+F10', 'aria-haspopup': 'menu', 'aria-expanded': shown ? 'true' : 'false' }) as ReactElement}
       onContextMenu={event => { if (event.shiftKey) { event.preventBaseUIHandler(); event.stopPropagation() } }}
       onKeyDown={event => {
         if (event.key === 'ContextMenu' || event.key === 'F10' && event.shiftKey) {
+          keyboard.current = true
           event.preventDefault()
           const rect = event.currentTarget.getBoundingClientRect()
           event.currentTarget.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: rect.left, clientY: rect.bottom }))

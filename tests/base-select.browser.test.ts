@@ -1,3 +1,4 @@
+import { settleMotion } from './settle-motion'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { userEvent } from '@vitest/browser/context'
 import { act, createElement } from 'react'
@@ -13,7 +14,7 @@ import '@ggary/theme-ggarry'
 let root: Root | undefined
 afterEach(async () => { await act(async () => root?.unmount()); root = undefined; document.body.replaceChildren(); expect(openLayerCount()).toBe(0) })
 const items = [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Bravo' }, { value: 'c', label: 'Charlie', disabled: true }]
-const settle = () => act(async () => { await new Promise((resolve) => setTimeout(resolve, 30)) })
+const settle = async () => { await act(async () => { await new Promise((resolve) => setTimeout(resolve, 30)) }); await settleMotion() }
 async function mount(props: Partial<SelectProps> = {}, overlay?: 'dialog' | 'sheet' | 'popover') {
   const form = document.createElement('form')
   document.body.append(form)
@@ -25,7 +26,7 @@ async function mount(props: Partial<SelectProps> = {}, overlay?: 'dialog' | 'she
       : overlay ? createElement(overlay === 'dialog' ? Dialog : Sheet, { title: 'Edit', defaultOpen: true }, select) : select)
   })
   await render()
-  const trigger = () => (overlay && overlay !== 'popover' ? document : form).querySelector<HTMLButtonElement>('[data-scope="select"][data-part="trigger"]')!
+  const trigger = () => (overlay ? document : form).querySelector<HTMLButtonElement>('[data-scope="select"][data-part="trigger"]')!
   const option = (label: string) => Array.from(document.querySelectorAll<HTMLElement>('[role="option"]')).find((item) => item.textContent === label)!
   const open = async () => { trigger().focus(); await userEvent.keyboard('{Enter}'); await settle() }
   return { form, render, trigger, option, open }
@@ -40,10 +41,13 @@ describe('BaseSelect real browser integration', () => {
     const trigger = host.querySelector<HTMLButtonElement>('[data-part="trigger"]')!
     await userEvent.click(trigger)
     await settle()
-    const popup = host.querySelector<HTMLElement>('[data-part="content"]')!
-    expect(popup.closest('[data-scope="config-provider"]')).toBeTruthy()
+    const popup = document.querySelector<HTMLElement>('[data-part="content"]')!
+    expect(getComputedStyle(popup).getPropertyValue('--ggarry-bg-surface')).toBe(getComputedStyle(trigger).getPropertyValue('--ggarry-bg-surface'))
     expect(getComputedStyle(popup).direction).toBe('rtl')
-    expect(getComputedStyle(popup).backgroundColor).toBe(getComputedStyle(trigger).backgroundColor)
+    const probe = document.createElement('span')
+    probe.style.backgroundColor = 'var(--ggarry-bg-raised)'
+    popup.append(probe)
+    expect(getComputedStyle(popup).backgroundColor).toBe(getComputedStyle(probe).backgroundColor)
   })
   it('Escape closes a select before its legacy Popover, without leaking the layer bridge', async () => {
     const m = await mount({ defaultValue: 'a' }, 'popover')
@@ -53,7 +57,7 @@ describe('BaseSelect real browser integration', () => {
     await settle()
     expect(openLayerCount()).toBe(0)
     expect(m.trigger().getAttribute('aria-expanded')).toBe('false')
-    expect(m.form.querySelector('[data-scope="popover"][data-part="content"]')).toBeTruthy()
+    expect(document.querySelector('[data-scope="popover"][data-part="content"]')).toBeTruthy()
     await userEvent.keyboard('{Escape}')
     await settle()
     expect(openLayerCount()).toBe(0)

@@ -28,6 +28,7 @@ export default function DatePickerPage() {
     <DemoPage
       variants={
         <>
+          <Specimen label="No visible label" hideLabel><DatePicker label="Due date" locale="en-GB" defaultValue="2026-10-14" /></Specimen>
           <Specimen label={`mode="single"`}>
             <DatePicker label="Follow up on" locale="en-GB" mode="single" defaultValue="2026-10-14" />
           </Specimen>
@@ -58,7 +59,7 @@ export default function DatePickerPage() {
           <Specimen label={`mode="range" presets={rangePresets()}`} wide>
             <DatePicker label="Registered between" locale="en-GB" mode="range" presets={rangePresets()} />
           </Specimen>
-          <Specimen label='Base UI · local dark, dir="rtl"'>
+          <Specimen label='local dark, dir="rtl"'>
             <ConfigProvider mode="dark" dir="rtl">
               <DatePicker label="RTL date" locale="en-GB" defaultValue="2026-10-14" />
             </ConfigProvider>

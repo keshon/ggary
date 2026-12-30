@@ -11,14 +11,14 @@
   <List ariaLabel="Leads">{#each leads.slice(0, count) as lead (lead)}<ListItem title={lead} />{/each}</List>
 {/snippet}
 
-{#snippet addRunner()}<ToolbarButton emphasis="minimal" size="sm">Add runner</ToolbarButton>{/snippet}
+{#snippet addRunner()}<ToolbarButton emphasis="subtle" size="sm">Add runner</ToolbarButton>{/snippet}
 
 {#snippet tools()}
   <Toolbar label="Run tools">
-    <ToolbarButton size="sm" emphasis="minimal">Filter</ToolbarButton>
-    <ToolbarButton size="sm" emphasis="minimal">Sort</ToolbarButton>
+    <ToolbarButton size="sm" emphasis="subtle">Filter</ToolbarButton>
+    <ToolbarButton size="sm" emphasis="subtle">Sort</ToolbarButton>
     <ToolbarSeparator />
-    <ToolbarButton size="sm" emphasis="minimal">Export</ToolbarButton>
+    <ToolbarButton size="sm" emphasis="subtle">Export</ToolbarButton>
     <ToolbarSpacer />
     <Badge tone="running">7 running</Badge>
   </Toolbar>

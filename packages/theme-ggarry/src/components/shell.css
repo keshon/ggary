@@ -69,7 +69,7 @@
   cursor: pointer;
 }
 [data-scope='shell'][data-part='toggle']:hover {
-  background: var(--ggarry-bg-subtle);
+  background: var(--ggarry-interaction-hover);
 }
 [data-scope='shell'][data-part='toggle']:focus-visible {
   outline: var(--ggarry-focus-ring-width) solid var(--ggarry-focus-ring);

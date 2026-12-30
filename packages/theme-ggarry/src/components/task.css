@@ -40,7 +40,7 @@
 }
 
 [data-scope='task'][data-part='root']:hover {
-  background: var(--ggarry-bg-subtle);
+  background: var(--ggarry-interaction-hover);
 }
 /* Declared after hover, and the two add up: hovering the chosen row stays visible. */
 [data-scope='task'][data-part='root'][aria-selected='true'] {

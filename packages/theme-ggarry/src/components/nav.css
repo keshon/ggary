@@ -145,7 +145,7 @@
 /* The sections: stepped in under their item, on a guide line that the
    current section's bar sits on. */
 [data-scope='nav'][data-part='subitems'] {
-  gap: 1px;
+  gap: var(--ggarry-interaction-gap);
   margin-inline-start: var(--ggarry-space-4);
   padding-block: 2px var(--ggarry-space-1);
   border-inline-start: 1px solid var(--ggarry-border-default);
@@ -218,4 +218,9 @@
 [data-gg-nav] > :is(a, button):focus-visible {
   outline: var(--ggarry-focus-ring-width) solid var(--ggarry-focus-ring);
   outline-offset: var(--ggarry-focus-ring-offset);
+}
+
+:is([data-scope='nav'][data-part='item'][data-current],
+    [data-gg-nav] > :is(a, button)[aria-current='page']):hover {
+  background: var(--ggarry-interaction-selected-hover);
 }

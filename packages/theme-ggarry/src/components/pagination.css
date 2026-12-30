@@ -27,7 +27,7 @@
 }
 
 [data-scope='pagination'][data-part='link']:hover:not([aria-disabled='true']) {
-  background: var(--ggarry-bg-subtle);
+  background: var(--ggarry-interaction-hover);
   color: var(--ggarry-text-default);
 }
 

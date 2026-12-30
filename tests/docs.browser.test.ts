@@ -61,8 +61,67 @@ describe('docs pages', () => {
     svelteApp = mount(SveltePage, { target: svelteHost })
     flushSync()
     await frames(3)
+    // Examples without a visible label keep the control's accessible name, including through
+    // display:contents wrappers inserted by the underlying control library.
+    for (const host of [reactHost, svelteHost]) {
+      for (const wrapper of host.querySelectorAll('[data-gg-hide-label]')) {
+        const label = wrapper.querySelector('[data-part="label"]')
+        expect(label?.textContent?.trim()).toBeTruthy()
+        expect(getComputedStyle(label!).clipPath).toBe('inset(50%)')
+      }
+    }
     const react = outline(reactHost)
     expect(react.length).toBeGreaterThan(0)
     expect(outline(svelteHost)).toEqual(react)
+    if (id === 'split') {
+      for (const host of [reactHost, svelteHost]) {
+        const [selected, next] = host.querySelectorAll('[data-scope=list][data-part=item]')
+        expect(next.getBoundingClientRect().top - selected.getBoundingClientRect().bottom).toBeGreaterThanOrEqual(2)
+      }
+    }
   })
+})
+
+describe('Svelte form examples', () => {
+  it('browses a read-only region without changing the submitted path', async () => {
+    const Page = (await find(svelteDemos, 'cascader')!()).default
+    svelteApp = mount(Page, { target: document.body })
+    flushSync()
+    const form = document.querySelector('form')!
+    const trigger = form.querySelector<HTMLButtonElement>('[data-part="trigger"][data-readonly]')!
+    trigger.click()
+    await frames()
+    const city = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find(item => item.textContent?.trim() === 'Moscow')
+    expect(city).toBeTruthy()
+    city!.click()
+    await frames()
+    expect(new FormData(form).get('territory')).toBe('tat')
+  })
+
+  for (const [page, field, target] of [
+    ['cascader', 'city', 'button'],
+    ['range-slider', 'budget', 'input'],
+    ['time-picker', 'call', 'input'],
+    ['date-picker', 'due', 'input'],
+  ]) {
+    it(`${page} links its summary to the editable control and clears on reset`, async () => {
+      const Page = (await find(svelteDemos, page)!()).default
+      svelteApp = mount(Page, { target: document.body })
+      flushSync()
+      const form = document.querySelector('form')!
+      expect(new FormData(form).has(field)).toBe(true)
+      expect(new FormData(form).has('archived')).toBe(false)
+      form.requestSubmit()
+      await frames()
+      const link = form.querySelector<HTMLAnchorElement>('[data-scope="form-summary"][data-part="link"]')!
+      expect(link).toBeTruthy()
+      link.click()
+      await frames()
+      expect(document.activeElement).toBe(document.getElementById(link.hash.slice(1)))
+      expect(document.activeElement?.localName).toBe(target)
+      form.reset()
+      await frames()
+      expect(form.querySelector('[data-scope="form-summary"][data-part="link"]')).toBeNull()
+    })
+  }
 })

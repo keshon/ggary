@@ -127,7 +127,7 @@
   [data-scope='kanban'][data-part='card-menu'] { opacity: 1; }
 }
 [data-scope='kanban'][data-part='card-menu']:hover {
-  background: var(--ggarry-bg-subtle);
+  background: var(--ggarry-interaction-hover);
   color: var(--ggarry-text-default);
 }
 [data-scope='kanban'][data-part='card-menu']:focus-visible {
@@ -161,11 +161,12 @@
   margin-block-start: var(--ggarry-space-2);
   padding: var(--ggarry-space-2);
   border-radius: var(--ggarry-radius-md);
-  color: var(--ggarry-text-muted);
+  background: var(--ggarry-action-subtle);
+  color: var(--ggarry-text-default);
   font-size: var(--ggarry-font-size-sm);
 }
 [data-scope='kanban'][data-part='add-trigger']:hover {
-  background: var(--ggarry-bg-muted);
+  background: var(--ggarry-action-subtle-hover);
   color: var(--ggarry-text-default);
 }
 [data-scope='kanban'][data-part='add-trigger']:focus-visible {

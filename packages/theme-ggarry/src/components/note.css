@@ -7,9 +7,11 @@
 
 [data-scope='note'][data-part='root'] {
   gap: var(--ggarry-space-3);
-  padding: var(--ggarry-space-2) var(--ggarry-space-4);
+  padding: var(--ggarry-space-3) var(--ggarry-space-4);
   border-inline-start: var(--ggarry-size-edge) solid var(--tone-ink, var(--ggarry-border-strong));
-  color: var(--ggarry-text-muted);
+  background: var(--tone-ground, var(--ggarry-bg-subtle));
+  border-radius: var(--ggarry-radius-md);
+  color: var(--ggarry-text-default);
   font-family: var(--ggarry-font-family-sans);
   font-size: var(--ggarry-font-size-sm);
   line-height: var(--ggarry-line-height-normal);

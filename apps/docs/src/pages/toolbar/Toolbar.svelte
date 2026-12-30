@@ -39,10 +39,10 @@
   {#snippet composition()}
     <Specimen label="ToolbarSeparator · ToolbarSpacer" wide>
       <Toolbar label="Run tools">
-        <ToolbarButton size="sm" emphasis="minimal">Filter</ToolbarButton>
-        <ToolbarButton size="sm" emphasis="minimal">Sort</ToolbarButton>
+        <ToolbarButton size="sm" emphasis="subtle">Filter</ToolbarButton>
+        <ToolbarButton size="sm" emphasis="subtle">Sort</ToolbarButton>
         <ToolbarSeparator />
-        <ToolbarButton size="sm" emphasis="minimal">Export</ToolbarButton>
+        <ToolbarButton size="sm" emphasis="subtle">Export</ToolbarButton>
         <ToolbarSpacer />
         <Badge tone="running">7 running</Badge>
       </Toolbar>

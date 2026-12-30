@@ -7,6 +7,7 @@ export default function RadioGroupPage() {
     <DemoPage
       variants={
         <>
+          <Specimen label="No visible label" hideLabel><RadioGroup label="Billing" orientation="horizontal" items={billing} defaultValue="monthly" /></Specimen>
           <Specimen label={`orientation="vertical"`}>
             <RadioGroup label="Plan" orientation="vertical" items={plans} defaultValue="pro" />
           </Specimen>

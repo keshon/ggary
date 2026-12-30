@@ -34,7 +34,8 @@
 
 [data-scope='list'][data-part='item'] {
   column-gap: var(--ggarry-space-3);
-  padding: var(--ggarry-space-2) var(--ggarry-space-2) var(--ggarry-space-2) var(--ggarry-space-3);
+  padding-block: var(--ggarry-row-padding, var(--ggarry-space-2));
+  padding-inline: var(--ggarry-space-3) var(--ggarry-space-2);
   border-radius: var(--ggarry-radius-md);
   line-height: var(--ggarry-line-height-normal);
 }
@@ -60,7 +61,7 @@
 }
 
 [data-scope='list'][data-part='item'][data-interactive]:hover:not([data-disabled]) {
-  background: var(--ggarry-bg-subtle);
+  background: var(--ggarry-interaction-hover);
 }
 [data-scope='list'][data-part='item'][data-current] {
   background: var(--ggarry-bg-accent-subtle);

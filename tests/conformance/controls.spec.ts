@@ -241,23 +241,6 @@ export function numberFieldConformance(adapter: Adapter) {
     it('drags the value from the axis letter: ten steps for twenty pixels, Shift ten times faster', async () => {
       const onValueChange = vi.fn()
       const { axis, input } = await setup({ step: 1, onValueChange })
-      if (adapter.name === 'react') {
-        await adapter.act(() => pointer(axis(), 'pointerdown', { clientX: 100 }))
-        const move = (movementX: number, shiftKey = false) => {
-          const event = new MouseEvent('pointermove', { bubbles: true, shiftKey })
-          Object.defineProperty(event, 'movementX', { value: movementX })
-          axis().dispatchEvent(event)
-        }
-        await adapter.act(() => move(20))
-        expect(input().value).toBe('148')
-        expect(onValueChange).toHaveBeenLastCalledWith(148)
-        await adapter.act(() => move(2, true))
-        expect(input().value).toBe('168')
-        await adapter.act(() => pointer(axis(), 'pointerup'))
-        await adapter.act(() => move(20))
-        expect(input().value).toBe('168')
-        return
-      }
       await adapter.act(() => {
         pointer(axis(), 'pointerdown', { clientX: 100 })
         pointer(axis(), 'pointermove', { clientX: 120 })

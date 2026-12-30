@@ -55,19 +55,36 @@ const pairs: Pair[] = [
 
   // Danger text on the surfaces and on the 10% tint low emphasis uses. The tint
   // is written in button.css rather than as a token, so the pair spells it out.
+  { label: 'summary: title on alert', fg: '--ggarry-text-danger', bg: ['--ggarry-bg-danger-subtle'], min: TEXT },
+  { label: 'summary: link hover on alert', fg: '--ggarry-text-accent', bg: ['--ggarry-bg-danger-subtle'], min: TEXT },
+  { label: 'note: body on status fills', fg: '--ggarry-text-default', bg: ['--ggarry-bg-subtle', '--ggarry-bg-accent-subtle', '--ggarry-bg-success-subtle', '--ggarry-bg-warning-subtle', '--ggarry-bg-danger-subtle'], min: TEXT },
   { label: 'danger: text on surface', fg: '--ggarry-text-danger', bg: ['--ggarry-bg-surface'], min: TEXT },
   { label: 'danger: text on canvas', fg: '--ggarry-text-danger', bg: ['--ggarry-bg-canvas'], min: TEXT },
   // Check each text role on the surface that actually carries it.
-  ...['bg-raised', 'bg-overlay', 'bg-inset', 'interaction-hover', 'interaction-selected', 'interaction-selected-hover', 'interaction-pressed'].flatMap(surface =>
-    ['default', 'muted', 'danger'].map(ink => ({
+  ...['bg-canvas', 'bg-surface', 'bg-subtle', 'bg-muted', 'bg-raised', 'bg-overlay', 'bg-inset', 'interaction-hover', 'interaction-selected', 'interaction-selected-hover', 'interaction-pressed'].flatMap(surface =>
+    ['default', 'muted', 'accent', 'danger', 'warning', 'success'].map(ink => ({
       label: 'interaction: ' + ink + ' on ' + surface,
       fg: '--ggarry-text-' + ink, bg: ['--ggarry-' + surface], min: TEXT,
     }))
   ),
+  { label: 'combobox: field edge against chip', fg: '--ggarry-border-control', bg: ['--ggarry-bg-muted'], min: LARGE },
+  { label: 'subtle button: hover off rest', fg: '--ggarry-border-default', bg: ['--ggarry-bg-muted'], min: STEP },
   { label: 'chip: selected', fg: '--ggarry-text-accent', bg: ['--ggarry-interaction-selected'], min: TEXT },
   { label: 'chip: selected hover', fg: '--ggarry-text-accent', bg: ['--ggarry-interaction-selected-hover'], min: TEXT },
   { label: 'keyboard: active option marker', fg: '--ggarry-border-accent', bg: ['--ggarry-interaction-selected'], min: LARGE },
-  { label: 'menu: hover off raised', fg: '--ggarry-interaction-hover', bg: ['--ggarry-bg-raised'], min: STEP },
+  // An opaque background stack is composited, so each ground needs its own pair.
+  ...['bg-raised', 'bg-overlay', 'bg-inset', 'bg-subtle', 'interaction-hover', 'interaction-selected', 'interaction-selected-hover', 'interaction-pressed'].flatMap(surface =>
+    ['focus-ring', 'border-control'].map(mark => ({
+      label: mark + ' on ' + surface, fg: '--ggarry-' + mark, bg: ['--ggarry-' + surface], min: LARGE,
+    }))
+  ),
+  ...['bg-canvas', 'bg-surface', 'bg-raised'].flatMap(surface =>
+    ['hover', 'selected'].map(state => ({
+      label: state + ' off ' + surface, fg: '--ggarry-interaction-' + state, bg: ['--ggarry-' + surface], min: STEP,
+    }))
+  ),
+  { label: 'selected hover off selection', fg: '--ggarry-interaction-selected-hover', bg: ['--ggarry-interaction-selected'], min: STEP },
+  { label: 'press off hover', fg: '--ggarry-interaction-pressed', bg: ['--ggarry-interaction-hover'], min: STEP },
   { label: 'menu: shortcut on surface', fg: '--ggarry-text-muted', bg: ['--ggarry-bg-surface'], min: TEXT },
   { label: 'badge: neutral word on its plate', fg: '--ggarry-text-muted', bg: ['--ggarry-bg-subtle'], min: TEXT },
   // A metric's tile is the subtle ground, on the page or on a card's surface.
@@ -192,6 +209,9 @@ const pairs: Pair[] = [
   { label: 'segmented: resting label on the track', fg: '--ggarry-text-muted', bg: ['--ggarry-bg-subtle'], min: TEXT },
   { label: 'segmented: label on its hover plate', fg: '--ggarry-text-default', bg: ['--ggarry-bg-muted'], min: TEXT },
   { label: 'segmented: chosen label', fg: '--ggarry-text-default', bg: ['--ggarry-bg-surface'], min: TEXT },
+  { label: 'calendar: enabled arrow', fg: '--ggarry-text-default', bg: ['--ggarry-action-subtle'], min: LARGE },
+  { label: 'calendar: disabled arrow', fg: '--ggarry-text-subtle', bg: ['--ggarry-bg-subtle'], min: LARGE },
+  { label: 'calendar: disabled fill off enabled', fg: '--ggarry-action-subtle', bg: ['--ggarry-bg-subtle'], min: STEP },
   { label: 'segmented: disabled label on the track', fg: '--ggarry-text-subtle', bg: ['--ggarry-bg-subtle'], min: LARGE },
   // The unfilled track and the thumb's ring are the slider's boundary: 3:1.
   { label: 'slider: unfilled track on surface', fg: '--ggarry-border-control', bg: ['--ggarry-bg-surface'], min: LARGE },

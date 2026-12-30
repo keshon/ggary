@@ -6,11 +6,12 @@
    names, and no look-named variants — `outline` is how GGarry happens to draw
    medium emphasis, not a word the API knows.
 
-   GGarry's answers to the four emphasis levels:
+   GGarry's answers to the emphasis levels:
 
      high     accent fill
      medium   neutral outline
      low      accent-tinted fill, no border
+     subtle   neutral fill, no border
      minimal  nothing until hover
 
    Every level only re-points the local custom properties below, so a variant
@@ -24,7 +25,7 @@
 
   /* medium emphasis is the base: it is the default core emits */
   --button-bg: var(--ggarry-bg-surface);
-  --button-bg-hover: var(--ggarry-bg-subtle);
+  --button-bg-hover: var(--ggarry-interaction-hover);
   --button-fg: var(--ggarry-text-default);
   --button-border: var(--ggarry-border-strong);
   --button-shadow-active: none;
@@ -45,7 +46,7 @@
   border: 1px solid var(--button-border);
   /* A corner grows with the control: a constant is a pill on a small one and a
      square on a large one. */
-  border-radius: var(--button-radius, var(--ggarry-radius-field-md));
+  border-radius: var(--button-radius, var(--ggarry-radius-control-md));
   box-shadow: none;
   cursor: pointer;
   user-select: none;
@@ -84,14 +85,24 @@
 }
 [data-scope='button'][data-part='root'][data-emphasis='low'] {
   --button-bg: var(--ggarry-bg-accent-subtle);
-  --button-bg-hover: var(--ggarry-border-default);
+  --button-bg-hover: var(--ggarry-interaction-selected-hover);
   --button-fg: var(--ggarry-text-accent);
   --button-border: color-mix(in oklab, var(--ggarry-text-accent) 16%, transparent);
 
 }
+[data-scope='button'][data-part='root'][data-emphasis='subtle'] {
+  --button-bg: var(--ggarry-action-subtle);
+  --button-bg-hover: var(--ggarry-action-subtle-hover);
+  --button-border: transparent;
+}
+[data-scope='button'][data-part='root'][data-emphasis='subtle'][aria-pressed='true'] {
+  --button-bg: var(--ggarry-interaction-selected);
+  --button-bg-hover: var(--ggarry-interaction-selected-hover);
+  --button-fg: var(--ggarry-text-accent);
+}
 [data-scope='button'][data-part='root'][data-emphasis='minimal'] {
   --button-bg: transparent;
-  --button-bg-hover: var(--ggarry-bg-muted);
+  --button-bg-hover: var(--ggarry-interaction-hover);
   --button-fg: var(--ggarry-text-default);
   --button-border: transparent;
 }

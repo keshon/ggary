@@ -89,7 +89,7 @@
     {/if}
   </div>
   <div {...parts.editorActionsProps}>
-    <Button type="button" emphasis="minimal" size="sm" onclick={() => column && onApply(column, draftFor(column))}>
+    <Button type="button" emphasis="subtle" size="sm" onclick={() => column && onApply(column, draftFor(column))}>
       {words.clear ?? 'Clear'}
     </Button>
     <Button type="submit" emphasis="high" size="sm">{words.apply ?? 'Apply'}</Button>

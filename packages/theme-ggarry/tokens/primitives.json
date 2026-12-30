@@ -2,30 +2,33 @@
   "color": {
     "workspace": {
       "light": {
-        "inset": "#eef1f8",
+        "inset": "#edf0f6",
+        "hover": "#edeff5",
+        "focus": "#276fdb",
         "selection-hover": "#dce7fc",
         "bg-canvas": "#f6f7f9",
         "bg-muted": "#e4e8ef",
         "control": "#7b8495",
-        "success": "#157834",
-        "warning": "#ac4e08",
-        "bg-subtle": "#f1f2f5",
+        "success": "#117331",
+        "warning": "#a04807",
+        "bg-subtle": "#f1f3f8",
         "border-default": "#d8dce3",
         "border-strong": "#cfd3db",
         "text-default": "#15171c",
-        "text-muted": "#606779",
+        "text-muted": "#5d6475",
         "bg-accent": "#2459e6",
         "bg-accent-subtle": "#e8eefc",
         "text-accent": "#204fc9"
       },
       "dark": {
         "raised": "#1a1e25",
+        "control": "#76849b",
         "hover": "#272d37",
         "selection-hover": "#22375a",
-        "danger": "#3a1716",
+        "danger": "#341c26",
         "text-danger": "#ff7b72",
-        "success": "#12301f",
-        "warning": "#33270f",
+        "success": "#142e2b",
+        "warning": "#322619",
         "added": "#12271e",
         "removed": "#301b1e",
         "bg-canvas": "#0d0f13",
@@ -52,9 +55,9 @@
       "400": "#59a8ff", "500": "#3086f6", "600": "#1c67db", "700": "#1852b0",
       "800": "#19468c", "900": "#193d73", "950": "#112648"
     },
-    "danger": { "50": "#fef2f2", "400": "#f87171", "500": "#ef4444", "600": "#dc2626", "700": "#b91c1c", "950": "#450a0a" },
-    "success": { "50": "#f0fdf4", "400": "#4ade80", "600": "#16a34a", "700": "#15803d", "950": "#052e16" },
-    "warning": { "50": "#fffbeb", "100": "#fef3c7", "400": "#fbbf24", "600": "#d97706", "700": "#b45309", "950": "#451a03" },
+    "danger": { "50": "#fff0f2", "400": "#f87171", "500": "#ef4444", "600": "#dc2626", "700": "#b91c1c", "950": "#450a0a" },
+    "success": { "50": "#eaf7f3", "400": "#4ade80", "600": "#16a34a", "700": "#15803d", "950": "#052e16" },
+    "warning": { "50": "#fff5e5", "100": "#fef3c7", "400": "#fbbf24", "600": "#d97706", "700": "#b45309", "950": "#451a03" },
     "chart": {
       "light": { "1": "#7e53bc", "2": "#009589", "3": "#bc467c", "4": "#998700", "5": "#007491", "6": "#c170bb" },
       "dark": { "1": "#bf9cfa", "2": "#71d2c5", "3": "#e981ac", "4": "#d8c971", "5": "#3cb6d0", "6": "#feb4f6" }
@@ -64,9 +67,9 @@
   },
   "space": { "0": "0px", "1": "4px", "2": "8px", "3": "12px", "4": "16px", "5": "20px", "6": "24px", "8": "32px" },
   "radius": {
-    "mark": "2px", "sm": "4px", "md": "6px", "lg": "10px", "full": "9999px",
-    "control": { "sm": "{radius.sm}", "md": "{radius.md}", "lg": "{radius.lg}" },
-    "field": { "sm": "6px", "md": "8px", "lg": "12px" }
+    "mark": "2px", "sm": "4px", "md": "6px", "lg": "12px", "full": "9999px",
+    "control": { "sm": "8px", "md": "9px", "lg": "10px" },
+    "field": { "sm": "{radius.control.sm}", "md": "{radius.control.md}", "lg": "{radius.control.lg}" }
   },
   "font": {
     "family": {

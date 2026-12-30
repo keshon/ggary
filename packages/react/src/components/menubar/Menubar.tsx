@@ -35,6 +35,7 @@ export function Menubar({ menus, onSelect, onOpenChange, label, mnemonics = fals
   const current = useRef(opened)
   const [underlined, setUnderlined] = useState(false)
   const focusFirst = useRef(false)
+  const switching = useRef(false)
   const request = (next: string | null) => {
     if (current.current === next) return
     current.current = next; setOpened(next); onOpenChange?.(next)
@@ -70,7 +71,17 @@ export function Menubar({ menus, onSelect, onOpenChange, label, mnemonics = fals
     })
   }, [mnemonics])
   return <DirectionProvider direction={config.dir ?? 'ltr'}>
-    <Primitive ref={root} {...part('root')} id={id} aria-label={label} modal={false} data-mnemonics={underlined ? '' : undefined}>
+    <Primitive onKeyDownCapture={event => {
+      switching.current = !!opened && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
+    }} onFocusCapture={event => {
+      // A horizontal key switches the popup before Base UI focuses its container.
+      if (!switching.current || event.target.id !== `${id}-${opened}-content`) return
+      switching.current = false
+      const popup = event.target
+      queueMicrotask(() => {
+        if (document.activeElement === popup) popup.querySelector<HTMLElement>('[role^="menuitem"]:not([aria-disabled=true])')?.focus()
+      })
+    }} onPointerDownCapture={() => { switching.current = false }} ref={root} {...part('root')} id={id} aria-label={label} modal={false} data-mnemonics={underlined ? '' : undefined}>
       {menus.map(menu => <Entry key={menu.value} menu={menu} shown={opened === menu.value} id={`${id}-${menu.value}`}
         onOpenChange={(next, reason) => {
           if (next && reason === 'trigger-focus' && current.current === null) return false

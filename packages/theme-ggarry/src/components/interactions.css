@@ -27,3 +27,16 @@
     background: var(--ggarry-interaction-pressed);
   }
 }
+
+/* Keep neighboring interactive fills distinct even when selection and hover
+   meet. Reserve the space up front so pointer movement never shifts rows. */
+:root { --ggarry-interaction-gap: 2px; }
+
+[data-scope='list'][data-part='items'][data-variant='divided']:has(> [data-interactive]) {
+  row-gap: var(--ggarry-interaction-gap);
+}
+
+:is([data-scope='menu'], [data-scope='select'], [data-scope='combobox'],
+    [data-scope='time-picker'], [data-scope='cascader'], [data-scope='command-palette'])[data-part='item'] + [data-part='item'] {
+  margin-block-start: var(--ggarry-interaction-gap);
+}

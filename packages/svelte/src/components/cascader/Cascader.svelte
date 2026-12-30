@@ -1,8 +1,9 @@
 <script lang="ts">
+  import { useFormField } from '../form/context.svelte'
   import { Popover as Primitive, mergeProps as mergePrimitiveProps } from 'bits-ui'
   import { getConfig } from '../config-provider/context'
   import type { ControlSize } from '@ggary/core'
-  import { connect, createCascaderMachine, focusCascaderItem, type CascaderNode } from '@ggary/core/cascader'
+  import { connect, createCascaderMachine, focusCascaderItem, browseCascader, type CascaderEvent, type CascaderNode } from '@ggary/core/cascader'
   import { onFormReset, svelteNormalizer, uid } from '@ggary/core'
   import { untrack } from 'svelte'
 
@@ -21,6 +22,7 @@
     /** A branch may be chosen itself. Default false: leaves only. */
     selectParents?: boolean
     disabled?: boolean
+    readOnly?: boolean
     /** Fill the available inline space. Standalone controls otherwise use the theme's stable field width. */
     fullWidth?: boolean
     /** Submits the chosen leaf's value. */
@@ -28,7 +30,7 @@
   }
 
   /** A choice from a tree, one level to a column. */
-  let { size: ownSize, items, label, placeholder, rootLabel, value = $bindable(), defaultValue, onValueChange, selectParents, disabled, fullWidth, name }: Props = $props()
+  let { size: ownSize, items, label, placeholder, rootLabel, value = $bindable(), defaultValue, onValueChange, selectParents, disabled, readOnly, fullWidth, name }: Props = $props()
   const kit = getConfig()
   const size = $derived(ownSize ?? kit().size)
 
@@ -41,6 +43,7 @@
       selectParents,
       disabled,
       onValueChange: (next, nodes) => {
+        form.edited()
         value = next
         onValueChange?.(next, nodes)
       },
@@ -51,7 +54,12 @@
   // Effects that attach on open read this, not the snapshot: a new snapshot on every
   // change would detach and attach them again on each key.
   const isOpen = $derived(snapshot.open)
-  const api = $derived(connect(snapshot, machine.send, svelteNormalizer, { label, placeholder, rootLabel, name, size }))
+  function send(event: CascaderEvent) {
+    if (disabled && event.type !== 'CLOSE') return
+    if (readOnly && event.type === 'SELECT') return browseCascader(machine, event)
+    machine.send(event)
+  }
+  const api = $derived(connect(snapshot, send, svelteNormalizer, { label, placeholder, rootLabel, name, size }))
 
   $effect(() => machine.send({ type: 'SYNC_ITEMS', items }))
   $effect(() => machine.send({ type: 'SYNC_OPTIONS', selectParents, disabled }))
@@ -59,6 +67,7 @@
     if (value !== undefined) machine.send({ type: 'SYNC_VALUE', value: value ?? [] })
   })
 
+  const form = useFormField(() => name, () => api.ids.trigger, () => label)
   let triggerEl = $state<HTMLButtonElement | null>(null)
   let contentEl = $state<HTMLDivElement | null>(null)
 
@@ -104,7 +113,7 @@
 <Primitive.Root bind:open={() => isOpen, next => machine.send({ type: next ? 'OPEN' : 'CLOSE' })}>
 <div {...api.rootProps} data-full-width={fullWidth ? '' : undefined}>
   {#if label}<label {...api.labelProps}>{label}</label>{/if}
-  <Primitive.Trigger bind:ref={triggerEl} {...triggerAttrs}>
+  <Primitive.Trigger bind:ref={triggerEl} {...triggerAttrs} data-readonly={readOnly ? '' : undefined} aria-invalid={form.error ? 'true' : undefined} aria-describedby={form.field.controlProps['aria-describedby']}>
     <!-- One line: whitespace between the segments would be read out and drawn. -->
     <span {...api.valueProps}>{#if api.chosen.length === 0}{api.placeholder}{:else}{#each api.chosen as node, i (node.value)}{#if i > 0}<span {...api.separatorProps}></span>{/if}<span {...api.valueItemProps}>{node.label}</span>{/each}{/if}</span>
     <span {...api.indicatorProps}></span>
@@ -118,7 +127,7 @@
         <div {...wrapperProps} data-scope="cascader" data-part="positioner" data-backend="bits-ui" data-state={isOpen ? 'open' : 'closed'}>
           <div bind:this={contentEl} {...mergePrimitiveProps(contentAttrs, api.contentProps, { style: { '--gg-available-width': 'var(--bits-floating-available-width)', '--gg-available-height': 'var(--bits-floating-available-height)' } })} data-backend="bits-ui" hidden={!isOpen}>
             {#each api.columns as column, level (level)}
-              <ul {...api.getColumnProps(level)}>
+              <ul {...api.getColumnProps(level)} role="listbox" aria-readonly={readOnly || undefined}>
                 {#each column as node (node.value)}
                   <li {...api.getItemProps(node, level)}>
                     <span {...api.itemTextProps}>{node.label}</span>
@@ -132,7 +141,8 @@
       {/snippet}
     </Primitive.Content>
   </Primitive.Portal>
-  {#if name}<input {...api.hiddenInputProps} />{/if}
+  {#if form.error}<span {...form.field.errorProps}>{form.error}</span>{/if}
+  {#if name}<input {...api.hiddenInputProps} {disabled} />{/if}
 </div>
 
 </Primitive.Root>

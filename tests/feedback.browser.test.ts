@@ -1,3 +1,4 @@
+import { settleMotion } from './settle-motion'
 import { afterEach, describe, expect, it } from 'vitest'
 import { userEvent } from '@vitest/browser/context'
 import '../packages/theme-ggarry/src/index.css'
@@ -23,7 +24,7 @@ function mount(node: ReactNode) {
   flushSync(() => root.render(node))
   return host
 }
-const frames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+const frames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))).then(settleMotion)
 
 describe('popconfirm', () => {
   const confirm = (destructive: boolean) =>
@@ -37,25 +38,25 @@ describe('popconfirm', () => {
 
   it('puts the focus on Cancel when the action destroys; Escape closes it and hands the focus back', async () => {
     const host = mount(confirm(true))
-    const trigger = host.querySelector<HTMLButtonElement>("[data-scope='button']")!
+    const trigger = document.querySelector<HTMLButtonElement>("[data-scope='button']")!
     await userEvent.click(trigger)
     await frames()
     expect(document.activeElement?.getAttribute('data-answer')).toBe('cancel')
-    const content = host.querySelector("[data-scope='popconfirm'][data-part='content']")!
-    expect(content.matches(':popover-open')).toBe(true)
+    const content = document.querySelector("[data-scope='popconfirm'][data-part='content']")!
+    expect(content.isConnected && content.matches('[data-state=open]')).toBe(true)
     await userEvent.keyboard('{Escape}')
     await frames()
-    expect(content.matches(':popover-open')).toBe(false)
-    expect(document.activeElement).toBe(trigger)
+    expect(content.isConnected && content.matches('[data-state=open]')).toBe(false)
+    await expect.poll(() => document.activeElement).toBe(trigger)
   })
 
   it('puts the focus on the action when it destroys nothing, and stands under its trigger', async () => {
     const host = mount(confirm(false))
-    const trigger = host.querySelector("[data-scope='button']")!
+    const trigger = document.querySelector("[data-scope='button']")!
     await userEvent.click(trigger)
     await frames()
     expect(document.activeElement?.getAttribute('data-answer')).toBe('confirm')
-    const content = host.querySelector("[data-scope='popconfirm'][data-part='content']")!.getBoundingClientRect()
+    const content = document.querySelector("[data-scope='popconfirm'][data-part='content']")!.getBoundingClientRect()
     expect(content.top).toBeGreaterThanOrEqual(trigger.getBoundingClientRect().bottom)
   })
 })
@@ -69,12 +70,12 @@ describe('context menu', () => {
 
   it('stands at the pointer on a right click, on the menu itself rather than an item', async () => {
     const host = mount(menu())
-    const target = host.querySelector<HTMLElement>('[data-context-menu]')!
+    const target = document.querySelector<HTMLElement>('[data-context-menu]')!
     const box = target.getBoundingClientRect()
     await userEvent.click(target, { button: 'right', position: { x: 120, y: 40 } })
     await frames()
-    const content = host.querySelector("[data-scope='menu'][data-part='content']")!
-    expect(content.matches(':popover-open')).toBe(true)
+    const content = document.querySelector("[data-scope='menu'][data-part='content']")!
+    expect(content.isConnected && content.matches('[data-state=open]')).toBe(true)
     const placed = content.getBoundingClientRect()
     expect(Math.abs(placed.left - (box.left + 120))).toBeLessThan(8)
     expect(Math.abs(placed.top - (box.top + 40))).toBeLessThan(8)
@@ -84,17 +85,17 @@ describe('context menu', () => {
 
   it('opens from Shift+F10 under the focused target, on the first item, and gives the focus back on Escape', async () => {
     const host = mount(menu())
-    const target = host.querySelector<HTMLElement>('[data-context-menu]')!
+    const target = document.querySelector<HTMLElement>('[data-context-menu]')!
     target.focus()
     await userEvent.keyboard('{Shift>}{F10}{/Shift}')
     await frames()
-    const content = host.querySelector("[data-scope='menu'][data-part='content']")!
-    expect(content.matches(':popover-open')).toBe(true)
-    expect(document.activeElement?.textContent?.trim()).toBe('Rename')
+    const content = document.querySelector("[data-scope='menu'][data-part='content']")!
+    expect(content.isConnected && content.matches('[data-state=open]')).toBe(true)
+    await expect.poll(() => document.activeElement?.textContent?.trim()).toBe('Rename')
     expect(content.getBoundingClientRect().top).toBeGreaterThanOrEqual(target.getBoundingClientRect().bottom - 1)
     await userEvent.keyboard('{Escape}')
     await frames()
-    expect(content.matches(':popover-open')).toBe(false)
-    expect(document.activeElement).toBe(target)
+    expect(content.isConnected && content.matches('[data-state=open]')).toBe(false)
+    await expect.poll(() => document.activeElement).toBe(target)
   })
 })

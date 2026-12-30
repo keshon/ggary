@@ -178,7 +178,6 @@ export function ganttConformance(adapter: Adapter) {
       await press('ArrowUp')
       await press('ArrowLeft')
       expect(told).toEqual([['delivery']])
-      // Only where an owner can refuse a change does the chart wait; Svelte's bind: writes it back.
       if (adapter.supports.refusal) expect(rowIds(m.root)).toContain('build')
       await m.update({ collapsed: ['delivery'] })
       expect(rowIds(m.root)).not.toContain('build')

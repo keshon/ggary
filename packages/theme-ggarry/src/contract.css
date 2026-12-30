@@ -20,6 +20,8 @@
   --gg-surface-raised: var(--ggarry-bg-raised);
   --gg-surface-overlay: var(--ggarry-bg-overlay);
   --gg-scrim: var(--ggarry-bg-scrim);
+  --ggarry-action-subtle: var(--ggarry-bg-muted);
+  --ggarry-action-subtle-hover: var(--ggarry-border-default);
   --gg-hover: var(--ggarry-interaction-hover);
   --gg-selected: var(--ggarry-interaction-selected);
   --gg-selected-hover: var(--ggarry-interaction-selected-hover);

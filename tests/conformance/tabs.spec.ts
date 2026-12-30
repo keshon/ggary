@@ -133,8 +133,7 @@ export function tabsConformance(adapter: Adapter) {
         expect(onValueChange).not.toHaveBeenCalled()
       })
 
-      const refusal = adapter.supports.refusal ? it : it.skip
-      refusal('controlled: reports the press but shows the owner\'s tab', async () => {
+      it('controlled: reports the press but shows the owner\'s tab', async () => {
         const onValueChange = vi.fn()
         const { tab, press } = await setup({ value: 'geometry', onValueChange })
         await press(tab('Material'))

@@ -42,14 +42,15 @@ function DynamicPilot() {
 export default function SelectPage() {
   return (
     <DemoPage
+      variants={<Specimen label="No visible label" hideLabel><Select label="Stage" items={stages} placeholder="Choose a stage" /></Specimen>}
       sizes={SIZES.map((size) => (
         <Specimen key={size} label={`size="${size}"`}>
-          <Select size={size} label={`Base UI stage ${size}`} items={stages} defaultValue="talks" />
+          <Select size={size} label="Stage" items={stages} defaultValue="talks" />
         </Specimen>
       ))}
       states={
         <>
-          <Specimen label="Base UI backend">
+          <Specimen label="Default selection">
             <Select label="Stage" items={stages} defaultValue="talks" />
           </Specimen>
           <Specimen label="placeholder">
@@ -64,15 +65,15 @@ export default function SelectPage() {
         </>
       }
       composition={<>
-        <Specimen label="Base UI · dark island + RTL" wide>
+        <Specimen label="dark island + RTL" wide>
           <ConfigProvider mode="dark" dir="rtl"><Select label="Scoped stage" items={stages} defaultValue="talks" /></ConfigProvider>
         </Specimen>
-        <Specimen label="Base UI · nested popover" wide>
+        <Specimen label="nested popover" wide>
           <Popover title="Select inside popover" trigger={(props) => <Button {...props}>Open select popover</Button>}>
             <Select label="Popover stage" items={stages} defaultValue="talks" />
           </Popover>
         </Specimen>
-        <Specimen label="Base UI · modal dialog" wide>
+        <Specimen label="modal dialog" wide>
           <Dialog title="Select inside dialog" trigger={(props) => <Button {...props}>Open select dialog</Button>}>
             <div className="select-pilot-layout">
               <Select label="Dialog stage" items={stages} defaultValue="talks" />
@@ -80,14 +81,14 @@ export default function SelectPage() {
             </div>
           </Dialog>
         </Specimen>
-        <Specimen label="Base UI · modal sheet" wide>
+        <Specimen label="modal sheet" wide>
           <Sheet title="Select inside sheet" trigger={(props) => <Button {...props}>Open select sheet</Button>}>
             <Select label="Sheet stage" items={stages} defaultValue="talks" />
           </Sheet>
         </Specimen>
-        <Specimen label="Base UI · validation, submission, reset" wide><FormPilot /></Specimen>
-        <Specimen label="Base UI · controlled owner can refuse" wide><ControlledPilot /></Specimen>
-        <Specimen label="Base UI · dynamic empty list" wide><DynamicPilot /></Specimen>
+        <Specimen label="validation, submission, reset" wide><FormPilot /></Specimen>
+        <Specimen label="controlled owner can refuse" wide><ControlledPilot /></Specimen>
+        <Specimen label="dynamic empty list" wide><DynamicPilot /></Specimen>
       </>}
     />
   )

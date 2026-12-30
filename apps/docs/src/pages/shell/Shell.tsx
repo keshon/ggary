@@ -26,7 +26,7 @@ function Footer() {
       <StatusBarItem tone="error">3 failed saves</StatusBarItem>
       <StatusBarSpacer />
       <StatusBarItem>700,000 leads</StatusBarItem>
-      <Button size="sm" emphasis="minimal">
+      <Button size="sm" emphasis="subtle">
         Sync
       </Button>
     </StatusBar>

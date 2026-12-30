@@ -11,7 +11,13 @@ export interface ToolbarProps extends CoreToolbarProps, HTMLAttributes<HTMLDivEl
 export function Toolbar({ label, orientation = 'horizontal', children, ...rest }: ToolbarProps) {
   const api = connect({ label, orientation }, reactNormalizer)
   return <ManagedToolbar.Provider value={api.managed}>
-    {api.managed ? <Primitive.Root {...rest} {...api.rootProps} orientation={orientation} data-backend="base-ui">{children}</Primitive.Root>
+    {api.managed ? <Primitive.Root {...rest} onKeyDown={event => {
+      rest.onKeyDown?.(event)
+      if (event.defaultPrevented || !['Home', 'End'].includes(event.key) || !(event.target instanceof HTMLButtonElement)) return
+      const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled):not([aria-disabled=true])')
+      event.preventDefault()
+      buttons[event.key === 'Home' ? 0 : buttons.length - 1]?.focus()
+    }} {...api.rootProps} orientation={orientation} data-backend="base-ui">{children}</Primitive.Root>
       : <div {...rest} {...api.rootProps}>{children}</div>}
   </ManagedToolbar.Provider>
 }

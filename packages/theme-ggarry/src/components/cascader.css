@@ -96,7 +96,7 @@
 [data-scope='cascader'][data-part='item'] {
   gap: var(--ggarry-space-2);
   /* 32 pixels a row, as the select's options. */
-  padding: 6px var(--ggarry-space-2);
+  padding: var(--ggarry-option-padding, 6px) var(--ggarry-space-2);
   line-height: var(--ggarry-line-height-row);
   border-radius: var(--ggarry-radius-md);
   color: var(--ggarry-text-default);

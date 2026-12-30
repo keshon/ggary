@@ -50,3 +50,20 @@ export function onModeChange(listener: (mode: Mode) => void): () => void {
 }
 
 apply()
+
+const densityKey = 'ggary-docs-density'
+export type Density = 'regular' | 'compact'
+export function getDensity(): Density {
+  try {
+    const saved = localStorage.getItem(densityKey)
+    if (saved === 'compact' || saved === 'regular') return saved
+  } catch { /* Use the device default when storage is disabled. */ }
+  return matchMedia('(pointer: fine) and (min-width: 861px)').matches ? 'compact' : 'regular'
+}
+
+export function setDensity(value: Density) {
+  document.documentElement.dataset.density = value
+  try { localStorage.setItem(densityKey, value) } catch { /* Session only. */ }
+}
+
+document.documentElement.dataset.density = getDensity()

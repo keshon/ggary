@@ -14,6 +14,7 @@ import * as Svelte from '../packages/svelte/src/index'
  */
 
 const HEIGHT = { sm: 28, md: 34, lg: 40 } as const
+const RADIUS = { sm: 8, md: 9, lg: 10 } as const
 type Size = keyof typeof HEIGHT
 
 const items = [{ value: 'a', label: 'Alpha' }, { value: 'b', label: 'Beta' }]
@@ -22,6 +23,8 @@ const tree = [{ value: 'a', label: 'Alpha', children: [{ value: 'a1', label: 'On
 /** The part whose box is the control's, per component, and the props it needs. */
 const CASES: [name: string, part: string, props: Record<string, unknown>][] = [
   ['Button', "[data-scope='button'][data-part='root']", { children: 'Save' }],
+  ['Textarea', "[data-scope='textarea'][data-part='root']", { 'aria-label': 'Notes' }],
+  ['SegmentedControl', "[data-scope='segmented-control'][data-part='root']", { label: 'View', items }],
   ['Input', "[data-scope='input'][data-part='root']", { 'aria-label': 'Name' }],
   ['NumberField', "[data-scope='number-field'][data-part='root']", { 'aria-label': 'Count', defaultValue: 1 }],
   ['Select', "[data-scope='select'][data-part='trigger']", { label: 'Pick', items }],
@@ -62,12 +65,47 @@ describe.each([
   ['react', mountReact],
   ['svelte', mountSvelteCase],
 ] as const)('%s', (_, mount) => {
+  it('switches density in place and preserves control alignment', () => {
+    const root = document.documentElement
+    const previous = root.getAttribute('data-density')
+    try {
+      const controls = CASES.filter(([name]) => name !== 'Textarea').map(([name, part, props]) => {
+        const host = mount(name, { ...props, size: 'md' })
+        return [name, host.querySelector(part)!] as const
+      })
+      for (const [density, height] of [['compact', 32], ['regular', 34]] as const) {
+        root.dataset.density = density
+        for (const [name, control] of controls) {
+          expect(control.getBoundingClientRect().height, name).toBe(height)
+          expect(getComputedStyle(control).borderRadius, name).toBe(RADIUS.md + 'px')
+        }
+      }
+    } finally {
+      if (previous === null) root.removeAttribute('data-density')
+      else root.dataset.density = previous
+    }
+  })
+
+  it.each(Object.keys(RADIUS) as Size[])('every standalone control at %s shares its radius', (size) => {
+    for (const [name, part, props] of CASES) {
+      const host = mount(name, { ...props, size })
+      const box = host.querySelector(part)!
+      expect(getComputedStyle(box).borderRadius, name).toBe(RADIUS[size] + 'px')
+      if (name === 'SegmentedControl') {
+        const item = box.querySelector('[data-part=item]')!
+        expect(getComputedStyle(item).borderRadius).toBe('6px')
+        expect(parseFloat(getComputedStyle(box).paddingTop) + 6).toBe(RADIUS[size])
+      }
+    }
+  })
+
   it.each(Object.keys(HEIGHT) as Size[])('every control at %s is one height', (size) => {
-    const heights = CASES.map(([name, part, props]) => {
+    const singleLine = CASES.filter(([name]) => name !== 'Textarea')
+    const heights = singleLine.map(([name, part, props]) => {
       const host = mount(name, { ...props, size })
       const box = host.querySelector(part)
       return [name, box ? Math.round(box.getBoundingClientRect().height) : null]
     })
-    expect(Object.fromEntries(heights)).toEqual(Object.fromEntries(CASES.map(([name]) => [name, HEIGHT[size]])))
+    expect(Object.fromEntries(heights)).toEqual(Object.fromEntries(singleLine.map(([name]) => [name, HEIGHT[size]])))
   })
 })

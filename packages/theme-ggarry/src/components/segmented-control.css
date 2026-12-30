@@ -7,9 +7,11 @@
    segment and shift the ones after it every time the choice moves.
    ========================================================================== */
 
+[data-scope='segmented-control'][data-part='root'][data-size='sm'] { --segmented-radius: var(--ggarry-radius-control-sm); }
+[data-scope='segmented-control'][data-part='root'][data-size='lg'] { --segmented-radius: var(--ggarry-radius-control-lg); }
 [data-scope='segmented-control'][data-part='root'] {
-  --segmented-radius: var(--ggarry-radius-lg);
-  --segmented-inset: var(--ggarry-space-1);
+  --segmented-radius: var(--ggarry-radius-control-md);
+  --segmented-inset: calc(var(--segmented-radius) - var(--ggarry-radius-md));
 
   gap: var(--ggarry-space-1);
   padding: var(--segmented-inset);
@@ -39,7 +41,7 @@
 }
 
 [data-scope='segmented-control'][data-part='item'] {
-  min-block-size: var(--ggarry-size-control-sm);
+  min-block-size: calc(var(--ggarry-size-control-md) - 2 * var(--segmented-inset));
   padding-inline: var(--ggarry-space-3);
   border: 1px solid transparent;
   /* Concentric with the track: its radius less the padding between them. */
@@ -49,12 +51,12 @@
 }
 
 [data-scope='segmented-control'][data-part='root'][data-size='sm'] > [data-part='item'] {
-  min-block-size: calc(var(--ggarry-size-control-sm) - var(--ggarry-space-2));
+  min-block-size: calc(var(--ggarry-size-control-sm) - 2 * var(--segmented-inset));
   padding-inline: var(--ggarry-space-2);
   font-size: var(--ggarry-font-size-xs);
 }
 [data-scope='segmented-control'][data-part='root'][data-size='lg'] > [data-part='item'] {
-  min-block-size: calc(var(--ggarry-size-control-lg) - var(--ggarry-space-2));
+  min-block-size: calc(var(--ggarry-size-control-lg) - 2 * var(--segmented-inset));
   padding-inline: var(--ggarry-space-4);
   font-size: var(--ggarry-font-size-md);
 }

@@ -39,10 +39,11 @@
   inline-size: var(--ggarry-size-icon-button-md);
   block-size: var(--ggarry-size-icon-button-md);
   border-radius: var(--ggarry-radius-md);
-  color: var(--ggarry-text-muted);
+  background: var(--ggarry-action-subtle);
+  color: var(--ggarry-text-default);
 }
 [data-scope='calendar']:is([data-part='prev'], [data-part='next']):hover:not(:disabled) {
-  background: var(--ggarry-bg-subtle);
+  background: var(--ggarry-action-subtle-hover);
   color: var(--ggarry-text-default);
 }
 [data-scope='calendar']:is([data-part='prev'], [data-part='next']):focus-visible {
@@ -50,6 +51,8 @@
   outline-offset: var(--ggarry-focus-ring-offset);
 }
 [data-scope='calendar']:is([data-part='prev'], [data-part='next']):disabled {
+  background: var(--ggarry-bg-subtle);
+  cursor: not-allowed;
   color: var(--ggarry-text-subtle);
 }
 [data-scope='calendar'][data-part='nav-icon'] {
@@ -89,7 +92,7 @@
   border-radius: var(--ggarry-radius-full);
 }
 [data-scope='calendar'][data-part='day']:hover:not([data-disabled], [data-selected], [data-blank])::before {
-  background: var(--ggarry-bg-subtle);
+  background: var(--ggarry-interaction-hover);
 }
 [data-scope='calendar'][data-part='day'][data-outside] {
   color: var(--ggarry-text-muted);

@@ -22,10 +22,10 @@ export function DemoPage(props: Partial<Record<SectionKey, ReactNode>>) {
 }
 
 /** One specimen: the component on a stage, and the prop that made it. `wide` takes the whole row. */
-export function Specimen({ label, wide, children }: { label: string; wide?: boolean; children: ReactNode }) {
+export function Specimen({ label, wide, hideLabel, children }: { label: string; wide?: boolean; hideLabel?: boolean; children: ReactNode }) {
   return (
     <figure className="specimen" data-wide={wide ? '' : undefined}>
-      <div className="specimen-stage">{children}</div>
+      <div className="specimen-stage" data-gg-scroll="" data-gg-hide-label={hideLabel ? '' : undefined}>{children}</div>
       <figcaption className="specimen-label">{label}</figcaption>
     </figure>
   )

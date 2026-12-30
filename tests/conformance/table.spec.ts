@@ -176,10 +176,7 @@ export function tableConformance(adapter: Adapter) {
         expect(bodyRows().some((row) => row.hasAttribute('data-selected'))).toBe(false)
       })
 
-      // Svelte's bind: model writes the change back, so a change the owner
-      // ignores still moves the component — refusal is React-only.
-      const refusal = adapter.supports.refusal ? it : it.skip
-      refusal('reports the press but shows only what the owner passes', async () => {
+      it('reports the press but shows only what the owner passes', async () => {
         const onSortChange = vi.fn()
         const { headerCells, bodyRows, cellsOf, sortButton } = await setup({ sort: null, onSortChange })
         await adapter.act(() => click(sortButton(headerCells()[0])!))

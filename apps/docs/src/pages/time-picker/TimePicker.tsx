@@ -26,6 +26,7 @@ export default function TimePickerPage() {
     <DemoPage
       variants={
         <>
+          <Specimen label="No visible label" hideLabel><TimePicker label="Call time" locale="en-GB" defaultValue="14:30" /></Specimen>
           <Specimen label={`locale="en-GB"`}>
             <TimePicker label="Call at" locale="en-GB" defaultValue="14:30" />
           </Specimen>
@@ -42,7 +43,7 @@ export default function TimePickerPage() {
       composition={
         <>
         <Specimen label="Field · time and DateTime constraints" wide><TimeForm /></Specimen>
-        <Specimen label='Base UI · local dark, dir="rtl"'>
+        <Specimen label='local dark, dir="rtl"'>
           <ConfigProvider mode="dark" dir="rtl">
             <TimePicker label="RTL time" locale="en-GB" defaultValue="14:30" />
           </ConfigProvider>

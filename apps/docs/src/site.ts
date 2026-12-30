@@ -11,11 +11,9 @@ import { MANIFEST, PAGES, type DocPage } from './manifest'
 // controls and text need the same ground they have in a working panel.
 const insetDemos = new Set([
   'button', 'button-group', 'menu', 'context-menu', 'command-palette',
-  'input', 'textarea', 'search', 'input-group', 'number-field', 'field',
-  'select', 'combobox', 'cascader', 'date-picker', 'time-picker', 'file-drop', 'upload',
-  'dialog', 'sheet', 'popover', 'tooltip', 'popconfirm', 'toast',
-  'shell', 'split', 'container', 'flex', 'stack', 'cluster', 'grid', 'columns',
-  'card', 'panel', 'config-provider', 'table', 'data-grid', 'gantt',
+  'dialog', 'sheet', 'popover', 'popconfirm',
+  'container', 'flex', 'stack', 'grid', 'columns',
+  'card', 'panel', 'config-provider', 'gantt',
   'composer', 'approval', 'failure', 'login', '404', '503',
 ])
 
@@ -121,3 +119,10 @@ export const SECTIONS = [
   { key: 'composition', title: 'Composition' },
 ] as const
 export type SectionKey = (typeof SECTIONS)[number]['key']
+
+/** Links inside navigation specimens belong to the example, not the docs router. */
+export function keepDemoRoute(event: { target: EventTarget | null; preventDefault(): void }) {
+  if (event.target instanceof Element && event.target.closest(".specimen :is([data-scope='nav'], [data-scope='rail']) a")) {
+    event.preventDefault()
+  }
+}

@@ -56,14 +56,14 @@ export default function ToolbarPage() {
       composition={
         <Specimen label="ToolbarSeparator · ToolbarSpacer" wide>
           <Toolbar label="Run tools">
-            <ToolbarButton size="sm" emphasis="minimal">
+            <ToolbarButton size="sm" emphasis="subtle">
               Filter
             </ToolbarButton>
-            <ToolbarButton size="sm" emphasis="minimal">
+            <ToolbarButton size="sm" emphasis="subtle">
               Sort
             </ToolbarButton>
             <ToolbarSeparator />
-            <ToolbarButton size="sm" emphasis="minimal">
+            <ToolbarButton size="sm" emphasis="subtle">
               Export
             </ToolbarButton>
             <ToolbarSpacer />

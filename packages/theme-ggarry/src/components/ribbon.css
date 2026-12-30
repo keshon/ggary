@@ -1,7 +1,7 @@
 /* ==========================================================================
    GGarry — ribbon
 
-   A 3ds Max ribbon: a tab row over panels of named groups, each group its
+   A ribbon: a tab row over panels of named groups, each group its
    own toolbar over the kit's own controls. The tabs read as Tabs sections —
    a bar under the chosen one, no weight change so the row never shifts —
    and the panel is a recessed band whose groups are divided by hairlines,
@@ -14,7 +14,9 @@
   font-size: var(--ggarry-font-size-md);
   color: var(--ggarry-text-default);
   background: var(--ggarry-bg-surface);
-  border-block: 1px solid var(--ggarry-border-default);
+  border: 1px solid var(--ggarry-border-default);
+  border-radius: var(--ggarry-radius-lg);
+  overflow: clip;
 }
 
 [data-scope='ribbon'][data-part='tab-list'] {
@@ -107,7 +109,7 @@
 }
 
 [data-scope='ribbon'][data-part='tool']:hover {
-  background: var(--ggarry-bg-muted);
+  background: var(--ggarry-interaction-hover);
 }
 
 [data-scope='ribbon'][data-part='tool'] > [data-scope='button'][data-part='root'] {
@@ -125,14 +127,6 @@
    surface with room for stacked tools. The rules between groups retire —
    the cards divide themselves. */
 
-[data-scope='ribbon'][data-part='root'][data-variant='cards'] {
-  /* A full border, not the band's block-only one: a radius with no edge along
-     its curve reads as a rendering glitch, not a corner. */
-  border: 1px solid var(--ggarry-border-default);
-  border-radius: var(--ggarry-radius-lg);
-  overflow: clip;
-}
-
 [data-scope='ribbon'][data-part='root'][data-variant='cards'] > [data-part='tab-list'] {
   gap: var(--ggarry-space-2);
   padding: var(--ggarry-space-2) var(--ggarry-space-3);
@@ -147,7 +141,7 @@
 }
 
 [data-scope='ribbon'][data-part='root'][data-variant='cards'] [data-part='tab']:hover:not([data-disabled]) {
-  background: var(--ggarry-bg-muted);
+  background: var(--ggarry-interaction-hover);
   border-block-end-color: transparent;
   color: var(--ggarry-text-default);
 }

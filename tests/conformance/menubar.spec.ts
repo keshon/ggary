@@ -89,7 +89,7 @@ export function menubarConformance(adapter: Adapter) {
         expect(parts(m.root, 'menu', 'content')).toHaveLength(0)
       })
 
-      it('has one tab stop; arrows move focus along it, disabled items included, and wrap', async () => {
+      it('has one tab stop; arrows move focus along it, skipping disabled items, and wrap', async () => {
         const { barItems, focused, key } = await setup()
         expect(barItems().map((el) => el.tabIndex)).toEqual([0, -1, -1, -1])
         await adapter.act(() => barItems()[0].focus())
@@ -122,10 +122,15 @@ export function menubarConformance(adapter: Adapter) {
         await key('Escape')
         await key('ArrowRight')
         expect(focused()).toBe('Help')
-        await adapter.act(() => barItem('Tools').focus())
-        await key('Enter')
+        // jsdom can focus disabled buttons with tabindex. Exercise activation
+        // directly, keeping keyboard focus where ArrowRight put it.
+        expect(barItem('Tools').matches(':disabled')).toBe(true)
+        await adapter.act(() => barItem('Tools').click())
         expect(openMenus()).toHaveLength(0)
-        expect(focused()).toBe('Tools')
+        await key('Enter', barItem('Tools'))
+        expect(openMenus()).toHaveLength(0)
+        expect(barItem('Tools').getAttribute('aria-expanded')).toBe('false')
+        expect(focused()).toBe('Help')
       })
     })
 

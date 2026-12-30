@@ -69,7 +69,7 @@ export default function PanelPage() {
               title="Runners"
               headingLevel={3}
               actions={
-                <Button emphasis="minimal" size="sm">
+                <Button emphasis="subtle" size="sm">
                   Add runner
                 </Button>
               }
@@ -83,14 +83,14 @@ export default function PanelPage() {
               headingLevel={3}
               toolbar={
                 <Toolbar label="Run tools">
-                  <ToolbarButton size="sm" emphasis="minimal">
+                  <ToolbarButton size="sm" emphasis="subtle">
                     Filter
                   </ToolbarButton>
-                  <ToolbarButton size="sm" emphasis="minimal">
+                  <ToolbarButton size="sm" emphasis="subtle">
                     Sort
                   </ToolbarButton>
                   <ToolbarSeparator />
-                  <ToolbarButton size="sm" emphasis="minimal">
+                  <ToolbarButton size="sm" emphasis="subtle">
                     Export
                   </ToolbarButton>
                   <ToolbarSpacer />

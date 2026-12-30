@@ -49,7 +49,8 @@
     createPaletteMachine({
       id: uid('gg-palette'),
       commands,
-      defaultOpen: open !== undefined ? open : defaultOpen,
+      open,
+      defaultOpen,
       onOpenChange: (next) => {
         open = next
         onOpenChange?.(next)
@@ -103,7 +104,7 @@
 <Primitive.Content {...api.contentProps} data-backend="bits-ui" data-modal={modal ? '' : undefined} trapFocus={modal} preventScroll={modal}
   onOpenAutoFocus={event => { event.preventDefault(); void tick().then(() => document.getElementById(api.ids.input)?.focus()) }}
   onEscapeKeydown={event => { event.preventDefault(); machine.send({ type: 'ESCAPE' }) }}
-  onInteractOutside={event => { if (!modal) event.preventDefault() }}>
+  interactOutsideBehavior={modal ? 'close' : 'ignore'}>
   {#if snapshot.open}
     <div {...api.controlProps}>
       <span {...api.searchIconProps}></span>

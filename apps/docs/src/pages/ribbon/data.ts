@@ -1,49 +1,43 @@
-/** What the ribbon demos share: scene tabs and the tools that overflow. */
+/** What the ribbon demos share: commands and overflow examples. */
 import type { RibbonItem } from '@ggary/core/ribbon'
-import type { SegmentedItem } from '@ggary/core/segmented-control'
-import type { SelectItem } from '@ggary/core/select'
 import type { IconName } from '@ggary/icons'
 
-export const sceneTabs: RibbonItem[] = [
-  { value: 'model', label: 'Model' },
-  { value: 'modify', label: 'Modify' },
-  { value: 'animate', label: 'Animate' },
+export const tabs: RibbonItem[] = [
+  { value: 'home', label: 'Home' },
+  { value: 'view', label: 'View' },
+  { value: 'share', label: 'Share' },
 ]
 
-export const sceneTabsWithLocked: RibbonItem[] = [
-  { value: 'model', label: 'Model' },
-  { value: 'modify', label: 'Modify' },
-  { value: 'animate', label: 'Animate (disabled)', disabled: true },
-]
+export const readOnlyTabs = tabs.map(item => ({ ...item, disabled: item.value === 'share' }))
 
-export const levels: SelectItem[] = [
-  { value: 'base', label: 'Base' },
-  { value: 'mid', label: 'Mid' },
-  { value: 'high', label: 'High' },
-]
+type Group = { label: string; tools: { icon: IconName; name: string }[] }
 
-export const snapModes: SegmentedItem[] = [
-  { value: 'grid', label: 'Grid' },
-  { value: 'vertex', label: 'Vertex' },
-  { value: 'edge', label: 'Edge' },
-]
+export const groups: Record<string, Group[]> = {
+  home: [
+    { label: 'Clipboard', tools: [{ icon: 'copy', name: 'Copy' }, { icon: 'paste', name: 'Paste' }] },
+    { label: 'Records', tools: [{ icon: 'plus', name: 'New' }, { icon: 'edit', name: 'Edit' }, { icon: 'archive', name: 'Archive' }] },
+    { label: 'History', tools: [{ icon: 'undo', name: 'Undo' }, { icon: 'redo', name: 'Redo' }] },
+  ],
+  view: [
+    { label: 'Layout', tools: [{ icon: 'list', name: 'List' }, { icon: 'grid', name: 'Grid' }, { icon: 'columns', name: 'Columns' }] },
+    { label: 'Results', tools: [{ icon: 'filter', name: 'Filter' }, { icon: 'sort', name: 'Sort' }] },
+  ],
+  share: [
+    { label: 'Team', tools: [{ icon: 'link', name: 'Copy link' }, { icon: 'send', name: 'Send' }] },
+    { label: 'Files', tools: [{ icon: 'upload', name: 'Import' }, { icon: 'download', name: 'Export' }] },
+  ],
+}
 
 /** More tabs than fit: the tab row scrolls, with fades where it runs on. */
 export const toolTabs: RibbonItem[] = [
   { value: 'tools', label: 'Tools' },
   { value: 'edit', label: 'Edit' },
   { value: 'view', label: 'View' },
-  { value: 'create', label: 'Create' },
-  { value: 'modify', label: 'Modify' },
-  { value: 'animate', label: 'Animate' },
-  { value: 'render', label: 'Render' },
-  { value: 'simulate', label: 'Simulate' },
-  { value: 'script', label: 'Script' },
-  { value: 'help', label: 'Help' },
+  ...['History', 'Change', 'Order', 'Share', 'Find', 'Play', 'Align', 'Send'].map(label => ({ value: label.toLowerCase(), label })),
 ]
 
 /** More groups than fit: the panel scrolls sideways, under the wheel too. */
-export const overflowGroups: { label: string; tools: { icon: IconName; name: string }[] }[] = [
+export const overflowGroups: Group[] = [
   { label: 'Edit', tools: [{ icon: 'cut', name: 'Cut' }, { icon: 'copy', name: 'Copy' }, { icon: 'paste', name: 'Paste' }] },
   { label: 'History', tools: [{ icon: 'undo', name: 'Undo' }, { icon: 'redo', name: 'Redo' }, { icon: 'save', name: 'Save' }] },
   { label: 'Change', tools: [{ icon: 'edit', name: 'Edit' }, { icon: 'trash', name: 'Delete' }, { icon: 'filter', name: 'Filter' }] },
@@ -55,3 +49,8 @@ export const overflowGroups: { label: string; tools: { icon: IconName; name: str
   { label: 'Align', tools: [{ icon: 'sidebar', name: 'Sidebar' }, { icon: 'columns', name: 'Columns' }, { icon: 'list', name: 'List' }] },
   { label: 'Send', tools: [{ icon: 'send', name: 'Send' }, { icon: 'archive', name: 'Archive' }, { icon: 'pin', name: 'Pin' }] },
 ]
+
+export function toolsFor(tab: string) {
+  if (tab === 'tools') return overflowGroups
+  return groups[tab] ?? overflowGroups.filter(group => group.label.toLowerCase() === tab)
+}

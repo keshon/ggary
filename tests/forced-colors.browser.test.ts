@@ -58,15 +58,14 @@ describe('forced colours', () => {
     expect(style(box).backgroundColor).toBe(highlight)
     expect(style(on).backgroundColor).toBe(highlight)
     expect(style(off).backgroundColor).not.toBe(highlight)
-    expect(style(off).borderTopStyle).toBe('solid')
+    expect(style(off.closest('[data-scope=switch][data-part=root]')!.querySelector('[data-part=toggle]')).borderTopStyle).toBe('solid')
   })
 
   it('a checked radio’s dot shows against its box', async () => {
     const host = mount(h(RadioGroup, { label: 'Plan', defaultValue: 'pro', items: [{ value: 'free', label: 'Free' }, { value: 'pro', label: 'Pro' }] }))
     await forced()
-    const dots = host.querySelectorAll('[data-scope="radio"][data-part="indicator"]')
-    const checked = [...dots].find((dot) => dot.previousElementSibling instanceof HTMLInputElement && dot.previousElementSibling.checked)!
-    const input = checked.previousElementSibling!
+    const input = host.querySelector('[data-scope=radio][role=radio][aria-checked=true]')!
+    const checked = input.querySelector('[data-part=indicator]')!
     expect(style(checked).backgroundColor).not.toBe(style(input).backgroundColor)
   })
 

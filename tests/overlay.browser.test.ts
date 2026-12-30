@@ -1,3 +1,4 @@
+import { settleMotion } from './settle-motion'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { page, userEvent } from '@vitest/browser/context'
 import '../packages/theme-ggarry/src/index.css'
@@ -28,7 +29,7 @@ afterEach(() => {
   document.body.replaceChildren()
 })
 
-const settle = (ms = 40) => new Promise((resolve) => setTimeout(resolve, ms))
+const settle = (ms = 40) => new Promise((resolve) => setTimeout(resolve, ms)).then(settleMotion)
 
 /** Renders synchronously, so the components are in the page when this returns. */
 function mount(node: ReactNode) {
@@ -47,9 +48,9 @@ const triggerButton = (text: string, attrs: Dict = {}) => (props: Dict) =>
 const box = (el: Element) => el.getBoundingClientRect()
 
 /** Open state read from the page: a popover's or menu's content is in the top layer. */
-const popoverOpen = (host: Element) => !!host.querySelector('[data-scope="popover"][data-part="content"]')?.matches(':popover-open')
-const menuOpen = (host: Element) => !!host.querySelector('[data-scope="menu"][data-part="content"]')?.matches(':popover-open')
-const dialogOf = (host: Element) => host.querySelector('dialog') as HTMLDialogElement
+const popoverOpen = () => !!document.querySelector('[data-scope="popover"][data-part="content"]')?.matches('[data-state=open]')
+const menuOpen = () => !!document.querySelector('[data-scope="menu"][data-part="content"]')?.matches('[data-state=open]')
+const dialogOpen = () => !!document.querySelector('[data-scope=dialog][data-part=content][data-state=open]')
 
 describe('popover in a real browser', () => {
   it('sits under its trigger in the top layer, unclipped by an ancestor that hides overflow', async () => {
@@ -60,11 +61,11 @@ describe('popover in a real browser', () => {
         h(Popover, { title: 'Filters', trigger: triggerButton('Filters') }, h('div', { style: { width: 240, height: 160 } }, 'Content'))
       )
     )
-    const trigger = host.querySelector('[data-testid="trigger"]')!
+    const trigger = document.querySelector('[data-testid="trigger"]')!
     await userEvent.click(trigger)
     await settle()
-    const content = host.querySelector('[data-scope="popover"][data-part="content"]') as HTMLElement
-    expect(content.matches(':popover-open')).toBe(true)
+    const content = document.querySelector('[data-scope="popover"][data-part="content"]') as HTMLElement
+    expect(content.isConnected && content.matches('[data-state=open]')).toBe(true)
     expect(Math.round(box(content).top)).toBe(Math.round(box(trigger).bottom + 6))
     expect(Math.round(box(content).left)).toBe(Math.round(box(trigger).left))
     // 160px tall inside a 40px box that clips, and still hit-testable at its centre.
@@ -81,11 +82,11 @@ describe('popover in a real browser', () => {
         h(Popover, { trigger: triggerButton('Near the bottom') }, h('div', { style: { height: 200 } }, 'Content'))
       )
     )
-    const trigger = host.querySelector('[data-testid="trigger"]')!
+    const trigger = document.querySelector('[data-testid="trigger"]')!
     await userEvent.click(trigger)
     await settle()
-    const content = host.querySelector('[data-scope="popover"][data-part="content"]') as HTMLElement
-    expect(content.dataset.placement).toBe('top-start')
+    const content = document.querySelector('[data-scope="popover"][data-part="content"]') as HTMLElement
+    expect(content.dataset.side).toBe('top')
     expect(box(content).bottom).toBeLessThanOrEqual(box(trigger).top)
   })
 
@@ -98,21 +99,21 @@ describe('popover in a real browser', () => {
       )
     )
     await settle()
-    await userEvent.click(host.querySelector('[data-testid="trigger"]')!)
+    await userEvent.click(document.querySelector('[data-testid="trigger"]')!)
     await settle()
-    expect(openLayerCount()).toBe(2)
+    expect(document.querySelectorAll('[data-part=content][data-state=open]')).toHaveLength(2)
 
-    await userEvent.click(host.querySelector('#inside')!)
-    expect(popoverOpen(host)).toBe(true)
-    expect(dialogOf(host).open).toBe(true)
+    await userEvent.click(document.querySelector('#inside')!)
+    expect(popoverOpen()).toBe(true)
+    expect(dialogOpen()).toBe(true)
 
     await userEvent.keyboard('{Escape}')
     await settle()
-    expect(popoverOpen(host)).toBe(false)
-    expect(dialogOf(host).open).toBe(true)
+    expect(popoverOpen()).toBe(false)
+    expect(dialogOpen()).toBe(true)
     await userEvent.keyboard('{Escape}')
     await settle()
-    expect(dialogOf(host).open).toBe(false)
+    expect(dialogOpen()).toBe(false)
   })
 })
 
@@ -124,11 +125,11 @@ describe('select in a real browser', () => {
     { value: 'enterprise', label: 'Enterprise' },
   ]
 
-  const selectOf = (host: Element) => host.querySelector('[data-scope="select"][data-part="root"]')!
+  const selectOf = () => document.querySelector('[data-scope="select"][data-part="root"]')!
 
   /** Every option can be hit where it is drawn: nothing clips the listbox. */
-  const allOptionsReachable = (select: Element) =>
-    [...select.querySelectorAll('[data-part="item"]')].map((item) => {
+  const allOptionsReachable = () =>
+    [...document.querySelectorAll('[data-part="item"]')].map((item) => {
       const r = box(item)
       const hit = document.elementFromPoint(r.left + 8, r.top + r.height / 2)
       return !!hit && item.contains(hit)
@@ -142,10 +143,10 @@ describe('select in a real browser', () => {
         h(Select, { label: 'Plan', items: plans })
       )
     )
-    const select = selectOf(host)
+    const select = selectOf()
     await userEvent.click(select.querySelector('[data-part="trigger"]')!)
     await settle()
-    expect(allOptionsReachable(select)).toEqual([true, true, true, true])
+    expect(allOptionsReachable()).toEqual([true, true, true, true])
   })
 
   it('opens out of a dialog body instead of inside its scroll box', async () => {
@@ -161,16 +162,16 @@ describe('select in a real browser', () => {
       )
     )
     // A theme caps a dialog's height and its body scrolls; this dialog is short.
-    dialogOf(host).style.maxHeight = '200px'
-    await userEvent.click(host.querySelector('[data-testid="trigger"]')!)
+    document.querySelector<HTMLElement>('[data-scope=dialog][data-part=content]')!.style.maxHeight = '200px'
+    await userEvent.click(document.querySelector('[data-testid="trigger"]')!)
     await settle()
-    const select = selectOf(host)
+    const select = selectOf()
     await userEvent.click(select.querySelector('[data-part="trigger"]')!)
     await settle()
-    expect(allOptionsReachable(select)).toEqual(Array(8).fill(true))
-    await userEvent.click([...select.querySelectorAll('[data-part="item"]')][7])
+    expect(allOptionsReachable()).toEqual(Array(8).fill(true))
+    await userEvent.click([...document.querySelectorAll('[data-part="item"]')][7])
     expect(chosen.at(-1)).toBe('enterprise-yearly')
-    expect(dialogOf(host).open).toBe(true)
+    expect(dialogOpen()).toBe(true)
   })
 })
 
@@ -179,11 +180,11 @@ describe('select opening far down a long list', () => {
     await page.viewport(800, 300)
     const items = Array.from({ length: 30 }, (_, index) => ({ value: `v${index}`, label: `Item ${index}` }))
     const host = mount(h('div', { style: { position: 'absolute', top: 20, left: 20 } }, h(Select, { label: 'Item', items, defaultValue: 'v28' })))
-    const select = host.querySelector('[data-scope="select"][data-part="root"]')!
+    const select = document.querySelector('[data-scope="select"][data-part="root"]')!
     await userEvent.click(select.querySelector('[data-part="trigger"]')!)
     await settle()
-    const content = select.querySelector('[data-part="content"]') as HTMLElement
-    const option = select.querySelector('[data-value="v28"]') as HTMLElement
+    const content = document.querySelector('[data-scope=select][data-part="content"]') as HTMLElement
+    const option = document.querySelector('[role=option][aria-selected=true]') as HTMLElement
     expect(box(option).bottom).toBeLessThanOrEqual(box(content).bottom + 1)
     expect(box(option).top).toBeGreaterThanOrEqual(box(content).top - 1)
   })
@@ -194,18 +195,18 @@ describe('tooltip in a real browser', () => {
     const host = mount(
       h('div', { style: { padding: 120 } }, h(Tooltip, { content: 'Copy link', openDelay: 80, closeDelay: 40, trigger: triggerButton('Copy') }))
     )
-    const trigger = host.querySelector('button')!
-    const content = host.querySelector('[data-scope="tooltip"]') as HTMLElement
+    const trigger = document.querySelector('button')!
+    const tooltip = () => document.querySelector<HTMLElement>('[data-scope=tooltip][data-part=content][data-state=open]')
     await userEvent.hover(trigger)
-    expect(content.matches(':popover-open')).toBe(false)
+    await expect.poll(() => !!tooltip()).toBe(false)
     await settle(140)
-    expect(content.matches(':popover-open')).toBe(true)
-    expect(content.dataset.placement).toBe('top')
-    expect(box(content).bottom).toBeLessThanOrEqual(box(trigger).top)
+    expect(!!tooltip()).toBe(true)
+    expect(tooltip()!.dataset.side).toBe('top')
+    expect(box(tooltip()!).bottom).toBeLessThanOrEqual(box(trigger).top)
 
     await userEvent.unhover(trigger)
     await settle(120)
-    expect(content.matches(':popover-open')).toBe(false)
+    await expect.poll(() => !!tooltip()).toBe(false)
   })
 
   it('Tab onto the trigger shows it at once; a mouse click that focuses the trigger does not', async () => {
@@ -213,17 +214,17 @@ describe('tooltip in a real browser', () => {
       h('button', { key: 'before', id: 'before' }, 'Before'),
       h(Tooltip, { key: 'tooltip', content: 'Archive', openDelay: 5000, trigger: triggerButton('Archive', { id: 'target' }) }),
     ])
-    const content = host.querySelector('[data-scope="tooltip"]') as HTMLElement
-    ;(host.querySelector('#before') as HTMLElement).focus()
+    const tooltip = () => document.querySelector<HTMLElement>('[data-scope=tooltip][data-part=content][data-state=open]')
+    ;(document.querySelector('#before') as HTMLElement).focus()
     await userEvent.tab()
     expect(document.activeElement?.id).toBe('target')
-    expect(content.matches(':popover-open')).toBe(true)
+    expect(!!tooltip()).toBe(true)
 
     await userEvent.tab()
-    expect(content.matches(':popover-open')).toBe(false)
-    await userEvent.click(host.querySelector('#target')!)
+    await expect.poll(() => !!tooltip()).toBe(false)
+    await userEvent.click(document.querySelector('#target')!)
     await settle()
-    expect(content.matches(':popover-open')).toBe(false)
+    await expect.poll(() => !!tooltip()).toBe(false)
   })
 
   it('is passive: while it shows, a press outside still closes the popover beneath it', async () => {
@@ -235,15 +236,15 @@ describe('tooltip in a real browser', () => {
         h(Tooltip, { content: 'Deletes for everyone', openDelay: 0, trigger: (props: Dict) => h('button', { ...props, id: 'delete' }, 'Delete') })
       ),
     ])
-    await userEvent.click(host.querySelector('[data-testid="trigger"]')!)
+    await userEvent.click(document.querySelector('[data-testid="trigger"]')!)
     await settle()
-    await userEvent.hover(host.querySelector('#delete')!)
+    await userEvent.hover(document.querySelector('#delete')!)
     await settle()
-    expect(openLayerCount()).toBe(2)
+    expect(document.querySelectorAll('[data-part=content][data-state=open]')).toHaveLength(2)
 
-    await userEvent.click(host.querySelector('#elsewhere')!)
+    await userEvent.click(document.querySelector('#elsewhere')!)
     await settle()
-    expect(popoverOpen(host)).toBe(false)
+    expect(popoverOpen()).toBe(false)
   })
 })
 
@@ -255,8 +256,8 @@ describe('menu in a real browser', () => {
     { value: 'delete', label: 'Delete', destructive: true },
   ]
 
-  const item = (host: Element, label: string) =>
-    [...host.querySelectorAll<HTMLElement>('[data-scope="menu"][data-part="item"]')].find(
+  const item = (label: string) =>
+    [...document.querySelectorAll<HTMLElement>('[data-scope="menu"][data-state="open"] [data-scope="menu"][data-part="item"]')].find(
       (el) => el.querySelector('[data-part="item-text"]')!.textContent === label
     )!
 
@@ -274,61 +275,61 @@ describe('menu in a real browser', () => {
       h('button', { key: 'before', id: 'before' }, 'Before'),
       menu(actions, 'Actions', { style: { position: 'absolute', top: 80, left: 60 }, onSelect: (value) => chosen.push(value) }),
     ])
-    const trigger = host.querySelector('[data-testid="trigger"]') as HTMLElement
+    const trigger = document.querySelector('[data-testid="trigger"]') as HTMLElement
 
-    ;(host.querySelector('#before') as HTMLElement).focus()
+    ;(document.querySelector('#before') as HTMLElement).focus()
     await userEvent.tab()
     expect(document.activeElement).toBe(trigger)
     await userEvent.keyboard('{Enter}')
     await settle()
-    const content = host.querySelector('[data-scope="menu"][data-part="content"]') as HTMLElement
-    expect(content.matches(':popover-open')).toBe(true)
-    expect(document.activeElement).toBe(item(host, 'Edit'))
+    const content = document.querySelector('[data-scope="menu"][data-part="content"]') as HTMLElement
+    expect(content.isConnected && content.matches('[data-state=open]')).toBe(true)
+    expect(document.activeElement).toBe(item('Edit'))
     expect(Math.round(box(content).top)).toBe(Math.round(box(trigger).bottom + 4))
 
     await userEvent.keyboard('{ArrowDown}{ArrowDown}')
-    expect(document.activeElement).toBe(item(host, 'Delete'))
+    expect(document.activeElement).toBe(item('Delete'))
     await userEvent.keyboard('{Enter}')
     await settle()
     expect(chosen).toEqual(['delete'])
-    expect(content.matches(':popover-open')).toBe(false)
+    expect(content.isConnected && content.matches('[data-state=open]')).toBe(false)
     expect(document.activeElement).toBe(trigger)
   })
 
   it('a real pointer: hovering highlights and focuses a row, a click chooses it', async () => {
     const chosen: string[] = []
     const host = mount(menu(actions, 'Actions', { onSelect: (value) => chosen.push(value) }))
-    await userEvent.click(host.querySelector('[data-testid="trigger"]')!)
+    await userEvent.click(document.querySelector('[data-testid="trigger"]')!)
     await settle()
-    const content = host.querySelector('[data-scope="menu"][data-part="content"]') as HTMLElement
+    const content = document.querySelector('[data-scope="menu"][data-part="content"]') as HTMLElement
     expect(document.activeElement).toBe(content)
 
-    await userEvent.hover(item(host, 'Duplicate'))
-    expect(item(host, 'Duplicate').hasAttribute('data-highlighted')).toBe(true)
-    expect(document.activeElement).toBe(item(host, 'Duplicate'))
+    await userEvent.hover(item('Duplicate'))
+    expect(item('Duplicate').hasAttribute('data-highlighted')).toBe(true)
+    expect(document.activeElement).toBe(item('Duplicate'))
     // Off the rows: no row stays lit under a pointer that is on none.
-    await userEvent.hover(host.querySelector('[data-testid="trigger"]')!)
-    expect(host.querySelector('[data-part="item"][data-highlighted]')).toBeNull()
+    await userEvent.hover(document.querySelector('[data-testid="trigger"]')!)
+    expect(document.querySelector('[data-part="item"][data-highlighted]')).toBeNull()
     expect(document.activeElement).toBe(content)
 
-    await userEvent.click(item(host, 'Edit'))
+    await userEvent.click(item('Edit'))
     await settle()
     expect(chosen).toEqual(['edit'])
-    expect(menuOpen(host)).toBe(false)
+    expect(menuOpen()).toBe(false)
   })
 
   it('a long menu scrolls inside the viewport, and the keyboard keeps its row in view', async () => {
     await page.viewport(800, 300)
     const many = Array.from({ length: 30 }, (_, index) => ({ value: `v${index}`, label: `Item ${index}` }))
     const host = mount(menu(many, 'Many', { style: { position: 'absolute', top: 20, left: 20 } }))
-    const trigger = host.querySelector('[data-testid="trigger"]') as HTMLElement
+    const trigger = document.querySelector('[data-testid="trigger"]') as HTMLElement
     trigger.focus()
     await userEvent.keyboard('{ArrowUp}')
     await settle()
-    const content = host.querySelector('[data-scope="menu"][data-part="content"]') as HTMLElement
+    const content = document.querySelector('[data-scope="menu"][data-part="content"]') as HTMLElement
     expect(box(content).bottom).toBeLessThanOrEqual(300)
     expect(content.scrollTop).toBeGreaterThan(0)
-    const last = item(host, 'Item 29')
+    const last = item('Item 29')
     expect(document.activeElement).toBe(last)
     expect(box(last).bottom).toBeLessThanOrEqual(box(content).bottom + 1)
   })
@@ -354,61 +355,65 @@ describe('menu in a real browser', () => {
       menu(fileMenu, 'Edit', { id: 'right', style: { position: 'absolute', top: 40, right: 10 } }),
     ])
 
-    const left = host.querySelector('#left') as HTMLElement
+    const left = document.querySelector('#left') as HTMLElement
     await userEvent.click(left.querySelector('button')!)
-    await userEvent.hover(item(left, 'Open Recent'))
     await settle()
-    const row = item(left, 'Open Recent')
+    await userEvent.hover(item('Open Recent'))
+    await settle(350)
+    const row = item('Open Recent')
     const submenu = document.getElementById(row.getAttribute('aria-controls')!)!
-    expect(submenu.matches(':popover-open')).toBe(true)
+    expect(submenu.matches('[data-state=open]')).toBe(true)
     expect(document.activeElement).toBe(row)
     expect(box(submenu).left).toBeGreaterThanOrEqual(box(row).right)
-    expect(Math.abs(box(item(left, 'a.txt')).top - box(row).top)).toBeLessThan(1)
+    expect(Math.abs(box(item('a.txt')).top - box(row).top)).toBeLessThan(1)
     await userEvent.keyboard('{Escape}{Escape}')
 
-    const right = host.querySelector('#right') as HTMLElement
-    await userEvent.click(right.querySelector('button')!)
-    await userEvent.hover(item(right, 'Open Recent'))
     await settle()
-    const flipped = document.getElementById(item(right, 'Open Recent').getAttribute('aria-controls')!)!
-    expect(box(flipped).right).toBeLessThanOrEqual(box(item(right, 'Open Recent')).left + 1)
+    const right = document.querySelector('#right') as HTMLElement
+    await userEvent.click(right.querySelector('button')!)
+    await settle()
+    await userEvent.hover(item('Open Recent'))
+    await settle(350)
+    const flipped = document.getElementById(item('Open Recent').getAttribute('aria-controls')!)!
+    expect(box(flipped).right).toBeLessThanOrEqual(box(item('Open Recent')).left + 1)
   })
 
   it('the pointer may cross a sibling row on its way to a submenu, but not wander off', async () => {
     const host = mount(menu(fileMenu, 'File', { style: { position: 'absolute', top: 40, left: 40 } }))
-    await userEvent.click(host.querySelector('[data-testid="trigger"]')!)
+    await userEvent.click(document.querySelector('[data-testid="trigger"]')!)
     // Wide rows, so a diagonal path to the submenu crosses the row below.
-    for (const row of host.querySelectorAll<HTMLElement>('[data-part="item"]')) row.style.width = '200px'
-    const recent = item(host, 'Open Recent')
-    const save = item(host, 'Save')
+    for (const row of document.querySelectorAll<HTMLElement>('[data-part="item"]')) row.style.width = '200px'
+    const recent = item('Open Recent')
+    const save = item('Save')
     await userEvent.hover(recent, { position: { x: 190, y: 4 } })
-    await settle()
+    await settle(350)
     expect(recent.getAttribute('aria-expanded')).toBe('true')
 
     // Down and to the right, onto Save's right end, heading for the submenu: kept.
+    await userEvent.hover(recent, { position: { x: 192, y: 18 } })
     await userEvent.hover(save, { position: { x: 196, y: 2 } })
     expect(recent.getAttribute('aria-expanded')).toBe('true')
-    await userEvent.hover(item(host, 'b.txt'))
-    expect(document.activeElement).toBe(item(host, 'b.txt'))
+    await userEvent.hover(item('b.txt'))
+    expect(document.activeElement).toBe(item('b.txt'))
 
     // Back, and away to the left end of Save: that is choosing Save.
     await userEvent.hover(recent, { position: { x: 190, y: 4 } })
     await settle(350)
     await userEvent.hover(save, { position: { x: 10, y: 10 } })
-    expect(recent.getAttribute('aria-expanded')).toBe('false')
+    await expect.poll(() => recent.getAttribute('aria-expanded')).toBe('false')
     expect(document.activeElement).toBe(save)
   })
 
   it('inside a dialog: Escape closes the menu and leaves the dialog open', async () => {
     const host = mount(h(Dialog, { title: 'Settings', defaultOpen: true }, menu(actions, 'More')))
     await settle()
-    await userEvent.click(host.querySelector('[data-testid="trigger"]')!)
+    await userEvent.click(document.querySelector('[data-testid="trigger"]')!)
     await settle()
-    expect(openLayerCount()).toBe(2)
+    expect(document.querySelectorAll('[data-part=content][data-state=open]')).toHaveLength(2)
     await userEvent.keyboard('{Escape}')
     await settle()
-    expect(menuOpen(host)).toBe(false)
-    expect(dialogOf(host).open).toBe(true)
+    expect(menuOpen()).toBe(false)
+    expect(dialogOpen()).toBe(true)
   })
 })
 
@@ -439,11 +444,11 @@ describe('menubar in a real browser', () => {
         onSelect: (value: string, details: { menu: string }) => chosen.push(`${details.menu}/${value}`),
       }),
     ])
-    const bar = host.querySelector('[data-scope="menubar"][data-part="root"]') as HTMLElement
+    const bar = document.querySelector('[data-scope="menubar"][data-part="root"]') as HTMLElement
     const barItem = (text: string) =>
-      [...host.querySelectorAll<HTMLElement>('[data-scope="menubar"][data-part="item"]')].find((el) => el.textContent === text)!
+      [...document.querySelectorAll<HTMLElement>('[data-scope="menubar"][data-part="item"]')].find((el) => el.textContent === text)!
     const row = (label: string) =>
-      [...host.querySelectorAll<HTMLElement>('[data-scope="menu"][data-part="item"]')].find(
+      [...document.querySelectorAll<HTMLElement>('[data-scope="menu"][data-state="open"] [data-scope="menu"][data-part="item"]')].find(
         (el) => el.querySelector(':scope > [data-part="item-text"]')!.textContent === label
       )!
     const label = () => (document.activeElement as HTMLElement).querySelector(':scope > [data-part="item-text"]')?.textContent ?? document.activeElement?.textContent
@@ -452,22 +457,22 @@ describe('menubar in a real browser', () => {
 
   it('the keyboard alone: one tab stop, arrows along the bar and between open menus, a menu under its item', async () => {
     const { host, chosen, barItem, label } = setup()
-    ;(host.querySelector('#before') as HTMLElement).focus()
+    ;(document.querySelector('#before') as HTMLElement).focus()
     await userEvent.tab()
     expect(document.activeElement).toBe(barItem('File'))
     await userEvent.keyboard('{ArrowRight}')
     expect(document.activeElement).toBe(barItem('Edit'))
     await userEvent.keyboard('{ArrowDown}')
     await settle()
-    expect(label()).toBe('Undo')
+    await expect.poll(label).toBe('Undo')
     const content = document.getElementById(barItem('Edit').getAttribute('aria-controls')!)!
     expect(Math.round(box(content).top)).toBe(Math.round(box(barItem('Edit')).bottom + 4))
     expect(Math.round(box(content).left)).toBe(Math.round(box(barItem('Edit')).left))
 
     await userEvent.keyboard('{ArrowLeft}')
-    expect(label()).toBe('New')
+    await expect.poll(label).toBe('New')
     await userEvent.keyboard('{ArrowDown}{ArrowRight}')
-    expect(label()).toBe('a.txt')
+    await expect.poll(label).toBe('a.txt')
     await userEvent.keyboard('{Enter}')
     await settle()
     expect(chosen).toEqual(['file/a'])
@@ -479,12 +484,12 @@ describe('menubar in a real browser', () => {
 
   it('Alt+key opens a menu by its access key, and F10 goes to the bar', async () => {
     const { host, bar, barItem, label } = setup()
-    ;(host.querySelector('#before') as HTMLElement).focus()
+    ;(document.querySelector('#before') as HTMLElement).focus()
     await userEvent.keyboard('{Alt>}v{/Alt}')
     await settle()
-    expect(label()).toBe('Zoom')
+    await expect.poll(label).toBe('Zoom')
     await userEvent.keyboard('{Escape}')
-    ;(host.querySelector('#before') as HTMLElement).focus()
+    ;(document.querySelector('#before') as HTMLElement).focus()
     await userEvent.keyboard('{F10}')
     expect(document.activeElement).toBe(barItem('File'))
     expect(bar.hasAttribute('data-mnemonics')).toBe(true)

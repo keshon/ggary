@@ -81,7 +81,7 @@ export function anchorConformance(adapter: Adapter) {
       links()[0].focus()
       await adapter.act(() => keydown(links()[0], 'Escape'))
       expect(panel().hidden).toBe(true)
-      expect(document.activeElement).toBe(trigger())
+      await expect.poll(() => document.activeElement).toBe(trigger())
     })
 
     it('an owner who holds `open` decides', async () => {

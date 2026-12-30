@@ -3,7 +3,7 @@
   import DemoPage from '../../svelte/DemoPage.svelte'
   import Specimen from '../../svelte/Specimen.svelte'
 
-  const EMPHASES = ['high', 'medium', 'low', 'minimal'] as const
+  const EMPHASES = ['high', 'medium', 'low', 'subtle', 'minimal'] as const
   const SIZES = ['sm', 'md', 'lg'] as const
 </script>
 

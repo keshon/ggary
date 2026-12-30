@@ -97,7 +97,7 @@
   gap: var(--ggarry-space-2);
   /* 32 pixels an option: a line of 20 and 6 either side. As tall as the field
      that opens it, a highlighted option read as a second field, and a heavy one. */
-  padding: 6px var(--ggarry-space-2);
+  padding: var(--ggarry-option-padding, 6px) var(--ggarry-space-2);
   font-size: var(--ggarry-font-size-md);
   line-height: var(--ggarry-line-height-row);
   color: var(--ggarry-text-default);

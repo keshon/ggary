@@ -110,40 +110,38 @@ export function commandPaletteConformance(adapter: Adapter) {
       expect(isOpen()).toBe(false)
     })
 
-    if (adapter.name === 'react') {
-      it('keeps a controlled palette open when its owner refuses Escape', async () => {
-        const changes: boolean[] = []
-        const { m, isOpen, input, press } = await setup({ open: true, hotkey: false, onOpenChange: next => changes.push(next) })
-        await adapter.wait(20)
-        await press('Escape')
-        await adapter.wait(20)
-        expect(changes).toEqual([false])
-        expect(isOpen()).toBe(true)
-        expect(document.activeElement).toBe(input())
-        await m.update({ open: false })
-        expect(isOpen()).toBe(false)
-        expect(changes).toEqual([false])
-      })
+    it('keeps a controlled palette open when its owner refuses Escape', async () => {
+      const changes: boolean[] = []
+      const { m, isOpen, input, press } = await setup({ open: true, hotkey: false, onOpenChange: next => changes.push(next) })
+      await adapter.wait(20)
+      await press('Escape')
+      await adapter.wait(20)
+      expect(changes).toEqual([false])
+      expect(isOpen()).toBe(true)
+      expect(document.activeElement).toBe(input())
+      await m.update({ open: false })
+      expect(isOpen()).toBe(false)
+      expect(changes).toEqual([false])
+    })
 
-      it('keeps an inline palette in its mount and ignores outside presses', async () => {
-        const { m, before, isOpen, content } = await setup({ defaultOpen: true, modal: false, hotkey: false })
-        await adapter.wait(20)
-        expect(m.root.contains(content())).toBe(true)
-        expect(content().hasAttribute('data-modal')).toBe(false)
-        await adapter.act(() => { before.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true })); click(before) })
-        await adapter.wait(20)
-        expect(isOpen()).toBe(true)
-      })
+    it('keeps an inline palette in its mount and ignores outside presses', async () => {
+      const { m, before, isOpen, content } = await setup({ defaultOpen: true, modal: false, hotkey: false })
+      await adapter.wait(20)
+      expect(m.root.contains(content())).toBe(true)
+      expect(content().hasAttribute('data-modal')).toBe(false)
+      await adapter.act(() => { before.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true })); click(before) })
+      await adapter.wait(20)
+      expect(isOpen()).toBe(true)
+    })
 
-      it('restores focus before calling the selected command', async () => {
-        const observed: (Element | null)[] = []
-        const { before, open, press } = await setup({ onRun: () => observed.push(document.activeElement) })
-        await open()
-        await press('Enter')
-        await adapter.wait(20)
-        expect(observed).toEqual([before])
-      })
-    }
+    it('restores focus before calling the selected command', async () => {
+      const observed: (Element | null)[] = []
+      const { before, open, press } = await setup({ onRun: () => observed.push(document.activeElement) })
+      await open()
+      await press('Enter')
+      await adapter.wait(20)
+      expect(observed).toEqual([before])
+    })
 
     it('a press on a command runs it, and the field keeps the focus until then', async () => {
       const { m, scope, open, ran } = await setup()

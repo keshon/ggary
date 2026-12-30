@@ -74,7 +74,7 @@
   gap: var(--ggarry-space-3);
   /* 32 pixels a row, as the select's options. */
   min-block-size: 32px;
-  padding: 6px var(--ggarry-space-2);
+  padding: var(--ggarry-option-padding, 6px) var(--ggarry-space-2);
   line-height: var(--ggarry-line-height-row);
   border-radius: var(--ggarry-radius-md);
 }

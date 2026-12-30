@@ -20,7 +20,7 @@
   </Stack>
 {/snippet}
 
-{#snippet allWeeks()}<Button size="sm" emphasis="minimal">All weeks</Button>{/snippet}
+{#snippet allWeeks()}<Button size="sm" emphasis="subtle">All weeks</Button>{/snippet}
 
 <DemoPage>
   {#snippet variants()}

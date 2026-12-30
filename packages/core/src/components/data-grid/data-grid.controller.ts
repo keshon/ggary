@@ -557,6 +557,9 @@ export function createDataGrid<Row>(initialOptions: DataGridOptions<Row>): DataG
 
       const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
       observer?.observe(element)
+      // A density change can resize rows without resizing a fixed-height viewport.
+      const header = element.querySelector<HTMLElement>(':scope > [data-part="header"]')
+      if (header) observer?.observe(header)
       element.addEventListener('scroll', onScroll, { passive: true })
       element.addEventListener('keydown', onResizeKey)
       element.addEventListener('keydown', onKeyDown)
