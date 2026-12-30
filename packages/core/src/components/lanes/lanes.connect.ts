@@ -71,7 +71,14 @@ export function connect<T = Dict>(props: LanesProps, normalize: Normalizer<T>, o
   const place = (span: LaneSpan) => {
     const from = clamp(Math.min(span.start, span.end), window.start, window.end)
     const to = clamp(Math.max(span.start, span.end), window.start, window.end)
-    return { start: round(((from - window.start) / total) * 100), span: round(((to - from) / total) * 100) }
+    const hidden = span.start === span.end
+      ? span.start < window.start || span.start > window.end
+      : from === to
+    return {
+      start: round(((from - window.start) / total) * 100),
+      span: round(((to - from) / total) * 100),
+      hidden: hidden || undefined,
+    }
   }
 
   return {
@@ -96,6 +103,8 @@ export function connect<T = Dict>(props: LanesProps, normalize: Normalizer<T>, o
             key: span.id ?? String(index),
             spanProps: normalize({
               ...anatomy.attrs('span'),
+              // Keep point events, but never paint the minimum width for clipped intervals.
+              hidden: box.hidden || undefined,
               'data-tone': span.tone,
               // A rectangle with no name says nothing to a pointer either.
               title: `${span.label} — ${at(span.start)} → ${at(span.end)}`,

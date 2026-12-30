@@ -14,7 +14,7 @@ const insetDemos = new Set([
   'dialog', 'sheet', 'popover', 'popconfirm',
   'container', 'flex', 'stack', 'grid', 'columns',
   'card', 'panel', 'config-provider', 'gantt',
-  'composer', 'approval', 'failure', 'login', '404', '503',
+  'approval', 'failure', 'login', '404', '503',
 ])
 
 export function demoSurface(id: string) {

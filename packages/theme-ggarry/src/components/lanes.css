@@ -31,15 +31,17 @@
 /* The axis: the same recessed track a meter runs in, so an empty stretch of
    time reads as room rather than as a boundary. */
 [data-scope='lanes'][data-part='track'] {
-  block-size: 10px;
+  block-size: 8px;
+  overflow: hidden;
   border-radius: var(--ggarry-radius-full);
   background: var(--ggarry-border-default);
 }
 
 [data-scope='lanes'][data-part='span'] {
-  border-radius: var(--ggarry-radius-sm);
   /* A stretch too short to draw is still a stretch that happened. */
-  min-inline-size: 2px;
+  --lane-min: 2px;
+  min-inline-size: var(--lane-min);
+  inset-inline-start: min(calc(var(--gg-lane-start, 0) * 1%), 100% - var(--lane-min));
   background: var(--ggarry-tone-mark, var(--ggarry-bg-accent));
 }
 

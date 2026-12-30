@@ -183,6 +183,30 @@ describe('lanes', () => {
     expect(spans[1].getBoundingClientRect().left).toBeCloseTo(tracks[1].getBoundingClientRect().left + width / 2, 0)
   })
 
+  it('hides clipped intervals but keeps a point at the end of the track visible', async () => {
+    const host = await mount(
+      h(Lanes as never, {
+        label: 'Workers',
+        start: 10,
+        end: 20,
+        lanes: [{
+          id: 'a', label: 'a',
+          spans: [
+            { label: 'before', start: 0, end: 10 },
+            { label: 'point', start: 20, end: 20 },
+            { label: 'after', start: 20, end: 30 },
+          ],
+        }],
+      })
+    )
+    const track = host.querySelector<HTMLElement>('[data-scope="lanes"][data-part="track"]')!
+    const [before, point, after] = track.querySelectorAll<HTMLElement>('[data-part="span"]')
+    expect(before.offsetWidth).toBe(0)
+    expect(after.offsetWidth).toBe(0)
+    expect(point.offsetWidth).toBeGreaterThanOrEqual(2)
+    expect(point.getBoundingClientRect().right).toBeCloseTo(track.getBoundingClientRect().right, 0)
+  })
+
   it('draws a stretch too short to see rather than dropping it', async () => {
     const host = await mount(
       h(Lanes as never, {

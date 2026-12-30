@@ -27,7 +27,7 @@
   gap: var(--ggarry-space-2);
   min-block-size: 28px;
   padding-inline: var(--ggarry-space-2);
-  border-radius: inherit;
+  border-radius: var(--ggarry-radius-md);
   transition: background-color var(--ggarry-duration-fast) var(--ggarry-easing-standard);
 }
 [data-scope='step'][data-part='head']:hover {

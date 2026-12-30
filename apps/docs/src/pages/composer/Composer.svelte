@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Badge, ToolbarButton, Composer, Icon, Stack, Toolbar, ToolbarSpacer } from '@ggary/svelte'
+  import { Badge, Button, Cluster, Composer, Icon, Stack } from '@ggary/svelte'
   import DemoPage from '../../svelte/DemoPage.svelte'
   import Specimen from '../../svelte/Specimen.svelte'
   import { chatThread } from '../../data/agent'
@@ -8,7 +8,7 @@
   const field = { label: 'Describe a task or ask a question', placeholder: 'Describe a task or ask a question' }
 </script>
 
-{#snippet addContext()}<ToolbarButton size="sm" emphasis="subtle" aria-label="Add context"><Icon name="plus" /></ToolbarButton>{/snippet}
+{#snippet addContext()}<Button size="sm" emphasis="subtle" aria-label="Add context"><Icon name="plus" /></Button>{/snippet}
 
 <DemoPage>
   {#snippet variants()}
@@ -16,7 +16,7 @@
     <Specimen label={`bar="row"`} wide>
       <Composer {...field} bar="row">
         {@render addContext()}
-        <ToolbarButton size="sm" emphasis="subtle" aria-label="Attach a file"><Icon name="attachment" /></ToolbarButton>
+        <Button size="sm" emphasis="subtle" aria-label="Attach a file"><Icon name="attachment" /></Button>
       </Composer>
     </Specimen>
   {/snippet}
@@ -28,16 +28,17 @@
     <Specimen label={"maxRows={4}"} wide><Composer {...field} maxRows={4} defaultValue={longDraft} /></Specimen>
   {/snippet}
   {#snippet composition()}
-    <Specimen label="children · a Toolbar under it" wide>
+    <Specimen label="bar=row · session controls" wide>
       <Stack gap="tight">
-        <Composer {...field} busy>{@render addContext()}</Composer>
-        <Toolbar label="Session">
-          <ToolbarButton size="sm" emphasis="subtle">Auto</ToolbarButton>
-          <ToolbarButton size="sm" emphasis="subtle">Opus 5</ToolbarButton>
-          <ToolbarSpacer />
+        <Composer {...field} bar="row" busy>
+          {@render addContext()}
+          <Button size="sm" emphasis="subtle">Auto</Button>
+          <Button size="sm" emphasis="subtle">Opus 5</Button>
+        </Composer>
+        <Cluster gap="tight">
           <Badge tone="running">working</Badge>
           <Badge tone="warn">context 90%</Badge>
-        </Toolbar>
+        </Cluster>
       </Stack>
     </Specimen>
   {/snippet}

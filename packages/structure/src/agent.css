@@ -56,6 +56,9 @@
   min-inline-size: 0;
   grid-column: 1 / -1;
 }
+[data-scope='composer'][data-part='bar'][data-bar='row'] {
+  flex-wrap: wrap;
+}
 [data-scope='composer'][data-part='bar'][data-bar='edge'] {
   grid-column: 2;
   grid-row: 1;
@@ -66,6 +69,7 @@
   justify-content: center;
   flex: none;
   margin: 0;
+  margin-inline-start: auto;
   border: 0;
   background: none;
   color: inherit;

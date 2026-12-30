@@ -1,4 +1,4 @@
-import { Badge, Button, Composer, Icon, Stack, Toolbar, ToolbarButton, ToolbarSpacer } from '@ggary/react'
+import { Badge, Button, Cluster, Composer, Icon, Stack } from '@ggary/react'
 import { DemoPage, Specimen } from '../../react/DemoPage'
 import { chatThread } from '../../data/agent'
 import { longDraft } from './data'
@@ -48,22 +48,21 @@ export default function ComposerPage() {
         </>
       }
       composition={
-        <Specimen label="children · a Toolbar under it" wide>
+        <Specimen label="bar=row · session controls" wide>
           <Stack gap="tight">
-            <Composer {...field} busy>
+            <Composer {...field} bar="row" busy>
               {addContext}
-            </Composer>
-            <Toolbar label="Session">
-              <ToolbarButton size="sm" emphasis="subtle">
+              <Button size="sm" emphasis="subtle">
                 Auto
-              </ToolbarButton>
-              <ToolbarButton size="sm" emphasis="subtle">
+              </Button>
+              <Button size="sm" emphasis="subtle">
                 Opus 5
-              </ToolbarButton>
-              <ToolbarSpacer />
+              </Button>
+            </Composer>
+            <Cluster gap="tight">
               <Badge tone="running">working</Badge>
               <Badge tone="warn">context 90%</Badge>
-            </Toolbar>
+            </Cluster>
           </Stack>
         </Specimen>
       }

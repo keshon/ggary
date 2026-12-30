@@ -15,15 +15,12 @@
 
 [data-scope='composer'][data-part='root'] {
   --composer-pad: var(--ggarry-space-3);
-  --composer-send-highlight-weight: 30%;
-  --composer-send-top: color-mix(in oklab, var(--ggarry-bg-accent) 84%, var(--ggarry-bg-thumb));
-  --composer-send-hover-top: color-mix(in oklab, var(--ggarry-bg-accent-hover) 82%, var(--ggarry-bg-thumb));
-  --composer-send-highlight: color-mix(in oklab, var(--ggarry-bg-thumb) var(--composer-send-highlight-weight), transparent);
+  --composer-inset: calc(var(--composer-pad) - (var(--ggarry-size-control-sm) - var(--ggarry-line-height-row)) / 2);
 
   border: 1px solid var(--ggarry-border-control);
   border-radius: var(--ggarry-radius-lg);
   background: var(--ggarry-bg-surface);
-  box-shadow: var(--ggarry-shadow-recessed);
+  box-shadow: var(--ggarry-shadow-field);
   color: var(--ggarry-text-default);
   font-family: var(--ggarry-font-family-sans);
   /* The corners hold over the field and the bar alike. */
@@ -35,7 +32,7 @@
 [data-scope='composer'][data-part='root']:hover:not([data-disabled]),
 [data-scope='composer'][data-part='root']:focus-within {
   border-color: var(--ggarry-border-accent);
-  box-shadow: var(--ggarry-shadow-recessed), var(--ggarry-shadow-sm);
+  box-shadow: var(--ggarry-shadow-field), var(--ggarry-shadow-sm);
 }
 /* The ring goes round the WHOLE frame, so what is highlighted is the object
    the keyboard is in rather than a rectangle through the middle of it. */
@@ -45,10 +42,8 @@
 }
 
 [data-scope='composer'][data-part='root'] > [data-scope='textarea'][data-part='root'] {
-  /* The air is a text surface's, not a control's: the composer is the largest
-     thing on the screen after the thread, and at a form field's inset one line
-     reads as a search box that has wandered in. */
-  padding: var(--ggarry-space-4) var(--composer-pad);
+  line-height: var(--ggarry-line-height-row);
+  padding: var(--composer-pad);
   /* The field's own box is undone HERE rather than in the shared structure,
      because what draws it — input.css, which styles both fields — is in this
      layer, and a layer below cannot take a border off. */
@@ -66,20 +61,18 @@
   outline: none;
 }
 
-/* Inside the frame stand the controls of the MESSAGE — attaching to it,
-   sending it. What outlives the message (the mode, the model, what is left of
-   the context) belongs to a Toolbar UNDER the frame: a session is not a
-   message, and a frame drawn round both would say it was. */
+[data-scope='composer'][data-bar='row'] > [data-scope='textarea'][data-part='root'] {
+  padding-block-end: var(--ggarry-space-2);
+}
 [data-scope='composer'][data-part='bar'] {
-  gap: var(--ggarry-space-3);
-  padding: var(--ggarry-space-2) var(--composer-pad);
+  gap: var(--ggarry-space-2);
+  padding: 0 var(--composer-pad) var(--composer-pad);
   color: var(--ggarry-text-muted);
   font-size: var(--ggarry-font-size-xs);
 }
-/* Against the field there is no edge to clear, so that inset goes: the send
-   affordance would otherwise sit a whole field-padding from the text it
-   belongs to. */
+/* Centre on the final line, including when the draft grows. */
 [data-scope='composer'][data-part='bar'][data-bar='edge'] {
+  padding: var(--composer-inset);
   padding-inline-start: 0;
 }
 
@@ -87,18 +80,17 @@
   inline-size: var(--ggarry-size-control-sm);
   block-size: var(--ggarry-size-control-sm);
   border-radius: var(--ggarry-radius-full);
-  background: linear-gradient(to bottom, var(--composer-send-top), var(--ggarry-bg-accent));
-  box-shadow: inset 0 1px 0 var(--composer-send-highlight), var(--ggarry-shadow-sm);
+  background: var(--ggarry-bg-accent);
+  box-shadow: var(--ggarry-shadow-sm);
   color: var(--ggarry-text-on-accent);
   transition:
     box-shadow var(--ggarry-duration-fast) var(--ggarry-easing-standard),
     transform var(--ggarry-duration-fast) var(--ggarry-easing-standard);
 }
 [data-scope='composer'][data-part='send']:hover:not(:disabled) {
-  background: linear-gradient(to bottom, var(--composer-send-hover-top), var(--ggarry-bg-accent-hover));
+  background: var(--ggarry-bg-accent-hover);
 }
 [data-scope='composer'][data-part='send']:active:not(:disabled) {
-  background: linear-gradient(to bottom, var(--ggarry-bg-accent), var(--composer-send-top));
   box-shadow: inset 0 1px 2px color-mix(in oklab, var(--ggarry-border-control) 45%, transparent);
   transform: translateY(0.5px);
 }
@@ -116,16 +108,6 @@
 [data-scope='composer'][data-part='send-icon'] {
   inline-size: 14px;
   block-size: 14px;
-}
-
-[data-mode='dark'] [data-scope='composer'][data-part='root'] {
-  --composer-send-highlight-weight: 14%;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-mode='light']) [data-scope='composer'][data-part='root'] {
-    --composer-send-highlight-weight: 14%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
